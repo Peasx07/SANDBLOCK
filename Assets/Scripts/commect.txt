@@ -1,0 +1,218 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using System;
+using TMPro;
+using UnityEngine.UIElements;
+
+public class ChekObject : MonoBehaviour
+{
+    public Transform ob1;
+    public List<Transform> ob2;
+    //GuildValue
+    public float[] diss;
+    public float[] rot1;
+    public float[] rot2;
+    public float[] rotsqu;
+    public string[] TanName;
+  
+    public int avg;
+    public int avgrot;
+
+    private bool check = false;
+    public TMP_Text tantxt;
+
+    public int[] StartX;    
+    public int[] StartY;    
+    public int[] StartR;    
+    
+
+    //Text
+    public TMP_InputField ObjName;
+
+    //FakeValue
+    public int ObjIndex;
+    
+    //Distances
+    public int[] DisBig1;
+    public int[] DisBig2;
+    public int[] DisMed;
+    public int[] DisSmall1;
+    public int[] DisSmall2;
+    public int[] DisTrap;
+    
+    //Rotate
+
+    //R1
+    public int[] Rotate1Big1;
+    public int[] Rotate1Big2;
+    public int[] Rotate1Med;
+    public int[] Rotate1Small1;
+    public int[] Rotate1Small2;
+    public int[] Rotate1Trap;
+
+    //R2
+    public int[] Rotate2Big1;
+    public int[] Rotate2Big2;
+    public int[] Rotate2Med;
+    public int[] Rotate2Small1;
+    public int[] Rotate2Small2;
+    public int[] Rotate2Trap;
+
+    //R Squre
+    public int[] RotateSqure1;
+    public int[] RotateSqure2;
+    public int[] RotateSqure3;
+    public int[] RotateSqure4;
+
+    //% Miss Value
+    public int[] AvgDis;
+    public int[] AvgRo; 
+    
+    
+    //TestArray
+    private List<int[]> DisA = new List<int[]>();
+    private List<int[]> RotA1 = new List<int[]>();
+    private List<int[]> RotA2 = new List<int[]>();
+    private List<int[]> RotSqureA = new List<int[]>();
+    
+    void Awake(){
+        for(int i=0; i < TanName.Length; i++){
+            int[] NewDis = {DisBig1[i], DisBig2[i], DisMed[i], DisSmall1[i], DisSmall2[i], DisTrap[i]};
+            int[] NewRot1 = {Rotate1Big1[i], Rotate1Big2[i], Rotate1Med[i], Rotate1Small1[i], Rotate1Small2[i], Rotate1Trap[i]};
+            int[] NewRot2 = {Rotate2Big1[i], Rotate2Big2[i], Rotate2Med[i], Rotate2Small1[i], Rotate2Small2[i], Rotate2Trap[i]};
+            int[] NewRotSqure = {RotateSqure1[i], RotateSqure2[i], RotateSqure3[i], RotateSqure4[i]};
+            DisA.Add(NewDis);
+            RotA1.Add(NewRot1);
+            RotA2.Add(NewRot2);
+            RotSqureA.Add(NewRotSqure);
+           
+
+        }    
+       
+    }
+
+
+
+    public void ResetTanGram(){
+        for (int i = 0; i <= 6; i++){
+            ob2[i].position = new Vector2(StartX[i], StartY[i]);
+            ob2[i].Rotate(0, 0, StartR[i]);
+
+
+        }
+    }    
+
+    public void Checktan()
+    
+    {
+        
+        for(int n=0; n < TanName.Length; n++){
+            if(ObjName.text == TanName[n]){
+                ObjIndex = n;
+                break;
+            }
+        }
+
+        tantxt.text = "";
+        float distance = 0;
+        for (int i = 0; i <= 6; i++)
+        {
+            Debug.Log(ObjIndex);
+            distance = Vector2.Distance(ob1.position, ob2[i].position);
+            // Debug.Log("Dis OB " + i + ": " + distance);
+            // ob2[0].position = new Vector3(686.88f, 464.16f, 0.00f);
+            // Debug.Log("Dis OB " + i + ": " + ob2[i].eulerAngles.z);
+            tantxt.text += "Dis OB " + i + ": D " + distance.ToString("###") + " _R_ "+ ob2[i].eulerAngles.z.ToString("###") + "\n" ;
+            // tantxt.text += "Dis OB " + i + ": D " + ob2[i].position.ToString("###") + " _R_ "+ ob2[i].eulerAngles.z.ToString("###") + "\n" ;
+            // Debug.Log("________________");
+            if(i == 6){
+                check = false; 
+                for(int n = 0; n <= 4; n++){
+                    if((ob2[i].eulerAngles.z - RotSqureA[ObjIndex][n] >= -avgrot && ob2[i].eulerAngles.z - RotSqureA[ObjIndex][n] <= avgrot) || (RotSqureA[ObjIndex][n] - ob2[i].eulerAngles.z >= -avgrot && RotSqureA[ObjIndex][n] - ob2[i].eulerAngles.z <= avgrot)){
+                        check = true; 
+                        break;
+                    }
+                }
+                break;
+
+                
+            }
+
+            if (DisA[ObjIndex][i] > distance)
+            {
+
+                
+                if (DisA[ObjIndex][i] - distance < avg)
+                {
+
+
+                    if((ob2[i].eulerAngles.z - RotA1[ObjIndex][i] >= -avgrot && ob2[i].eulerAngles.z - RotA1[ObjIndex][i] <= avgrot) || (RotA1[ObjIndex][i] - ob2[i].eulerAngles.z >= -avgrot && RotA1[ObjIndex][i] - ob2[i].eulerAngles.z <= avgrot)){
+                        check = true;
+
+                    }else if((ob2[i].eulerAngles.z - RotA2[ObjIndex][i] >= -avgrot && ob2[i].eulerAngles.z - RotA2[ObjIndex][i] <= avgrot) || (RotA2[ObjIndex][i] - ob2[i].eulerAngles.z >= -avgrot && RotA2[ObjIndex][i] - ob2[i].eulerAngles.z <= avgrot)){
+                        check = true;
+
+                    }else{
+                        check = false;
+                        break;
+                    }
+                    
+                    
+
+                }
+                else
+                {
+                    check = false;
+                    break;
+                }
+            }
+            else
+            {
+                if (distance - DisA[ObjIndex][i] < avg)
+                {
+                    if((ob2[i].eulerAngles.z - RotA1[ObjIndex][i] >= -avgrot && ob2[i].eulerAngles.z - RotA1[ObjIndex][i] <= avgrot) || (RotA1[ObjIndex][i] - ob2[i].eulerAngles.z >= -avgrot && RotA1[ObjIndex][i] - ob2[i].eulerAngles.z <= avgrot)){
+                        check = true;
+
+                    }else if((ob2[i].eulerAngles.z - RotA2[ObjIndex][i] >= -avgrot && ob2[i].eulerAngles.z - RotA2[ObjIndex][i] <= avgrot) || (RotA2[ObjIndex][i] - ob2[i].eulerAngles.z >= -avgrot && RotA2[ObjIndex][i] - ob2[i].eulerAngles.z <= avgrot)){
+                        check = true;
+
+                    }else{
+                        check = false;
+                        break;
+                    }
+
+                }
+                else
+                {
+                    check = false;
+                    break;
+                }
+            }
+
+
+
+        }
+        if (check)
+        {
+            tantxt.text = TanName[ObjIndex];
+            ObjIndex = 0;
+            Debug.Log("True");
+            
+        }
+        else
+        {
+          
+            // if(ObjIndex < TanName.Length -1){
+            //     ObjIndex +=1 ;
+            //     Checktan();
+            // }
+            // tantxt.text = "False";
+            Debug.Log("False");
+        }
+        Debug.Log("-------------------------------------");
+
+        // Debug.Log(ob1.position);
+        // Debug.Log(ob2[0].position);
+    }
+}

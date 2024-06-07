@@ -1,0 +1,24 @@
+fileFormatVersion: 2
+guid: c6b9b7b91fb9cc6409775e73ff88f7ee
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontNames:
+  - Pridi
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: 92aa6260a3ac32f43868b4629a835ce7, type: 3}
+  - {fileID: 12800000, guid: 96fd12fe2c3a2ec49b2bca212ffe1f2d, type: 3}
+  - {fileID: 12800000, guid: 34868d92c112e7c4d936ce74972bcad1, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

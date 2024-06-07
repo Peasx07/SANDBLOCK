@@ -1,0 +1,621 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using System;
+using TMPro;
+using UnityEngine.UIElements;
+using Unity.VisualScripting;
+using UnityEngine.Networking;
+using System.Linq;
+
+public class ChekObject : MonoBehaviour
+{
+    public Transform ob1;
+    public List<Transform> ob2;
+    public RectTransform obb1;
+
+    public List<RectTransform> obb2;
+    //GuildValue
+    public float[] diss, rot1, rot2, rotsqu;
+
+    public string[] TanName;
+
+    public int avg;
+    public int avgrot;
+
+    private bool check = false;
+    public TMP_Text tantxt;
+
+    public int[] StartX, StartY, StartR, BX, BY;
+    private bool craft;
+
+    //Class
+    TangramValue TanV;
+
+    //Text
+    public TMP_InputField ObjName;
+    public TMP_Dropdown blueprintval;
+
+
+    //FakeValue
+    public int ObjIndex;
+
+    //Distances
+    public int[] DisBig1, DisBig2, DisMed, DisSmall1, DisSmall2, DisTrap;
+
+
+    //Rotate
+
+    //R1
+    public int[] Rotate1Big1, Rotate1Big2, Rotate1Med, Rotate1Small1, Rotate1Small2, Rotate1Trap;
+
+
+    //R2
+    public int[] Rotate2Big1, Rotate2Big2, Rotate2Med, Rotate2Small1, Rotate2Small2, Rotate2Trap;
+
+
+    //R Squre
+    public int[] RotateSqure1, RotateSqure2, RotateSqure3, RotateSqure4;
+
+
+    //% Miss Value
+    public int[] AvgDis, AvgRo;
+
+
+
+    //TestArray
+    private List<int[]> DisA = new List<int[]>();
+    private List<int[]> RotA1 = new List<int[]>();
+    private List<int[]> RotA2 = new List<int[]>();
+    private List<int[]> RotSqureA = new List<int[]>();
+
+    void Awake()
+    {
+        for (int i = 0; i < TanName.Length; i++)
+        {
+            int[] NewDis = { DisBig1[i], DisBig2[i], DisMed[i], DisSmall1[i], DisSmall2[i], DisTrap[i] };
+            int[] NewRot1 = { Rotate1Big1[i], Rotate1Big2[i], Rotate1Med[i], Rotate1Small1[i], Rotate1Small2[i], Rotate1Trap[i] };
+            int[] NewRot2 = { Rotate2Big1[i], Rotate2Big2[i], Rotate2Med[i], Rotate2Small1[i], Rotate2Small2[i], Rotate2Trap[i] };
+            int[] NewRotSqure = { RotateSqure1[i], RotateSqure2[i], RotateSqure3[i], RotateSqure4[i] };
+            DisA.Add(NewDis);
+            RotA1.Add(NewRot1);
+            RotA2.Add(NewRot2);
+            RotSqureA.Add(NewRotSqure);
+
+
+        }
+
+    }
+
+
+
+    public void ResetTanGram()
+    {
+        for (int i = 0; i <= 6; i++)
+        {
+            ob2[i].position = new Vector2(StartX[i], StartY[i]);
+            ob2[i].Rotate(0, 0, StartR[i]);
+
+
+        }
+    }
+
+
+    public void CheckTanDb()
+    {
+
+
+        StartCoroutine(TanDb());
+    }
+
+    IEnumerator TanDb()
+    {
+        // Create WWWForm and add JSON data
+        Vector2 obj1localpos;
+
+        WWWForm form = new WWWForm();
+        for (int i = 0; i <= 6; i++)
+        {
+            obj1localpos = ob2[i].InverseTransformPoint(ob1.position);
+
+
+            if (i == 6)
+            {
+                form.AddField("Roted", (int)ob1.eulerAngles.z);
+
+            }
+            else
+            {
+                form.AddField("PositionDis", (int)Vector2.Distance(Vector2.zero, obj1localpos));
+                form.AddField("Roted", (int)ob2[i].eulerAngles.z);
+            }
+
+
+        }
+
+        // Send HTTP request
+        using (UnityWebRequest www = UnityWebRequest.Post("http://localhost:3000/check", form))
+        {
+            yield return www.SendWebRequest();
+
+            if (www.result != UnityWebRequest.Result.Success)
+            {
+                Debug.LogError(www.error);
+            }
+            else
+            {
+                tantxt.text = www.downloadHandler.text;
+
+                Debug.Log(www.downloadHandler.text);
+            }
+        }
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public void CraftTanGram()
+    {
+        for (int a = 0; a < 4; a++)
+        {
+            Debug.Log(a);
+            for (int n = 0; n < 4; n++)
+            {
+                Debug.Log("---" + n);
+                if (n == 2)
+                {
+                    break;
+                }
+            }
+        }
+
+    }
+
+    public void TanChkVal()
+    {
+        float distance = 0;
+        tantxt.text = "";
+        Vector2 object1LocalPosition;
+        float disaa;
+        for (int i = 0; i <= 6; i++)
+        {
+
+            //    if(i == 6){
+            //     float angle = 0;
+            //     angle = ob1.eulerAngles.z;
+            //     Debug.Log(angle);
+            //     Debug.Log((angle % 360) / 4);
+            //     float anglea = (angle % 360) * (90 / 360);
+            //     // Debug.Log(anglea);
+
+            //     tantxt.text += "Dis OB " + i + anglea.ToString("###") + "\n";
+            //     break;
+            //    }
+            object1LocalPosition = ob2[i].InverseTransformPoint(ob1.position);
+            disaa = Vector2.Distance(Vector2.zero, object1LocalPosition);
+            distance = Vector2.Distance(ob1.position, ob2[i].position);
+
+            //    Debug.Log(ob2[i].position);
+            Debug.LogWarning(object1LocalPosition);
+            //    Debug.LogWarning(object1LocalPosition.y);
+            // Debug.Log("Dis OB " + i + ": " + distance);
+            // ob2[0].position = new Vector3(686.88f, 464.16f, 0.00f);
+            // Debug.Log("Dis OB " + i + ": " + ob2[i].eulerAngles.z);
+            tantxt.text += "Dis OB " + i + ": D " + distance.ToString("###") + " DWS " + disaa + " _R_ " + ob2[i].eulerAngles.z.ToString("###") + "\n";
+        }
+    }
+
+
+
+
+
+
+
+
+
+    public Vector3 pointToTransform;
+    public float rx;
+    public float ry;
+    public void Seet()
+    {
+        tantxt.text = "";
+        for (int i = 0; i < 6; i++)
+        {
+            tantxt.text += "Dis OB " + i + ": DX " + (obb2[i].anchoredPosition.x - obb1.anchoredPosition.x).ToString("####") + " DY " + (obb2[i].anchoredPosition.y - obb1.anchoredPosition.y).ToString("####") + " _R_ " + ob2[i].eulerAngles.z.ToString("###") + "\n";
+
+        }
+        StartCoroutine(TanDbIns());
+        // Debug.Log(ob2[0].InverseTransformPoint(ob1.position));
+        // Debug.Log(ob2[0].TransformPoint(ob1.position));
+        // Debug.Log(ob2[0].transform.position);
+        // Debug.Log(ob2[0].position);
+        //    Debug.Log(obb[0].anchoredPosition);
+        //    Debug.Log(obb[1].anchoredPosition.x - obb[0].anchoredPosition.x + " , " + (obb[1].anchoredPosition.y - obb[0].anchoredPosition.y));
+        //    // Assuming obb is an array of RectTransform objects
+        //     obb[1].anchoredPosition = new Vector2(obb[0].anchoredPosition.x + rx, obb[0].anchoredPosition.y + ry);
+
+
+    }
+
+
+
+
+    IEnumerator TanDbIns()
+    {
+
+
+        WWWForm form = new WWWForm();
+        form.AddField("ObjName", ObjName.text);
+
+        for (int i = 0; i <= 6; i++)
+        {
+
+
+
+            if (i == 6)
+            {
+                form.AddField("Roted", (int)ob1.eulerAngles.z);
+
+            }
+            else
+            {
+                form.AddField("PositionDisX", ((float)(obb2[i].anchoredPosition.x - obb1.anchoredPosition.x)).ToString());
+                form.AddField("PositionDisY", ((float)(obb2[i].anchoredPosition.y - obb1.anchoredPosition.y)).ToString());
+                form.AddField("Roted", (int)ob2[i].eulerAngles.z);
+            }
+
+
+        }
+
+        // Send HTTP request
+        using (UnityWebRequest www = UnityWebRequest.Post("http://localhost:3000/inn", form))
+        {
+            yield return www.SendWebRequest();
+
+            if (www.result != UnityWebRequest.Result.Success)
+            {
+                Debug.LogError(www.error);
+            }
+            else
+            {
+                tantxt.text = www.downloadHandler.text;
+
+                Debug.Log(www.downloadHandler.text);
+            }
+        }
+
+    }
+
+
+
+    public void Tancheckssss(){
+        StartCoroutine(TancheckDb2());
+    }
+
+     IEnumerator TancheckDb2()
+    {
+
+
+        WWWForm form = new WWWForm();
+       
+
+        for (int i = 0; i <= 6; i++)
+        {
+
+
+
+            if (i == 6)
+            {
+                form.AddField("Roted", (int)ob2[i].eulerAngles.z);
+
+            }
+            else
+            {
+                form.AddField("PositionDisX", ((float)(obb2[i].anchoredPosition.x - obb1.anchoredPosition.x)).ToString());
+                form.AddField("PositionDisY", ((float)(obb2[i].anchoredPosition.y - obb1.anchoredPosition.y)).ToString());
+                form.AddField("Roted", (int)ob2[i].eulerAngles.z);
+            }
+                Debug.Log((int)ob2[i].eulerAngles.z);
+
+
+        }
+
+        // Send HTTP request
+        using (UnityWebRequest www = UnityWebRequest.Post("http://localhost:3000/check", form))
+        {
+            yield return www.SendWebRequest();
+
+            if (www.result != UnityWebRequest.Result.Success)
+            {
+                Debug.LogError(www.error);
+            }
+            else
+            {
+                tantxt.text = www.downloadHandler.text;
+
+                Debug.Log(www.downloadHandler.text);
+            }
+        }
+
+    }
+
+
+
+
+
+    public void LoadTanGramBlueprints(){
+        StartCoroutine(TanGramBluePrints());
+        // Debug.Log(blueprintval.options[blueprintval.value].text);
+        // Debug.Log(blueprintval.value);
+    }
+
+
+  
+
+IEnumerator TanGramBluePrints()
+    {
+
+
+        WWWForm form = new WWWForm();
+        
+
+        form.AddField("Tanid", blueprintval.options[blueprintval.value].text);
+
+        // Send HTTP request
+        using (UnityWebRequest www = UnityWebRequest.Post("http://localhost:3000/getbp", form))
+        {
+            yield return www.SendWebRequest();
+
+            if (www.result != UnityWebRequest.Result.Success)
+            {
+                Debug.LogError(www.error);
+            }
+            else
+            {
+                // tantxt.text = www.downloadHandler.text;
+                // for(int i=0; i < 6; i++){
+                //     ob2[i].GetComponent<RectTransform>().anchoredPosition = new Vector2(ob1.GetComponent<RectTransform>().anchoredPosition.x + rx, ob1.GetComponent<RectTransform>().anchoredPosition.y + ry);
+                // }
+                TanV = JsonUtility.FromJson<TangramValue>(www.downloadHandler.text);
+                for(int a=0; a<=6; a++){
+                    if(a==6){
+                        Debug.Log(TanV.Roted[a] + " R");
+                        ob2[a].transform.eulerAngles = new Vector3(ob2[a].transform.eulerAngles.x, ob2[a].transform.eulerAngles.y, TanV.Roted[a]);
+
+                        
+                    }else{
+                        Debug.Log(TanV.DistanceX[a] + " X");
+                        Debug.Log(TanV.DistanceY[a] + " Y");
+                        Debug.Log(TanV.Roted[a] + " R");
+                        // ob2[a].GetComponent<RectTransform>().anchoredPosition = new Vector2(ob1.GetComponent<RectTransform>().anchoredPosition.x + TanV.DistanceX[a], ob1.GetComponent<RectTransform>().anchoredPosition.y + TanV.DistanceY[a]);
+                        ob2[a].GetComponent<RectTransform>().anchoredPosition = new Vector2(ob1.GetComponent<RectTransform>().anchoredPosition.x + TanV.DistanceX[a], ob1.GetComponent<RectTransform>().anchoredPosition.y + TanV.DistanceY[a]);
+                        ob2[a].transform.eulerAngles = new Vector3(ob2[a].transform.eulerAngles.x, ob2[a].transform.eulerAngles.y, TanV.Roted[a]);
+
+                    }
+                }
+            
+                // Debug.Log(www.downloadHandler.text);
+            }
+        }
+
+    }
+
+
+
+
+
+    public void Checktan()
+
+    {
+
+        for (int ObjIndex = 0; ObjIndex < TanName.Length; ObjIndex++)
+        {
+
+            Debug.Log(ObjIndex);
+
+            tantxt.text = "";
+            float distance = 0;
+            for (int i = 0; i < 6; i++)
+            {
+
+                distance = Vector2.Distance(ob1.position, ob2[i].position);
+                // Debug.Log("Dis OB " + i + ": " + distance);
+                // ob2[0].position = new Vector3(686.88f, 464.16f, 0.00f);
+                // Debug.Log("Dis OB " + i + ": " + ob2[i].eulerAngles.z);
+                tantxt.text += "Dis OB " + i + ": D " + distance.ToString("###") + " _R_ " + ob2[i].eulerAngles.z.ToString("###") + "\n";
+                // tantxt.text += "Dis OB " + i + ": D " + ob2[i].position.ToString("###") + " _R_ "+ ob2[i].eulerAngles.z.ToString("###") + "\n" ;
+                // Debug.Log("________________");
+
+
+
+
+
+
+
+
+
+
+
+                if (i <= 1)//Chek Large Triangle
+                {
+
+
+                    //Check Distances Between the Squre And BigTriangle1 Or BigTriangle2
+                    // if (DisA[ObjIndex][i == 0 ? 1 : 1] > distance)// > ,>
+                    // {
+                    if ((Math.Abs(DisA[ObjIndex][i] - distance) < avg) || (Math.Abs(DisA[ObjIndex][i == 0 ? 1 : 0] - distance) < avg))
+                    {
+                        check = true;
+                        continue;
+                    }
+                    else
+                    {
+                        check = false;
+                        break;
+                    }
+                    // }
+                    //Chek Roted
+
+
+                }
+                else if (i >= 3)//Chek Small Triangle
+
+                {
+                    // if (DisA[ObjIndex][i == 3 ? 4 : 4] > distance)
+                    // {
+                    if ((Math.Abs(DisA[ObjIndex][i] - distance) < avg) || (Math.Abs(DisA[ObjIndex][i == 3 ? 4 : 3] - distance) < avg))
+                    {
+                        check = true;
+                        continue;
+
+
+                    }
+                    else
+                    {
+                        check = false;
+                        break;
+                    }
+                    // }
+
+
+
+
+                }
+
+
+                if ((i == 2) || (i == 5))//Check Medium Triangle And Trapezoid
+                {
+                    if (Math.Abs(DisA[ObjIndex][i] - distance) < avg)
+                    {
+
+
+                        check = true;
+
+
+                    }
+                    else
+                    {
+                        check = false;
+                        break;
+                    }
+                }
+
+                // Check Rotated Triangle
+                if (i <= 1)
+                {
+                    // Check Rotated after checking distances
+                    if (Math.Abs(RotA1[ObjIndex][i] - ob2[i].eulerAngles.z) < avgrot)
+                    {
+                        check = true;
+                    }
+                    else
+                    {
+                        check = false;
+                        break;
+                    }
+                }
+                else if (i >= 3 && i < 5)
+                {
+                    // Check Rotated after checking distances
+                    if (Math.Abs(RotA1[ObjIndex][i] - ob2[i].eulerAngles.z) < avgrot)
+                    {
+                        check = true;
+                    }
+                    else
+                    {
+                        check = false;
+                        break;
+                    }
+                }
+
+                // Check Rotated Trapezoid
+                if (i == 5)
+                {
+                    bool inRange = Math.Abs(RotA1[ObjIndex][i] - ob2[i].eulerAngles.z) <= avgrot;
+
+                    if (inRange)
+                    {
+                        check = true;
+                    }
+                    else
+                    {
+                        check = false;
+                        break;
+                    }
+                }
+
+
+
+
+
+            }
+
+
+
+
+            if (check)
+            {
+                for (int sq = 0; sq < 4; sq++)
+                {
+
+
+                    if ((RotSqureA[ObjIndex][sq] - RotSqureA[ObjIndex][sq] > 90 && RotSqureA[ObjIndex][sq] < 180 ? 90 : RotSqureA[ObjIndex][sq] > 180 && RotSqureA[ObjIndex][sq] < 270 ? 180 : RotSqureA[ObjIndex][sq] > 270 && RotSqureA[ObjIndex][sq] <= 360 ? 270 : 0) - (ob2[6].eulerAngles.z - ob2[6].eulerAngles.z > 90 && ob2[6].eulerAngles.z < 180 ? 90 : ob2[6].eulerAngles.z > 180 && ob2[6].eulerAngles.z < 270 ? 180 : ob2[6].eulerAngles.z > 270 && ob2[6].eulerAngles.z <= 360 ? 270 : 0) < avgrot)
+                    {
+                        check = true;
+
+                    }
+                    else
+                    {
+                        check = false;
+                        break;
+                    }
+                }
+            }
+            else
+            {
+                check = false;
+            }
+
+            if (check)
+            {
+                tantxt.text = TanName[ObjIndex];
+                Debug.Log("True");
+                break;
+            }
+            else
+            {
+
+                // if(ObjIndex < TanName.Length -1){
+                //     ObjIndex +=1 ;
+                //     Checktan();
+                // }
+                // tantxt.text = "False";
+                Debug.Log("False");
+            }
+            Debug.Log("-------------------------------------");
+
+            // Debug.Log(ob1.position);
+            // Debug.Log(ob2[0].position);
+        }
+    }
+}
