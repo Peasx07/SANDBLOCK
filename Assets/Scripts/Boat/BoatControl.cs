@@ -24,7 +24,7 @@ public class BoatControl : MonoBehaviour
     {
         if (Player.GetComponent<player>().DriveBoat)
         {
-            HandleBoatMovement();
+            // HandleBoatMovement();
             UpdatePlayerPositionAndRotation();
         }
         else

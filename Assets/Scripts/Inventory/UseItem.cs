@@ -5,33 +5,33 @@ using UnityEngine;
 public class UseItem : MonoBehaviour
 {
 
-    public GameObject CraftSystem3D;
-    public GameObject BuildSystem;
-    public GameObject HandTan;
-    public GameObject Inventory, CraftUI, CheckButton;
+    public CraftSystem CraftSystem3D;
+    public Build BuildSystem;
+    public SetInventory Inventory;
 
-    public GameObject playanim;
+    public player playanim;
 
     //CraftHand
     public GameObject original;
-    public Vector3 handpos;
-    public Quaternion handrot;
+    [HideInInspector] public Vector3 handpos;
+    [HideInInspector]public Quaternion handrot;
+    [HideInInspector]public GameObject Clone;
     public Transform parent;
     public GameObject Refff;
-    public GameObject Clone;
+    
 
     public void Ueeee(int tan_id, int actions, int i_id, TanGramValues tanGramValues)
     {
-        if (!Inventory.GetComponent<SetInventory>().see)
+        if (!Inventory.see)
         {
 
             if (actions == 1)//การกดใช้Itemใน Inventory
             {
-                CraftSystem3D.GetComponent<CraftSystem>().LoadTanGramBlueprints(tan_id, 1, 0, -2.5f,0, 0, i_id, tanGramValues);
+                CraftSystem3D.LoadTanGramBlueprints(tan_id, 1, 0, -2.5f,0, 0, i_id, tanGramValues);
             }
             else if (actions == 2)//WorldBuild
             {
-                BuildSystem.GetComponent<Build>().SelectObject(1, 0, -2.5f,0, 0, i_id);
+                BuildSystem.SelectObject(1, 0, -2.5f,0, 0, i_id);
             }
             else if (actions == 3)//Hammer
             {
@@ -58,7 +58,7 @@ public class UseItem : MonoBehaviour
 
 
                 }
-                playanim.GetComponent<player>().isCraft = false;
+                playanim.isCraft = false;
 
 
             }
@@ -70,7 +70,7 @@ public class UseItem : MonoBehaviour
     {
 
 
-        CraftSystem3D.GetComponent<CraftSystem>().LoadTanGramBlueprints(tan_id, 2, PosX, PosY, PosZ, Roted, i_id, tanGramValues);
+        CraftSystem3D.LoadTanGramBlueprints(tan_id, 2, PosX, PosY, PosZ, Roted, i_id, tanGramValues);
        
 
 
@@ -81,7 +81,7 @@ public class UseItem : MonoBehaviour
     {
 
 
-        BuildSystem.GetComponent<Build>().SelectObject(2, PosX, PosY, PosZ, Roted, i_id);
+        BuildSystem.SelectObject(2, PosX, PosY, PosZ, Roted, i_id);
     }
 
 

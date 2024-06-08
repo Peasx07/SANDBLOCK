@@ -7,20 +7,17 @@ using UnityEngine.UI;
 public class SetColor : MonoBehaviour, IPointerDownHandler
 {
 
-    [SerializeField] private GameObject ColorPickers;
+    [SerializeField] private ColorPicker ColorPickers;
     public bool CanSetColor;
     string hexColor;
     public void OnPointerDown(PointerEventData eventData)
     {
         if (CanSetColor)
         {
-            hexColor = ColorPickers.GetComponent<ColorPicker>().color;
+            hexColor = ColorPickers.color;
             if (hexColor != null)
             {
-
-                Debug.Log(ColorUtility.ToHtmlStringRGB(this.gameObject.GetComponent<RawImage>().color));
                 this.gameObject.GetComponent<RawImage>().color = HexToColor(hexColor);
-                print(HexToColor(hexColor));
             }
         }
     }

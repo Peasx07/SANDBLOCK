@@ -6,13 +6,16 @@ using UnityEngine.UI;
 
 public class ItemSlot : MonoBehaviour, IDropHandler, IPointerDownHandler
 {
+    [SerializeField] SetInventory setInventory;
     public void OnDrop(PointerEventData eventData)
     {
        Debug.Log("DropSlot");
        if(eventData.pointerDrag != null){
+            setInventory.DropOnSlot = true;
             eventData.pointerDrag.GetComponent<RectTransform>().anchoredPosition = GetComponent<RectTransform>().anchoredPosition;
-            // Debug.Log(eventData.pointerDrag.GetComponent<RectTransform>().name);
-            // Debug.Log(eventData.pointerDrag.GetComponent<RectTransform>().name);
+            
+       }else{
+        Debug.Log("Can't Drop");
        }
     }
 

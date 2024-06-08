@@ -149,7 +149,7 @@ public class ConfrimTangram : MonoBehaviour
                     {
                         if (a == 6)
                         {
-                            Debug.Log(TanV.Roted[a] + " R");
+                           
                             TamGram[a].transform.eulerAngles = new Vector3(TamGram[a].transform.eulerAngles.x, TamGram[a].transform.eulerAngles.y, TanV.Roted[a]);
                             // ob2[a].transform.eulerAngles = new Vector3(ob2[a].transform.eulerAngles.x, ob2[a].transform.eulerAngles.y, TanV.Roted[a]);
 

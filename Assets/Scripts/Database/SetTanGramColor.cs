@@ -24,7 +24,7 @@ public class SetTanGramColor : MonoBehaviour
     }
     public void SetColor()
     {
-        Debug.Log("Set 1");
+       
 
         for (int i = 0; i <= 6; i++)
         {
@@ -37,7 +37,7 @@ public class SetTanGramColor : MonoBehaviour
 
         }
 
-        Debug.Log("Set 2");
+       
 
         // build.BuildSucess = true
      
@@ -64,7 +64,7 @@ public class SetTanGramColor : MonoBehaviour
         {
             // build.BuildSucess = true;
         }
-        Debug.Log("Set 3");
+       
 
         build.BuildSucess = true;
 

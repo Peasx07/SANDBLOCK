@@ -4,10 +4,9 @@ using UnityEngine;
 
 public class SetInventory : MonoBehaviour
 {
-    [HideInInspector] public bool see;
-    public GameObject ItemSlots;
-    CheckItemSlot ItS;
-    public GameObject BG;
+    [HideInInspector] public bool see, DropOnSlot = false;
+    [SerializeField] private CheckItemSlot ItemSlots;
+    [SerializeField] private GameObject BG;
     RectTransform rec;
     private void Update()
     {
@@ -21,25 +20,25 @@ public class SetInventory : MonoBehaviour
     public void OpenBag()
     {
         see = !see;
-        ItS = ItemSlots.GetComponent<CheckItemSlot>();
+        ItemSlots = ItemSlots.GetComponent<CheckItemSlot>();
         BG.SetActive(!BG.activeSelf);
-        for (int i = 0; i < ItS.Slot.Length; i++)
+        for (int i = 0; i < ItemSlots.Slot.Length; i++)
         {
 
             if (i >= 3)
             {
-                ItS.Slot[i].SetActive(!ItS.Slot[i].activeSelf);
+                ItemSlots.Slot[i].SetActive(!ItemSlots.Slot[i].activeSelf);
             }
-            if (ItS.Itemes[i] != null)
+            if (ItemSlots.Itemes[i] != null)
             {
-                rec = ItS.Itemes[i].GetComponent<RectTransform>();
+                rec = ItemSlots.Itemes[i].GetComponent<RectTransform>();
                 // Debug.Log(Itemes[i].GetComponent<RectTransform>());
 
-                for (int n = 3; n < ItS.Slot.Length; n++)
+                for (int n = 3; n < ItemSlots.Slot.Length; n++)
                 {
-                    if (rec.anchoredPosition == ItS.Slot[n].GetComponent<RectTransform>().anchoredPosition)
+                    if (rec.anchoredPosition == ItemSlots.Slot[n].GetComponent<RectTransform>().anchoredPosition)
                     {
-                        ItS.Itemes[i].SetActive(!ItS.Itemes[i].activeSelf);
+                        ItemSlots.Itemes[i].SetActive(!ItemSlots.Itemes[i].activeSelf);
                     }
                 }
             }

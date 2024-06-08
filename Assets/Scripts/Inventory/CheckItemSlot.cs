@@ -17,11 +17,9 @@ public class CheckItemSlot : MonoBehaviour
     [SerializeField] private CraftTangram CraftTangram;
     [SerializeField] private CraftSystem craftSystem;
     [SerializeField] private TanGramValues TanGramMaster;
+    [SerializeField] private GameObject ItemPrefab, Inventory, GiftBox;
 
     public Build CanBuild;
-
-    [SerializeField] private GameObject ItemPrefab, Inventory, GiftBox, TangramMaster;
-    public GameObject runsc;
     RectTransform rec;
     ItemData ItD;
     TanGramValues tanGramValues;
@@ -204,9 +202,7 @@ public class CheckItemSlot : MonoBehaviour
 
                     CraftTangram.Length = ItD.i_id.Length;
                     CraftTangram.init();
-                    Debug.Log("First DisX list: " + string.Join(", ", ItD.DistanceX[0]));
-                    Debug.Log("First DisY list: " + string.Join(", ", ItD.DistanceY[0]));
-                    Debug.Log("First Roted list: " + string.Join(", ", ItD.RotedBp[0]));
+                   
                     for (int i = 0; i < ItD.i_id.Length; i++)
                     {
                         //Color Values
@@ -376,7 +372,7 @@ public class CheckItemSlot : MonoBehaviour
                     }
                     CanBuild.BuildSucess = true;
 
-                    Debug.Log("BuildSuceess" + Time.deltaTime);
+                   
                     c = 0;
                     www.Dispose();
 

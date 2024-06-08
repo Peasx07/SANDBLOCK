@@ -33,7 +33,6 @@ namespace CheckServer
                 }
                 else
                 {
-                    Debug.Log(www.downloadHandler.text);
 
                     if (www.downloadHandler.text == "1")
                     {

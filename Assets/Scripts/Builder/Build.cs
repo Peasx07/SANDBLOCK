@@ -188,29 +188,29 @@ public class Build : MonoBehaviour
         }
         else if (action == 2)//Build Auto
         {
-            Debug.Log("Step 1");
+            
 
             pendingObject = Instantiate(objects[0], new Vector3(PosX, PosY, PosZ), Quaternion.Euler(0, Roted, 0));
-            Debug.Log("Step 2");
+            
 
             for (int i = 7; i < objects[0].transform.childCount; i++)
             {
                 Destroy(objects[0].transform.GetChild(i).gameObject);
             }
-            Debug.Log("Step 3");
+            
 
             pendingObject.name = i_id.ToString();
             //Check TanGramValues
             tanGramValues = pendingObject.GetComponent<TanGramValues>();
             setTanGramColor = pendingObject.GetComponent<SetTanGramColor>();
             destroyBuild = pendingObject.GetComponent<DestroyBuild>();
-            Debug.Log("Step 4");
+            
             
             setTanGramColor.SetColor();//Bug
-            Debug.Log("Step 5");
+            
 
             destroyBuild.SetDestroy();
-            Debug.Log("Step 6");
+            
 
             if (tanGramValues.TanAction == 6 || tanGramValues.TanAction == 5)
             {
@@ -218,7 +218,7 @@ public class Build : MonoBehaviour
                 setTanGramColor.SetAI();
             }
             pendingObject = null;
-            Debug.Log("Step 7");
+            
 
             // BuildSucess = true;
         }

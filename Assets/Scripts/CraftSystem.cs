@@ -17,17 +17,16 @@ public class CraftSystem : MonoBehaviour
     private GameObject ob1;
     public GameObject[] ob2 = new GameObject[7];
     public GameObject[] StickerValue = new GameObject[5];
-    public float dviX = 16;
+    public float dviX = 15;
     public float dviY = 15;
     public float dviXS = 18;
     public float dviYS = 15;
 
 
     public GameObject[] TanMaster;
-    public GameObject ItemManager;
-    public GameObject playanim;
+    [SerializeField]private UseItem ItemManager;
+    [SerializeField]private player playanim;
     public GameObject Sticker;
-    public Material[] sticker = new Material[2];
     private Transform TanMasTran;
     public TMP_Dropdown tt;
     // [SerializeField] private GameObject HammerBtn
@@ -105,7 +104,7 @@ public class CraftSystem : MonoBehaviour
 
                     if (Tanv.action == 1)
                     {
-                        playanim.GetComponent<player>().isCraft = true;
+                        playanim.isCraft = true;
                         // playanim.GetComponent<Animator>().StopPlayback();
                         // playanim.GetComponent<Animator>().Play("craft");
 
@@ -260,7 +259,7 @@ public class CraftSystem : MonoBehaviour
 
         if (BuildAction == 1)//ManualBuild Or Hammer
         {
-            ItemManager.GetComponent<UseItem>().Ueeee(0, Tanv.action == 1 ? 3 : 2, i_id, tanGramValues);
+            ItemManager.Ueeee(0, Tanv.action == 1 ? 3 : 2, i_id, tanGramValues);
 
         }
         else if (BuildAction == 2)//Build Auto

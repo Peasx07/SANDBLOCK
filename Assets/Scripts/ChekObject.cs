@@ -185,7 +185,7 @@ public class ChekObject : MonoBehaviour
 
 
 
-    public Vector3 pointToTransform;
+    public Vector3 pointToTransform = new Vector3(-12.83f, -32.64f, 0);
     public float rx;
     public float ry;
     public void Seet()

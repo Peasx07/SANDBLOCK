@@ -3,23 +3,30 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using System;
+using System.IO.Compression;
 public class DragAndDropItem : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, IEndDragHandler, IDragHandler, IDropHandler
 {
     [SerializeField] private Canvas canvas;
     private RectTransform rectTransform;
     private CanvasGroup canvasGroup;
-    public GameObject Inventory;
-    public GameObject ItemMange;
+    public SetInventory Inventory;
+    public UseItem ItemMange;
     public GameObject MainUI;
+    public Vector2 StartPos;
     private void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
         canvasGroup = GetComponent<CanvasGroup>();
     }
+
+    private void Start() {
+        StartPos = GetComponent<RectTransform>().anchoredPosition;
+    }
+
     public void OnBeginDrag(PointerEventData eventData)
     {
         // if(Inventory.activeSelf)
-        if (Inventory.GetComponent<SetInventory>().see)
+        if (Inventory.see)
         {
             Debug.Log("OnBeginDrag");
             canvasGroup.alpha = .6f;
@@ -29,7 +36,7 @@ public class DragAndDropItem : MonoBehaviour, IPointerDownHandler, IBeginDragHan
 
     public void OnDrag(PointerEventData eventData)
     {
-        if (Inventory.GetComponent<SetInventory>().see)
+        if (Inventory.see)
         {
             Debug.Log("OnDrag");
             rectTransform.anchoredPosition += eventData.delta / canvas.scaleFactor;
@@ -38,9 +45,15 @@ public class DragAndDropItem : MonoBehaviour, IPointerDownHandler, IBeginDragHan
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        if (Inventory.GetComponent<SetInventory>().see)
+        if (Inventory.see)
         {
             Debug.Log("OnEndDrag");
+            if(!Inventory.DropOnSlot){
+                eventData.pointerDrag.GetComponent<RectTransform>().anchoredPosition = StartPos;
+            }else{
+                StartPos = GetComponent<RectTransform>().anchoredPosition;
+                Inventory.DropOnSlot = false;
+            }
             canvasGroup.alpha = 1f;
             canvasGroup.blocksRaycasts = true;
             Debug.Log("---------------------------------");
@@ -52,14 +65,14 @@ public class DragAndDropItem : MonoBehaviour, IPointerDownHandler, IBeginDragHan
     public void OnPointerDown(PointerEventData eventData)
     {
 
-        if (!Inventory.GetComponent<SetInventory>().see)
+        if (!Inventory.see)
         {
             itname = eventData.pointerCurrentRaycast.gameObject.name.Split("_");
                 Debug.Log(itname[2]);
             if (itname[2] == "1")
             {
                 MainUI.SetActive(false);
-                ItemMange.GetComponent<UseItem>().Ueeee(Int32.Parse(itname[1]), 1, Int32.Parse(itname[0]), this.gameObject.GetComponent<TanGramValues>());
+                ItemMange.Ueeee(Int32.Parse(itname[1]), 1, Int32.Parse(itname[0]), this.gameObject.GetComponent<TanGramValues>());
 
             }
             // else if (itname[2] == "2")
@@ -78,7 +91,7 @@ public class DragAndDropItem : MonoBehaviour, IPointerDownHandler, IBeginDragHan
 
     public void OnDrop(PointerEventData eventData)
     {
-        if (Inventory.GetComponent<SetInventory>().see)
+        if (Inventory.see)
         {
             Debug.Log("Drop");
         }
