@@ -33,7 +33,11 @@ public class DestroyBuild : MonoBehaviour
 
       for (int i = 0; i <= 6; i++)
       {
-         TanChi[i] = this.gameObject.transform.GetChild(i).gameObject;
+         if (TanChi[i] == null)
+         {
+            TanChi[i] = this.gameObject.transform.GetChild(i).gameObject;
+
+         }
          TanChi[i].GetComponent<CheckDestroyTangram>().MasterItem = this.gameObject;
 
       }

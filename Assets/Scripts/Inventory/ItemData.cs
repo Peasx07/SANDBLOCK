@@ -14,11 +14,15 @@ public class ItemData
    public float[] PosY { get; set; }
    public float[] PosZ { get; set; }
    public int[] Roted { get; set; }
-   public string[] ColorB1, ColorB2, ColorMed, ColorSmall1, ColorSmall2, ColorTrep, ColorSqure;
-   public float[] SDisX1, SDisX2, SDisX3, SDisX4, SDisX5;
-   public float[] SDisY1, SDisY2, SDisY3, SDisY4, SDisY5;
-   public string[] Sim1, Sim2, Sim3, Sim4, Sim5;
-   public string[] Sn1, Sn2, Sn3, Sn4, Sn5;
+   public int[] BirdRotedStage { get; set; }
+   public int[] RabbitRotedStage { get; set; }
+   public int[] BoatRotedStage { get; set; }
+   public int[] BoatStandPoint { get; set; }
+   public List<List<string>> Color;
+   public List<List<float>> SDisX;
+   public List<List<float>> SDisY;
+   public List<List<string>> Sim;
+   public List<List<string>> Sn;
    public List<List<float>> DistanceX;
    public List<List<float>> DistanceY;
    public List<List<float>> RotedBp;

@@ -125,6 +125,7 @@ public class Build : MonoBehaviour
             {
                 pendingObject.GetComponent<BirdRandom>().CanFly = true;
                 pendingObject.GetComponent<BirdRandom>().CanRunSc = true;
+                pendingObject.GetComponent<BirdRandom>().MoveAnim = true;
 
                 // StartCoroutine(pendingObject.GetComponent<BirdRandom>().MoveObject());
                 Debug.LogWarning("Birddddddd");
@@ -235,6 +236,7 @@ public class Build : MonoBehaviour
             if (tanGramValues.TanAction == 5)
             {
                 pendingObject.GetComponent<BirdRandom>().CanFly = false;
+                pendingObject.GetComponent<BirdRandom>().MoveAnim = false;
 
                 //Canfly == false
             }

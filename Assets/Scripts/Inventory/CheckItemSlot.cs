@@ -153,12 +153,6 @@ public class CheckItemSlot : MonoBehaviour
     }
 
 
-    string[] Colors = new string[7];
-    float[] SDisX = new float[5];
-    float[] SDisY = new float[5];
-    string[] Sim = new string[5];
-    string[] Sn = new string[5];
-    int c;
     bool HaveGiveBox;
 
     IEnumerator LoadItems(int actionsss)
@@ -202,67 +196,34 @@ public class CheckItemSlot : MonoBehaviour
 
                     CraftTangram.Length = ItD.i_id.Length;
                     CraftTangram.init();
-                   
+
                     for (int i = 0; i < ItD.i_id.Length; i++)
                     {
-                        //Color Values
-                        Colors = new string[7];
-                        Colors[0] = ItD.ColorB1[i];
-                        Colors[1] = ItD.ColorB2[i];
-                        Colors[2] = ItD.ColorMed[i];
-                        Colors[3] = ItD.ColorSmall1[i];
-                        Colors[4] = ItD.ColorSmall2[i];
-                        Colors[5] = ItD.ColorTrep[i];
-                        Colors[6] = ItD.ColorSqure[i];
-                        //Sticker Value
-                        //X Values
-                        SDisX = new float[5];
-                        SDisX[0] = ItD.SDisX1[i];
-                        SDisX[1] = ItD.SDisX2[i];
-                        SDisX[2] = ItD.SDisX3[i];
-                        SDisX[3] = ItD.SDisX4[i];
-                        SDisX[4] = ItD.SDisX5[i];
-                        //Y Values
-                        SDisY = new float[5];
-                        SDisY[0] = ItD.SDisY1[i];
-                        SDisY[1] = ItD.SDisY2[i];
-                        SDisY[2] = ItD.SDisY3[i];
-                        SDisY[3] = ItD.SDisY4[i];
-                        SDisY[4] = ItD.SDisY5[i];
-                        //SImage
-                        Sim = new string[5];
-                        Sim[0] = ItD.Sim1[i];
-                        Sim[1] = ItD.Sim2[i];
-                        Sim[2] = ItD.Sim3[i];
-                        Sim[3] = ItD.Sim4[i];
-                        Sim[4] = ItD.Sim5[i];
-                        //SName
-                        Sn = new string[5];
-                        Sn[0] = ItD.Sn1[i];
-                        Sn[1] = ItD.Sn2[i];
-                        Sn[2] = ItD.Sn3[i];
-                        Sn[3] = ItD.Sn4[i];
-                        Sn[4] = ItD.Sn5[i];
-
-
-                        tanGramValues.Color = Colors;
-                        tanGramValues.SDisX = SDisX;
-                        tanGramValues.SDisY = SDisY;
-                        tanGramValues.Sim = Sim;
-                        tanGramValues.Sn = Sn;
+                        tanGramValues.Color = ItD.Color[i].ToArray();
+                        tanGramValues.SDisX = ItD.SDisX[i].ToArray(); ;
+                        tanGramValues.SDisY = ItD.SDisY[i].ToArray(); ;
+                        tanGramValues.Sim = ItD.Sim[i].ToArray(); ;
+                        tanGramValues.Sn = ItD.Sn[i].ToArray(); ;
                         tanGramValues.TanAction = ItD.action[i];
+                        tanGramValues.BirdRotedStage = ItD.BirdRotedStage[i];
+                        tanGramValues.RabbitRotedStage = ItD.RabbitRotedStage[i];
+                        tanGramValues.BoatRotedStage = ItD.BoatRotedStage[i];
+                        tanGramValues.BoatStandPoint = ItD.BoatStandPoint[i];
                         // tanGramValues = GetComponent<TanGramValues>();  
 
                         if (ItD.i_status[i] == 3 && actionsss == 1)
                         {
                             // runsc.GetComponent<UseItem>().BuildAuto(ItD.tan_id[i], 1, ItD.PosX[i], ItD.PosY[i], ItD.PosZ[i], ItD.Roted[i], ItD.i_id[i], tanGramValues);
-                            TanGramMaster.Color = Colors;
-                            TanGramMaster.SDisX = SDisX;
-                            TanGramMaster.SDisY = SDisY;
-                            TanGramMaster.Sim = Sim;
-                            TanGramMaster.Sn = Sn;
+                            TanGramMaster.Color = ItD.Color[i].ToArray();
+                            TanGramMaster.SDisX = ItD.SDisX[i].ToArray(); ;
+                            TanGramMaster.SDisY = ItD.SDisY[i].ToArray(); ;
+                            TanGramMaster.Sim = ItD.Sim[i].ToArray(); ;
+                            TanGramMaster.Sn = ItD.Sn[i].ToArray(); ;
                             TanGramMaster.TanAction = ItD.action[i];
-
+                            TanGramMaster.BirdRotedStage = ItD.BirdRotedStage[i];
+                            TanGramMaster.RabbitRotedStage = ItD.RabbitRotedStage[i];
+                            TanGramMaster.BoatRotedStage = ItD.BoatRotedStage[i];
+                            TanGramMaster.BoatStandPoint = ItD.BoatStandPoint[i];
                             // craftSystem.LoadTanGramBlueprints(ItD.tan_id[i], 2, ItD.PosX[i], ItD.PosY[i], ItD.PosZ[i], ItD.Roted[i], ItD.i_id[i], tanGramValues);
                             craftSystem.Tanv.DistanceX = ItD.DistanceX[i].ToArray();
                             craftSystem.Tanv.DistanceY = ItD.DistanceY[i].ToArray();
@@ -272,7 +233,7 @@ public class CheckItemSlot : MonoBehaviour
                             craftSystem.Tanv.scale = ItD.scale[i];
                             craftSystem.Tanv.ob_name = ItD.ob_name[i];
 
-                            
+
                             craftSystem.CraftTan(2, ItD.PosX[i], ItD.PosY[i], ItD.PosZ[i], ItD.Roted[i], ItD.i_id[i], tanGramValues);
 
                             // tanGramValues = new TanGramValues();
@@ -302,11 +263,15 @@ public class CheckItemSlot : MonoBehaviour
 
 
                             newChild.GetComponent<TanGramValues>().Color = GetComponent<TanGramValues>().Color;
-                            newChild.GetComponent<TanGramValues>().SDisX = SDisX;
-                            newChild.GetComponent<TanGramValues>().SDisY = SDisY;
-                            newChild.GetComponent<TanGramValues>().Sim = Sim;
-                            newChild.GetComponent<TanGramValues>().Sn = Sn;
+                            newChild.GetComponent<TanGramValues>().SDisX = ItD.SDisX[i].ToArray(); ;
+                            newChild.GetComponent<TanGramValues>().SDisY = ItD.SDisY[i].ToArray(); ;
+                            newChild.GetComponent<TanGramValues>().Sim = ItD.Sim[i].ToArray(); ;
+                            newChild.GetComponent<TanGramValues>().Sn = ItD.Sn[i].ToArray(); ;
                             newChild.GetComponent<TanGramValues>().TanAction = ItD.action[i];
+                            newChild.GetComponent<TanGramValues>().BirdRotedStage = ItD.BirdRotedStage[i];
+                            newChild.GetComponent<TanGramValues>().RabbitRotedStage = ItD.RabbitRotedStage[i];
+                            newChild.GetComponent<TanGramValues>().BoatRotedStage = ItD.BoatRotedStage[i];
+                            newChild.GetComponent<TanGramValues>().BoatStandPoint = ItD.BoatStandPoint[i];
 
 
                             newChild.GetComponent<UnityEngine.UI.Image>().sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), Vector2.zero);
@@ -338,31 +303,26 @@ public class CheckItemSlot : MonoBehaviour
                         {
                             // CanBuild.BuildSucess = true;
                         }
-                        Colors = new string[7];
+
                         CanBuild.BuildSucess = true;
 
                         yield return new WaitUntil(() => CanBuild.BuildSucess);
 
-                        // yield return new WaitForSeconds(.2f);
-                        // c++;
-                        // Debug.Log(CanBuild.BuildSucess + " :BEF");
                         if (CanBuild.BuildSucess)
                         {
-                            // c++;
-
                             CanBuild.BuildSucess = false;
-
                         }
-                        // Debug.Log(CanBuild.BuildSucess + " :After");
 
-                        // Debug.Log(c + " : Time");
+
                     }
+
                     CraftTangram.SetValsss();
                     if (Usehammers.use)
                     {
                         HaveGiveBox = true;
                         Destroy(GiftBox);
                     }
+
                     if (!HaveGiveBox)
                     {
                         if (GiftBox != null)
@@ -370,10 +330,11 @@ public class CheckItemSlot : MonoBehaviour
                             GiftBox.SetActive(true);
                         }
                     }
+
                     CanBuild.BuildSucess = true;
 
-                   
-                    c = 0;
+
+
                     www.Dispose();
 
                 }
@@ -398,6 +359,7 @@ public class CheckItemSlot : MonoBehaviour
         {
             SlotValue[i] = 0;
         }
+
         for (int i = 0; i < Itemes.Length; i++)
         {
             if (Itemes[i] != null)
@@ -438,24 +400,4 @@ public class CheckItemSlot : MonoBehaviour
     }
 
 
-
-
-    private Texture2D LoadTextureFromFile(string path)
-    {
-        Texture2D texture = null;
-        byte[] fileData;
-
-        if (File.Exists(path))
-        {
-            fileData = File.ReadAllBytes(path);
-            texture = new Texture2D(2, 2);
-            texture.LoadImage(fileData); // LoadImage auto-resizes the texture dimensions.
-        }
-        else
-        {
-            Debug.LogError("File not found at path: " + path);
-        }
-
-        return texture;
-    }
 }

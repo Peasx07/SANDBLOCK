@@ -11,6 +11,8 @@ TagManager:
   - use
   - player
   - bridge
+  - sticker
+  - tangram
   layers:
   - Default
   - TransparentFX

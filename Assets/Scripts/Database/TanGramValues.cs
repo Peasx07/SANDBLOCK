@@ -10,5 +10,9 @@ public class TanGramValues : MonoBehaviour
        public string[] Sim = new string[5];
        public string[] Sn = new string[5];
        public int TanAction = 0;
+       public int BirdRotedStage = 0;
+       public int RabbitRotedStage = 0;
+       public int BoatRotedStage = 0;
+       public int BoatStandPoint = 0;
 
 }

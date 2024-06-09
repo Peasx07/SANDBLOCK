@@ -841,7 +841,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh32382
+  m_Name: pb_Mesh698138
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -16064,7 +16064,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh31286
+  m_Name: pb_Mesh697042
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -23215,7 +23215,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh32906
+  m_Name: pb_Mesh698662
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -24334,6 +24334,10 @@ MonoBehaviour:
   - 
   - 
   TanAction: 0
+  BirdRotedStage: 0
+  RabbitRotedStage: 0
+  BoatRotedStage: 0
+  BoatStandPoint: 0
 --- !u!1 &710478853
 GameObject:
   m_ObjectHideFlags: 0
@@ -32389,7 +32393,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh32284
+  m_Name: pb_Mesh698040
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -33351,6 +33355,10 @@ MonoBehaviour:
   - 
   - 
   TanAction: 0
+  BirdRotedStage: 0
+  RabbitRotedStage: 0
+  BoatRotedStage: 0
+  BoatStandPoint: 0
 --- !u!1 &993307616
 GameObject:
   m_ObjectHideFlags: 0
@@ -37087,7 +37095,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh32370
+  m_Name: pb_Mesh698126
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -39198,7 +39206,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh31168
+  m_Name: pb_Mesh696924
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -46184,7 +46192,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh31638
+  m_Name: pb_Mesh697394
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -47135,6 +47143,7 @@ MonoBehaviour:
   - {fileID: 564969653}
   - {fileID: 758828152}
   - {fileID: 2004862677}
+  StickerSlot: 24
 --- !u!1 &1447422773
 GameObject:
   m_ObjectHideFlags: 0
@@ -47464,7 +47473,7 @@ GameObject:
   - component: {fileID: 1465223034}
   m_Layer: 3
   m_Name: Quad
-  m_TagString: Untagged
+  m_TagString: sticker
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -67215,6 +67224,15 @@ MonoBehaviour:
   Player: {fileID: 919132148655039890}
   Cube: {fileID: 19799683}
   CubeClone: {fileID: 0}
+  destroyBuild: {fileID: 2109273991}
+  TangramObj:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!114 &2109273997
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67260,6 +67278,10 @@ MonoBehaviour:
   - 
   - 
   TanAction: 0
+  BirdRotedStage: 0
+  RabbitRotedStage: 0
+  BoatRotedStage: 0
+  BoatStandPoint: 0
 --- !u!1 &2111849578
 GameObject:
   m_ObjectHideFlags: 0
@@ -87220,6 +87242,10 @@ MonoBehaviour:
   - 
   - 
   TanAction: 0
+  BirdRotedStage: 0
+  RabbitRotedStage: 0
+  BoatRotedStage: 0
+  BoatStandPoint: 0
 --- !u!4 &8695602871265486644
 Transform:
   m_ObjectHideFlags: 0

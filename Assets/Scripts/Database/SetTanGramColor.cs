@@ -13,7 +13,8 @@ public class SetTanGramColor : MonoBehaviour
     public GameObject Player;
     public GameObject Cube, CubeClone;
     BoatControl boatControl;
-
+    [SerializeField] private DestroyBuild destroyBuild;
+    [SerializeField] private GameObject[] TangramObj = new GameObject[7];
     Color Coll;
     void Start()
     {
@@ -24,7 +25,7 @@ public class SetTanGramColor : MonoBehaviour
     }
     public void SetColor()
     {
-       
+
 
         for (int i = 0; i <= 6; i++)
         {
@@ -37,10 +38,12 @@ public class SetTanGramColor : MonoBehaviour
 
         }
 
-       
+        if(tangramValue.TanAction != 3){
+            // destroyBuild.SetDestroy();
+        }
 
         // build.BuildSucess = true
-     
+
         if (tangramValue.TanAction == 5 || tangramValue.TanAction == 6)
         {
             transform.localScale = new Vector3(0.3f, 0.3f, 0.3f);
@@ -48,23 +51,45 @@ public class SetTanGramColor : MonoBehaviour
         }
         else if (tangramValue.TanAction == 3)
         {
-            // CubeClone = Instantiate(Cube, this.transform);
-            // CubeClone.transform.localPosition = new Vector3(-5.51f, 3.13f, 0);
+
             boatControl = this.gameObject.AddComponent<BoatControl>();
             boatControl.Player = Player;
-            // boatControl.PointBox = CubeClone;
+
             for (int i = 0; i <= 6; i++)
             {
                 this.gameObject.transform.GetChild(i).GetComponent<CheckDestroyTangram>().boatControl = boatControl;
             }
-            // build.BuildSucess = true;
+            GameObject obj;
+            obj = Instantiate(new GameObject("Roted"), transform);
+            obj.transform.localPosition = Vector3.zero;
+            obj.AddComponent<CheckDestroyTangram>();
+            obj.GetComponent<CheckDestroyTangram>().MasterItem = gameObject.transform.GetChild(1).GetComponent<CheckDestroyTangram>().MasterItem;
+            obj.GetComponent<CheckDestroyTangram>().PlayerAnim = gameObject.transform.GetChild(1).GetComponent<CheckDestroyTangram>().PlayerAnim;
+            for (int n = gameObject.transform.childCount - 1; n >= 0; n--)
+            {
+                // Debug.Log();
+                if (gameObject.transform.GetChild(n).tag == "build")
+                {
+                    for(int i=0; i < 7; i++){
+                        if(TangramObj[i] == null){
+                            TangramObj[i]  = gameObject.transform.GetChild(n).gameObject;
+                            break;
+                        }                        
+                    }
+                    gameObject.transform.GetChild(n).transform.parent = obj.transform;
+                    
+                }
 
+
+            }
+            destroyBuild.TanChi = TangramObj;
+            destroyBuild.SetDestroy();
         }
         else
         {
             // build.BuildSucess = true;
         }
-       
+
 
         build.BuildSucess = true;
 
@@ -87,10 +112,19 @@ public class SetTanGramColor : MonoBehaviour
 
 
             }
+            if (tangramValue.BirdRotedStage == 1)
+            {
+                obj.transform.localRotation = Quaternion.Euler(0, 87, 0);
 
-            obj.transform.localRotation = Quaternion.Euler(0, 87, 0);
+            }
+            else if (tangramValue.BirdRotedStage == 2)
+            {
+                obj.transform.localRotation = Quaternion.Euler(0, 267, 0);
+
+            }
 
             gameObject.AddComponent<BirdRandom>();
+            gameObject.GetComponent<BirdRandom>().RefTranFrom = obj.transform;
         }
         else if (tangramValue.TanAction == 6)
         {//Rabbit  95
@@ -110,7 +144,14 @@ public class SetTanGramColor : MonoBehaviour
 
             }
 
-            obj.transform.localRotation = Quaternion.Euler(0, 95, 0);
+            if (tangramValue.RabbitRotedStage == 1)
+            {
+                obj.transform.localRotation = Quaternion.Euler(0, 95, 0);
+            }
+            else if (tangramValue.RabbitRotedStage == 2)
+            {
+                obj.transform.localRotation = Quaternion.Euler(0, 275, 0);
+            }
 
             gameObject.AddComponent<NavMeshAgent>();
             gameObject.GetComponent<NavMeshAgent>().radius = 3.12f;

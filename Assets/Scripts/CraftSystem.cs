@@ -74,6 +74,10 @@ public class CraftSystem : MonoBehaviour
             TanMaster[0].GetComponent<TanGramValues>().Sim = tanGramValues.Sim;
             TanMaster[0].GetComponent<TanGramValues>().Sn = tanGramValues.Sn;
             TanMaster[0].GetComponent<TanGramValues>().TanAction = tanGramValues.TanAction;
+            TanMaster[0].GetComponent<TanGramValues>().BirdRotedStage = tanGramValues.BirdRotedStage;
+            TanMaster[0].GetComponent<TanGramValues>().RabbitRotedStage = tanGramValues.RabbitRotedStage;
+            TanMaster[0].GetComponent<TanGramValues>().BoatRotedStage = tanGramValues.BoatRotedStage;
+            TanMaster[0].GetComponent<TanGramValues>().BoatStandPoint = tanGramValues.BoatStandPoint;
         }
 
 

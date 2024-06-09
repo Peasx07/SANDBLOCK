@@ -16,6 +16,7 @@ public class BirdRandom : MonoBehaviour
     Vector3 currentEulerAngles;
     Quaternion newLocalRotation;
     Transform AniTran;
+    [HideInInspector] public Transform RefTranFrom;
     public float timer = 0f, animationDuration = .2f;
     public float actionDuration = .15f;
     bool a;
@@ -25,7 +26,7 @@ public class BirdRandom : MonoBehaviour
         Vector3 newPosition = transform.position;
         newPosition.y = -2.5f;
         transform.position = newPosition;
-        AniTran = transform.GetChild(0);
+        AniTran = RefTranFrom;
 
         StartCoroutine(MoveObject());
     }
@@ -40,47 +41,52 @@ public class BirdRandom : MonoBehaviour
 
     private void Update()
     {
-        if (MoveAnim)
+        if (CanFly)
         {
-            currentEulerAngles = transform.GetChild(0).localRotation.eulerAngles;
 
-            timer += Time.deltaTime;
-            if (timer >= actionDuration)
+
+            if (MoveAnim)
             {
-                // Reset timer
-                timer = 0f;
-                if (a)
+                currentEulerAngles = RefTranFrom.localRotation.eulerAngles;
+
+                timer += Time.deltaTime;
+                if (timer >= actionDuration)
                 {
-                    action--;
+                    // Reset timer
+                    timer = 0f;
+                    if (a)
+                    {
+                        action--;
+                    }
+                    else
+                    {
+                        action++;
+                    }
+
+                    // Set newLocalRotation based on action
+                    if (action == 1)
+                    {
+                        newLocalRotation = Quaternion.Euler(currentEulerAngles.x, currentEulerAngles.y, 10);
+                        a = false;
+
+                    }
+                    else if (action == 2)
+                    {
+                        newLocalRotation = Quaternion.Euler(currentEulerAngles.x, currentEulerAngles.y, 0);
+                    }
+                    else if (action == 3)
+                    {
+                        newLocalRotation = Quaternion.Euler(currentEulerAngles.x, currentEulerAngles.y, -10);
+                        a = true;
+                    }
                 }
+
+
                 else
                 {
-                    action++;
+                    float t = Mathf.Clamp01(timer / actionDuration);
+                    AniTran.localRotation = Quaternion.Slerp(AniTran.localRotation, newLocalRotation, t);
                 }
-
-                // Set newLocalRotation based on action
-                if (action == 1)
-                {
-                    newLocalRotation = Quaternion.Euler(currentEulerAngles.x, currentEulerAngles.y, 10);
-                    a = false;
-
-                }
-                else if (action == 2)
-                {
-                    newLocalRotation = Quaternion.Euler(currentEulerAngles.x, currentEulerAngles.y, 0);
-                }
-                else if (action == 3)
-                {
-                    newLocalRotation = Quaternion.Euler(currentEulerAngles.x, currentEulerAngles.y, -10);
-                    a = true;
-                }
-            }
-
-
-            else
-            {
-                float t = Mathf.Clamp01(timer / actionDuration);
-                AniTran.localRotation = Quaternion.Slerp(AniTran.localRotation, newLocalRotation, t);
             }
         }
     }
@@ -93,6 +99,11 @@ public class BirdRandom : MonoBehaviour
 
             if (CanFly)
             {
+
+                if (!CanFly)
+                {
+                    break;
+                }
                 loopCount = 0;
                 Vector3 startPosition = transform.position;
                 targetPosition = new Vector3(startPosition.x, 3.5f, startPosition.z);
@@ -101,6 +112,11 @@ public class BirdRandom : MonoBehaviour
                 float elapsedTime = 0f;
                 while (elapsedTime < durationup && CanFly)
                 {
+
+                    if (!CanFly)
+                    {
+                        break;
+                    }
                     if (transform == null) yield break;
                     float t = elapsedTime / durationup;
                     transform.position = Vector3.Lerp(startPosition, targetPosition, t);
@@ -116,6 +132,10 @@ public class BirdRandom : MonoBehaviour
 
                 while (loopCount < 2 && CanFly)//Raddom การบิน2ครั้ง
                 {
+                    if (!CanFly)
+                    {
+                        break;
+                    }
                     if (transform == null) yield break;
                     ranxz();
 
@@ -129,6 +149,11 @@ public class BirdRandom : MonoBehaviour
 
                     while (elapsedTime < durationfly && CanFly)
                     {
+
+                        if (!CanFly)
+                        {
+                            break;
+                        }
                         float t = elapsedTime / durationfly;
                         transform.position = Vector3.Lerp(startPosition, BirdRan, t);
                         // transform.position = Vector3.Lerp(BirdRan, moveToRandomPosition, t);
@@ -147,10 +172,15 @@ public class BirdRandom : MonoBehaviour
 
                 while (elapsedTime < durationfly && CanFly)
                 {
+
+                    if (!CanFly)
+                    {
+                        break;
+                    }
                     if (transform == null) yield break;
                     float t = elapsedTime / durationfly;
-                    transform.position = Vector3.Lerp(targetPosition, moveBackTo8, t);
-
+                    transform.position = Vector3.Lerp(targetPosition, moveBackTo8, 1);
+                 
                     if (targetRotations == Quaternion.identity) // Check if target rotation has not been set
                     {
                         // Calculate target rotation only once
