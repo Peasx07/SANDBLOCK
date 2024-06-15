@@ -16,7 +16,7 @@ public class CraftSystem : MonoBehaviour
 
     private GameObject ob1;
     public GameObject[] ob2 = new GameObject[7];
-    public GameObject[] StickerValue = new GameObject[5];
+    public GameObject[] StickerValue;
     public float dviX = 15;
     public float dviY = 15;
     public float dviXS = 18;
@@ -24,8 +24,8 @@ public class CraftSystem : MonoBehaviour
 
 
     public GameObject[] TanMaster;
-    [SerializeField]private UseItem ItemManager;
-    [SerializeField]private player playanim;
+    [SerializeField] private UseItem ItemManager;
+    [SerializeField] private player playanim;
     public GameObject Sticker;
     private Transform TanMasTran;
     public TMP_Dropdown tt;
@@ -35,8 +35,9 @@ public class CraftSystem : MonoBehaviour
     private float[] DisX = new float[7];
     private float[] DisY = new float[7];
     public float[] SX, SY;
-    public string[] Sim = new string[5];
-    public string[] Sn = new string[5];
+    public List<string> Sim, Sn;
+    public List<float> Scale;
+    public List<int> SRoted;
 
     //Public Class
     public TangramValue Tanv = new TangramValue();
@@ -66,13 +67,17 @@ public class CraftSystem : MonoBehaviour
     {
 
 
-        if (BuildAction != 2)
+        if (BuildAction != 2)//Manual Build
         {
+
             TanMaster[0].GetComponent<TanGramValues>().Color = tanGramValues.Color;
+            TanMaster[0].GetComponent<TanGramValues>().SId = tanGramValues.SId;
             TanMaster[0].GetComponent<TanGramValues>().SDisX = tanGramValues.SDisX;
             TanMaster[0].GetComponent<TanGramValues>().SDisY = tanGramValues.SDisY;
             TanMaster[0].GetComponent<TanGramValues>().Sim = tanGramValues.Sim;
             TanMaster[0].GetComponent<TanGramValues>().Sn = tanGramValues.Sn;
+            TanMaster[0].GetComponent<TanGramValues>().SRo = tanGramValues.SRo;
+            TanMaster[0].GetComponent<TanGramValues>().SSc = tanGramValues.SSc;
             TanMaster[0].GetComponent<TanGramValues>().TanAction = tanGramValues.TanAction;
             TanMaster[0].GetComponent<TanGramValues>().BirdRotedStage = tanGramValues.BirdRotedStage;
             TanMaster[0].GetComponent<TanGramValues>().RabbitRotedStage = tanGramValues.RabbitRotedStage;
@@ -141,7 +146,7 @@ public class CraftSystem : MonoBehaviour
 
     }
     string[] Colors = new string[7];
-    Renderer renderer;
+
     //    public RectTransform[] rectTransforms;
     //    public RectTransform[] rectTransfo ;
 
@@ -150,6 +155,8 @@ public class CraftSystem : MonoBehaviour
 
         Sim = tanGramValues.Sim;
         Sn = tanGramValues.Sn;
+        Scale = tanGramValues.SSc;
+        SRoted = tanGramValues.SRo;
 
 
         //Color Values
@@ -160,7 +167,7 @@ public class CraftSystem : MonoBehaviour
 
 
         Color Color = new Color();
-        
+
         for (int i = 0; i <= 6; i++)
         {
 
@@ -235,28 +242,36 @@ public class CraftSystem : MonoBehaviour
         ItemValue = TanMaster[0].GetComponent<TanGramValues>();
 
 
+        StickerValue = new GameObject[ItemValue.SId.Count];
 
-        for (int i = 0; i < 5; i++)
+        for (int i = 0; i < ItemValue.SId.Count; i++)
         {//Create Sticker
-
-            if (Sim[i].Split(".png").Length > 1)
+            if (ItemValue.SId[i] != 0)
             {
-                // Debug.Log("Sticker " + i);
 
-                Material loadmat = Resources.Load<Material>("StickerMaterial/" + Sim[i].Split(".png")[0]);
 
-                StickerValue[i] = Instantiate(Sticker, TanMasTran);
-                StickerValue[i].transform.localPosition = new Vector3(ob1.transform.localPosition.x + (ItemValue.SDisX[i] / dviXS), ob1.transform.localPosition.y + (ItemValue.SDisY[i] / dviYS) - .5f, -0.26f);
-                if (loadmat != null)
+
+                if (Sim[i].Split(".png").Length > 1)
                 {
-                    StickerValue[i].name = Sn[i];
-                    StickerValue[i].GetComponent<Renderer>().material = loadmat;
+                    // Debug.Log("Sticker " + i);
+
+                    Material loadmat = Resources.Load<Material>("StickerMaterial/" + Sim[i].Split(".png")[0]);
+
+                    StickerValue[i] = Instantiate(Sticker, TanMasTran);
+                    StickerValue[i].transform.localPosition = new Vector3((ItemValue.SDisX[i] / dviXS) +ob1.transform.localPosition.x ,  (ItemValue.SDisY[i] / dviYS)  + ob1.transform.localPosition.y  - .5f, -0.26f);
+                    if (loadmat != null)
+                    {
+                        StickerValue[i].name = Sn[i];
+                        StickerValue[i].GetComponent<Renderer>().material = loadmat;
+                        StickerValue[i].transform.eulerAngles = new Vector3(StickerValue[i].transform.eulerAngles.x, StickerValue[i].transform.eulerAngles.y, SRoted[i]);
+                        StickerValue[i].transform.localScale = new Vector3(Scale[i] * 2,  Scale[i] * 2, StickerValue[i].transform.localScale.z);
+                    }
+                    else
+                    {
+                        Debug.Log("Failed to load material!");
+                    }
+                    Sim[i] = "0";
                 }
-                else
-                {
-                    Debug.Log("Failed to load material!");
-                }
-                Sim[i] = "0";
             }
         }
 
@@ -268,7 +283,7 @@ public class CraftSystem : MonoBehaviour
         }
         else if (BuildAction == 2)//Build Auto
         {
-    
+
 
             // ItemManager.GetComponent<UseItem>().bull(PosX, PosY, PosZ, Roted, i_id);
             // Debug.Log(PosX + "_" + PosY + "_" +PosZ + "_" + Roted + "_" + i_id + "_");

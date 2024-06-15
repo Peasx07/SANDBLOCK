@@ -179,7 +179,7 @@ public class BirdRandom : MonoBehaviour
                     }
                     if (transform == null) yield break;
                     float t = elapsedTime / durationfly;
-                    transform.position = Vector3.Lerp(targetPosition, moveBackTo8, 1);
+                    transform.position = Vector3.Lerp(targetPosition, moveBackTo8, t);
                  
                     if (targetRotations == Quaternion.identity) // Check if target rotation has not been set
                     {

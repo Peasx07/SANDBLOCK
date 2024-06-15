@@ -200,25 +200,33 @@ public class CheckItemSlot : MonoBehaviour
                     for (int i = 0; i < ItD.i_id.Length; i++)
                     {
                         tanGramValues.Color = ItD.Color[i].ToArray();
-                        tanGramValues.SDisX = ItD.SDisX[i].ToArray(); ;
-                        tanGramValues.SDisY = ItD.SDisY[i].ToArray(); ;
-                        tanGramValues.Sim = ItD.Sim[i].ToArray(); ;
-                        tanGramValues.Sn = ItD.Sn[i].ToArray(); ;
+                        tanGramValues.SDisX = ItD.SDisX[i];
+                        tanGramValues.SDisY = ItD.SDisY[i];
+                        tanGramValues.SId = ItD.SId[i];
+                        tanGramValues.Sim = ItD.Sim[i];
+                        tanGramValues.Sn = ItD.Sn[i];
+                        tanGramValues.SRo = ItD.SRo[i];
+                        tanGramValues.SSc = ItD.SSc[i];
                         tanGramValues.TanAction = ItD.action[i];
                         tanGramValues.BirdRotedStage = ItD.BirdRotedStage[i];
                         tanGramValues.RabbitRotedStage = ItD.RabbitRotedStage[i];
                         tanGramValues.BoatRotedStage = ItD.BoatRotedStage[i];
                         tanGramValues.BoatStandPoint = ItD.BoatStandPoint[i];
-                        // tanGramValues = GetComponent<TanGramValues>();  
+
+                        tanGramValues = GetComponent<TanGramValues>();
+
 
                         if (ItD.i_status[i] == 3 && actionsss == 1)
                         {
                             // runsc.GetComponent<UseItem>().BuildAuto(ItD.tan_id[i], 1, ItD.PosX[i], ItD.PosY[i], ItD.PosZ[i], ItD.Roted[i], ItD.i_id[i], tanGramValues);
                             TanGramMaster.Color = ItD.Color[i].ToArray();
-                            TanGramMaster.SDisX = ItD.SDisX[i].ToArray(); ;
-                            TanGramMaster.SDisY = ItD.SDisY[i].ToArray(); ;
-                            TanGramMaster.Sim = ItD.Sim[i].ToArray(); ;
-                            TanGramMaster.Sn = ItD.Sn[i].ToArray(); ;
+                            TanGramMaster.SDisX = ItD.SDisX[i];
+                            TanGramMaster.SDisY = ItD.SDisY[i];
+                            TanGramMaster.SId = ItD.SId[i];
+                            TanGramMaster.Sim = ItD.Sim[i];
+                            TanGramMaster.Sn = ItD.Sn[i];
+                            TanGramMaster.SRo = ItD.SRo[i];
+                            TanGramMaster.SSc = ItD.SSc[i];
                             TanGramMaster.TanAction = ItD.action[i];
                             TanGramMaster.BirdRotedStage = ItD.BirdRotedStage[i];
                             TanGramMaster.RabbitRotedStage = ItD.RabbitRotedStage[i];
@@ -232,6 +240,7 @@ public class CheckItemSlot : MonoBehaviour
                             craftSystem.Tanv.action = ItD.actionbp[i];
                             craftSystem.Tanv.scale = ItD.scale[i];
                             craftSystem.Tanv.ob_name = ItD.ob_name[i];
+
 
 
                             craftSystem.CraftTan(2, ItD.PosX[i], ItD.PosY[i], ItD.PosZ[i], ItD.Roted[i], ItD.i_id[i], tanGramValues);
@@ -263,17 +272,19 @@ public class CheckItemSlot : MonoBehaviour
 
 
                             newChild.GetComponent<TanGramValues>().Color = GetComponent<TanGramValues>().Color;
-                            newChild.GetComponent<TanGramValues>().SDisX = ItD.SDisX[i].ToArray(); ;
-                            newChild.GetComponent<TanGramValues>().SDisY = ItD.SDisY[i].ToArray(); ;
-                            newChild.GetComponent<TanGramValues>().Sim = ItD.Sim[i].ToArray(); ;
-                            newChild.GetComponent<TanGramValues>().Sn = ItD.Sn[i].ToArray(); ;
+                            newChild.GetComponent<TanGramValues>().SDisX = ItD.SDisX[i];
+                            newChild.GetComponent<TanGramValues>().SDisY = ItD.SDisY[i];
+                            newChild.GetComponent<TanGramValues>().SId = ItD.SId[i];
+                            newChild.GetComponent<TanGramValues>().Sim = ItD.Sim[i];
+                            newChild.GetComponent<TanGramValues>().Sn = ItD.Sn[i];
+                            newChild.GetComponent<TanGramValues>().SRo = ItD.SRo[i];
+                            newChild.GetComponent<TanGramValues>().SSc = ItD.SSc[i];
                             newChild.GetComponent<TanGramValues>().TanAction = ItD.action[i];
                             newChild.GetComponent<TanGramValues>().BirdRotedStage = ItD.BirdRotedStage[i];
                             newChild.GetComponent<TanGramValues>().RabbitRotedStage = ItD.RabbitRotedStage[i];
                             newChild.GetComponent<TanGramValues>().BoatRotedStage = ItD.BoatRotedStage[i];
                             newChild.GetComponent<TanGramValues>().BoatStandPoint = ItD.BoatStandPoint[i];
-
-
+                           
                             newChild.GetComponent<UnityEngine.UI.Image>().sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), Vector2.zero);
                             Itemes[Vall[1]] = newChild;
                             if (Vall[1] >= 3)

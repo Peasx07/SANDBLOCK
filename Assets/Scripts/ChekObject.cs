@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 public class ChekObject : MonoBehaviour
 {
-  
+
     public Transform ob1, SqureBp;
     public List<Transform> ob2, ObBp;
     public List<RawImage> ObRaw;
@@ -405,7 +405,7 @@ public class ChekObject : MonoBehaviour
 
     public void BuidlTannn()
     {
-        createObj.SaveSticker();
+        // createObj.SaveSticker();
         StartCoroutine(BuildTanGrams());
     }
     //SaveTanGramValue
@@ -421,29 +421,34 @@ public class ChekObject : MonoBehaviour
             form.AddField("color", ObSetCol[i]);
 
         }
-        for (int i = 0; i < createObj.Quota; i++)
+        for (int i = 0; i < createObj.Clone.Count; i++)
         {
-            if (createObj.s_id[i] != 0)
+            if (createObj.Clone[i] != null)
             {
-                form.AddField("s_id", createObj.s_id[i]);
-                form.AddField("us_id", createObj.us_id[i]);
-                form.AddField("s_DisX", createObj.DisX[i].ToString());
-                form.AddField("s_DisY", createObj.DisY[i].ToString());
-            }
-            else
-            {
-                form.AddField("s_id", 0);
-                form.AddField("us_id", 0);
-                form.AddField("s_DisX", "0");
-                form.AddField("s_DisY", "0");
-            }
 
+
+                if (createObj.s_id[i] != 0)
+                {
+                    form.AddField("s_id", createObj.s_id[i]);
+                    form.AddField("us_id", createObj.us_id[i]);
+                    form.AddField("s_DisX", createObj.DisX[i].ToString());
+                    form.AddField("s_DisY", createObj.DisY[i].ToString());
+                    form.AddField("s_Scale", createObj.Scale[i].ToString());
+                    form.AddField("s_Roted", createObj.Roted[i].ToString());
+                }
+                else
+                {
+                    form.AddField("s_id", 0);
+                    form.AddField("us_id", 0);
+                    form.AddField("s_DisX", "0");
+                    form.AddField("s_DisY", "0");
+                }
+            }
         }
 
         form.AddField("i_id", i_id);
         form.AddField("tan_id", Tan_id);
         form.AddField("status", 1);
-        form.AddField("action", 4);
         form.AddField("PosX", 0);
         form.AddField("PosY", 0);
         form.AddField("PosZ", 0);
@@ -451,7 +456,7 @@ public class ChekObject : MonoBehaviour
 
 
         // Send HTTP request
-        using (UnityWebRequest www = UnityWebRequest.Post(ConnServer.host + "savebuild", form))
+        using (UnityWebRequest www = UnityWebRequest.Post(ConnServer.host + "crafttangram", form))
         {
             yield return www.SendWebRequest();
 
@@ -489,7 +494,12 @@ public class ChekObject : MonoBehaviour
         StartCoroutine(TanGramBluePrints(tan_id));
 
     }
+    public void LoadTanBPForTest(int tan_id)
+    {
+        // GuildTangram.SetActive(true);
+        StartCoroutine(LoadBluePrintForTest(tan_id));
 
+    }
     public void LoadBlueprints()
     {
         StartCoroutine(TanGramBluePrints(4));
@@ -559,7 +569,53 @@ public class ChekObject : MonoBehaviour
 
 
 
+    IEnumerator LoadBluePrintForTest(int tan_id)
+    {
 
+
+        WWWForm form = new WWWForm();
+
+
+        form.AddField("Tanid", tan_id);
+
+        // Send HTTP request
+        using (UnityWebRequest www = UnityWebRequest.Post(ConnServer.host + "getbp", form))
+        {
+            yield return www.SendWebRequest();
+
+            if (www.result != UnityWebRequest.Result.Success)
+            {
+                Debug.LogError(www.error);
+            }
+            else
+            {
+
+                TanV = JsonUtility.FromJson<TangramValue>(www.downloadHandler.text);
+                for (int a = 0; a <= 6; a++)
+                {
+                    if (a == 6)
+                    {
+
+                        ob2[a].transform.eulerAngles = new Vector3(ob2[a].transform.eulerAngles.x, ob2[a].transform.eulerAngles.y, TanV.Roted[a]);
+
+
+                    }
+                    else
+                    {
+
+
+                        ob2[a].GetComponent<RectTransform>().anchoredPosition = new Vector2(ob1.GetComponent<RectTransform>().anchoredPosition.x + TanV.DistanceX[a], ob1.GetComponent<RectTransform>().anchoredPosition.y + TanV.DistanceY[a]);
+                        ob2[a].transform.eulerAngles = new Vector3(ob2[a].transform.eulerAngles.x, ob2[a].transform.eulerAngles.y, TanV.Roted[a]);
+
+                    }
+                }
+
+                // Debug.Log(www.downloadHandler.text);
+                www.Dispose();
+            }
+        }
+
+    }
 
 
 }

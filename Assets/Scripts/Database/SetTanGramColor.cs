@@ -38,7 +38,8 @@ public class SetTanGramColor : MonoBehaviour
 
         }
 
-        if(tangramValue.TanAction != 3){
+        if (tangramValue.TanAction != 3)
+        {
             // destroyBuild.SetDestroy();
         }
 
@@ -59,31 +60,31 @@ public class SetTanGramColor : MonoBehaviour
             {
                 this.gameObject.transform.GetChild(i).GetComponent<CheckDestroyTangram>().boatControl = boatControl;
             }
-            GameObject obj;
-            obj = Instantiate(new GameObject("Roted"), transform);
-            obj.transform.localPosition = Vector3.zero;
-            obj.AddComponent<CheckDestroyTangram>();
-            obj.GetComponent<CheckDestroyTangram>().MasterItem = gameObject.transform.GetChild(1).GetComponent<CheckDestroyTangram>().MasterItem;
-            obj.GetComponent<CheckDestroyTangram>().PlayerAnim = gameObject.transform.GetChild(1).GetComponent<CheckDestroyTangram>().PlayerAnim;
-            for (int n = gameObject.transform.childCount - 1; n >= 0; n--)
-            {
-                // Debug.Log();
-                if (gameObject.transform.GetChild(n).tag == "build")
-                {
-                    for(int i=0; i < 7; i++){
-                        if(TangramObj[i] == null){
-                            TangramObj[i]  = gameObject.transform.GetChild(n).gameObject;
-                            break;
-                        }                        
-                    }
-                    gameObject.transform.GetChild(n).transform.parent = obj.transform;
-                    
-                }
+            // GameObject obj;
+            // obj = Instantiate(new GameObject("Roted"), transform);
+            // obj.transform.localPosition = Vector3.zero;
+            // obj.AddComponent<CheckDestroyTangram>();
+            // obj.GetComponent<CheckDestroyTangram>().MasterItem = gameObject.transform.GetChild(1).GetComponent<CheckDestroyTangram>().MasterItem;
+            // obj.GetComponent<CheckDestroyTangram>().PlayerAnim = gameObject.transform.GetChild(1).GetComponent<CheckDestroyTangram>().PlayerAnim;
+            // for (int n = gameObject.transform.childCount - 1; n >= 0; n--)
+            // {
+            //     // Debug.Log();
+            //     if (gameObject.transform.GetChild(n).tag == "build")
+            //     {
+            //         for(int i=0; i < 7; i++){
+            //             if(TangramObj[i] == null){
+            //                 TangramObj[i]  = gameObject.transform.GetChild(n).gameObject;
+            //                 break;
+            //             }                        
+            //         }
+            //         gameObject.transform.GetChild(n).transform.parent = obj.transform;
+
+            //     }
 
 
-            }
-            destroyBuild.TanChi = TangramObj;
-            destroyBuild.SetDestroy();
+            // }
+            // destroyBuild.TanChi = TangramObj;
+            // destroyBuild.SetDestroy();
         }
         else
         {
@@ -161,6 +162,34 @@ public class SetTanGramColor : MonoBehaviour
 
 
 
+        }
+        else if (tangramValue.TanAction == 3)
+        {
+            // GameObject obj;
+            // obj = Instantiate(new GameObject("Roted"), transform);
+            // obj.transform.localPosition = Vector3.zero;
+            // obj.AddComponent<CheckDestroyTangram>();
+            // obj.GetComponent<CheckDestroyTangram>().MasterItem = gameObject.transform.GetChild(1).GetComponent<CheckDestroyTangram>().MasterItem;
+            // obj.GetComponent<CheckDestroyTangram>().PlayerAnim = gameObject.transform.GetChild(1).GetComponent<CheckDestroyTangram>().PlayerAnim;
+            // for (int n = gameObject.transform.childCount - 1; n >= 0; n--)
+            // {
+            //     // Debug.Log();
+            //     if (gameObject.transform.GetChild(n).tag == "build")
+            //     {
+            //         for(int i=0; i < 7; i++){
+            //             if(TangramObj[i] == null){
+            //                 TangramObj[i]  = gameObject.transform.GetChild(n).gameObject;
+            //                 break;
+            //             }                        
+            //         }
+            //         gameObject.transform.GetChild(n).transform.parent = obj.transform;
+
+            //     }
+
+
+            // }
+            // destroyBuild.TanChi = TangramObj;
+            // destroyBuild.SetDestroy();
         }
         build.BuildSucess = true;
 

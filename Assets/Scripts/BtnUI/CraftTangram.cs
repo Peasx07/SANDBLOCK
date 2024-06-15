@@ -65,24 +65,27 @@ public class CraftTangram : MonoBehaviour
                 if (chekObject.i_id == 0)
                 {
                     CreateSticker.count = 0;
-                    CreateSticker.CortaText.text = CreateSticker.count + "/" + CreateSticker.Quota;
+                    CreateSticker.CortaText.text = CreateSticker.count.ToString();
 
-                    for (int j = 0; j < CreateSticker.Quota; j++)
+                    for (int j = 0; j < CreateSticker.Clone.Count; j++)
                     {
                         if (CreateSticker.Clone[j] != null)
                         {
                             Destroy(CreateSticker.Clone[j].gameObject);
-                            CreateSticker.DisX = new float[5];
-                            CreateSticker.DisY = new float[5];
-                            CreateSticker.s_id = new int[5];
-                            CreateSticker.us_id = new int[5];
+                            CreateSticker.DisX.Clear();
+                            CreateSticker.DisY.Clear();
+                            CreateSticker.Scale.Clear();
+                            CreateSticker.Roted.Clear();
+                            CreateSticker.s_id.Clear();
+                            CreateSticker.us_id.Clear();
                         }
                     }
+                    CreateSticker.Clone.Clear();
                     TangramUI.SetActive(true);
                     ColorUI.SetActive(false);
                     StickerUI.SetActive(false);
                     chekObject.ResetColor();
-                    
+
                     for (int j = 0; j < 7; j++)
                     {
                         chekObject.ObObj[j].GetComponent<Triangle>().enabled = true;
@@ -110,11 +113,14 @@ public class CraftTangram : MonoBehaviour
             mainui.SetActive(false);
             CraftUI.SetActive(true);
         }
-        if(PlayerPrefs.GetString("role") == "admin"){
+        if (PlayerPrefs.GetString("role") == "admin")
+        {
             AdminMenu.SetActive(true);
-        }else{
+        }
+        else
+        {
             AdminMenu.SetActive(false);
-        
+
         }
     }
 

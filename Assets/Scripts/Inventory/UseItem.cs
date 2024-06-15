@@ -27,6 +27,7 @@ public class UseItem : MonoBehaviour
 
             if (actions == 1)//การกดใช้Itemใน Inventory
             {
+                
                 CraftSystem3D.LoadTanGramBlueprints(tan_id, 1, 0, -2.5f,0, 0, i_id, tanGramValues);
             }
             else if (actions == 2)//WorldBuild

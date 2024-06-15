@@ -841,7 +841,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh698138
+  m_Name: pb_Mesh767478
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -3196,7 +3196,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1266537269}
         m_TargetAssemblyTypeName: ChekObject, Assembly-CSharp
-        m_MethodName: LoadTanGramBlueprints
+        m_MethodName: LoadTanBPForTest
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -9151,6 +9151,83 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 269277853}
+  m_CullTransparentMesh: 1
+--- !u!1 &272376502
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 272376503}
+  - component: {fileID: 272376505}
+  - component: {fileID: 272376504}
+  m_Layer: 5
+  m_Name: Resize
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &272376503
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 272376502}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.54924, y: 0.54924, z: 0.54924}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 884689989}
+  m_Father: {fileID: 1104800808}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &272376504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 272376502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: d3ac0ab664892bf4f9fc22153331206b, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &272376505
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 272376502}
   m_CullTransparentMesh: 1
 --- !u!1 &281866346
 GameObject:
@@ -16064,7 +16141,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh697042
+  m_Name: pb_Mesh766382
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -18422,7 +18499,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &531435388
 RectTransform:
   m_ObjectHideFlags: 0
@@ -22244,6 +22321,8 @@ MonoBehaviour:
   - 
   - 
   - 
+  Scale: []
+  SRoted: 
 --- !u!4 &660092423
 Transform:
   m_ObjectHideFlags: 0
@@ -23215,7 +23294,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh698662
+  m_Name: pb_Mesh768002
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -24309,6 +24388,7 @@ MonoBehaviour:
   - '#d4dfe7'
   - '#d4dfe7'
   - '#d4dfe7'
+  SId: 
   SDisX:
   - 0
   - 0
@@ -24333,6 +24413,8 @@ MonoBehaviour:
   - 
   - 
   - 
+  SRo: 
+  SSc: []
   TanAction: 0
   BirdRotedStage: 0
   RabbitRotedStage: 0
@@ -29190,6 +29272,97 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 876371219}
   m_Mesh: {fileID: 4300000, guid: a3caaf82a670837479b4ec1d08e9255d, type: 2}
+--- !u!1 &884689988
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 884689989}
+  - component: {fileID: 884689992}
+  - component: {fileID: 884689991}
+  - component: {fileID: 884689990}
+  m_Layer: 5
+  m_Name: Image
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &884689989
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 884689988}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.16390146, y: 0.16390146, z: 0.16390146}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 272376503}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 41.655, y: -41.679}
+  m_SizeDelta: {x: 101.83, y: 101.54}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &884689990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 884689988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87f6543cd08f9c24791d7bece1360ab0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canvas: {fileID: 360624439}
+  MainSticker: {fileID: 1104800808}
+--- !u!114 &884689991
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 884689988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &884689992
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 884689988}
+  m_CullTransparentMesh: 1
 --- !u!1 &889966606
 GameObject:
   m_ObjectHideFlags: 0
@@ -32393,7 +32566,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh698040
+  m_Name: pb_Mesh767380
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -33330,6 +33503,7 @@ MonoBehaviour:
   - '#A1662F'
   - '#A1662F'
   - '#A1662F'
+  SId: 
   SDisX:
   - 0
   - 0
@@ -33354,6 +33528,8 @@ MonoBehaviour:
   - 
   - 
   - 
+  SRo: 
+  SSc: []
   TanAction: 0
   BirdRotedStage: 0
   RabbitRotedStage: 0
@@ -36548,7 +36724,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 272376503}
   m_Father: {fileID: 902022330}
   m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -36624,6 +36801,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2d1eb5715d1be44eb8338905b26c382, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Resize: {fileID: 272376502}
   canvas: {fileID: 360624439}
 --- !u!1 &1106289038
 GameObject:
@@ -37095,7 +37273,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh698126
+  m_Name: pb_Mesh767466
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -38849,7 +39027,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1162558724
 RectTransform:
   m_ObjectHideFlags: 0
@@ -39206,7 +39384,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh696924
+  m_Name: pb_Mesh766264
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -46192,7 +46370,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh697394
+  m_Name: pb_Mesh766734
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -47823,29 +48001,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CortaText: {fileID: 154069397}
-  Quota: 5
   Square: {fileID: 184828000}
   count: 0
-  Clone:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  DisX:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  DisY:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  s_id: 0000000000000000000000000000000000000000
-  us_id: 0000000000000000000000000000000000000000
+  Clone: []
+  DisX: []
+  DisY: []
+  Scale: []
+  Roted: 
+  us_id: 
+  s_id: 
   Canvas: {fileID: 902022330}
   Original: {fileID: 1104800807}
   stickerValue: {fileID: 0}
@@ -67253,6 +67417,7 @@ MonoBehaviour:
   - 
   - 
   - 
+  SId: 
   SDisX:
   - 0
   - 0
@@ -67277,6 +67442,8 @@ MonoBehaviour:
   - 
   - 
   - 
+  SRo: 
+  SSc: []
   TanAction: 0
   BirdRotedStage: 0
   RabbitRotedStage: 0
@@ -87217,6 +87384,7 @@ MonoBehaviour:
   - 
   - 
   - 
+  SId: 
   SDisX:
   - 0
   - 0
@@ -87241,6 +87409,8 @@ MonoBehaviour:
   - 
   - 
   - 
+  SRo: 
+  SSc: []
   TanAction: 0
   BirdRotedStage: 0
   RabbitRotedStage: 0

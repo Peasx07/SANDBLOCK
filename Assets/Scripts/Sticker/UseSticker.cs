@@ -33,15 +33,14 @@ public class UseSticker : MonoBehaviour, IPointerDownHandler
         {
             if (stickerValue.count >= 1)
             {
-                if (createObj.count < createObj.Quota)
-                {
+               
                     image = GetComponent<Image>();
                     Sprite = image.sprite;
                     createObj.stickerValue = stickerValue;
                     createObj.StickerTexture = Sprite;
                     createObj.CreateOriginal();
                     stickerValue.count--;
-                }
+                
 
                 Debug.Log(stickerValue.s_name);
             }

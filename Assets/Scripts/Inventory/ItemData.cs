@@ -19,10 +19,13 @@ public class ItemData
    public int[] BoatRotedStage { get; set; }
    public int[] BoatStandPoint { get; set; }
    public List<List<string>> Color;
+   public List<List<int>> SId;
    public List<List<float>> SDisX;
    public List<List<float>> SDisY;
    public List<List<string>> Sim;
    public List<List<string>> Sn;
+   public List<List<int>> SRo;
+   public List<List<float>> SSc;
    public List<List<float>> DistanceX;
    public List<List<float>> DistanceY;
    public List<List<float>> RotedBp;

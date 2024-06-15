@@ -5,20 +5,22 @@ using UnityEditor;
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+using System;
 
 
 public class CreateObj : MonoBehaviour
 {
     public TMP_Text CortaText;
-    public int Quota;
     public RectTransform Square;
     public int count;
-    public GameObject[] Clone = new GameObject[5];
-    public float[] DisX = new float[5];
-    public float[] DisY = new float[5];
+    public List<GameObject> Clone;
+    public List<float> DisX;
+    public List<float> DisY;
+    public List<float> Scale;
+    public List<int> Roted;
 
-    public int[] s_id = new int[5];
-    public int[] us_id = new int[5];
+    public List<int> us_id;
+    public List<int> s_id;
 
     public Transform Canvas;
     public GameObject Original;
@@ -26,19 +28,21 @@ public class CreateObj : MonoBehaviour
     public Sprite StickerTexture;
     void Start()
     {
-        Clone = new GameObject[Quota];
-        DisX = new float[Quota];
-        DisY = new float[Quota];
-        CortaText.text = count + "/" + Quota;
+        //     Clone = new GameObject[Quota];
+        //     DisX = new float[Quota];
+        //     DisY = new float[Quota];
+        CortaText.text = count.ToString();
 
     }
 
     public void CreateOriginal()
     {
-        if (count < Quota)
+
+        Clone.Add(Instantiate(Original, new Vector3(0, 0, 0), Quaternion.Euler(0, 0, 0), Canvas));
+        if (Clone[count] != null)
         {
 
-            Clone[count] = Instantiate(Original, new Vector3(0, 0, 0), Quaternion.Euler(0, 0, 0), Canvas);
+
             Clone[count].GetComponent<RectTransform>().anchoredPosition = new Vector3(0, 0, 0);
             Clone[count].GetComponent<StickerValue>().s_id = stickerValue.s_id;
             Clone[count].GetComponent<StickerValue>().s_name = stickerValue.s_name;
@@ -47,24 +51,34 @@ public class CreateObj : MonoBehaviour
             Clone[count].GetComponent<StickerValue>().count = stickerValue.count;
             Clone[count].GetComponent<Image>().sprite = StickerTexture;
             count++;
-            // number[index]--;
-            CortaText.text = count + "/" + Quota;
-            // countTextRED.text = number[1] + "Number";
-            // countTextBLUE.text = number[0] + "Number";
-
         }
+        // number[index]--;
+        CortaText.text = count.ToString();
+        // countTextRED.text = number[1] + "Number";
+        // countTextBLUE.text = number[0] + "Number";
+
+
     }
 
     public void SaveSticker()
     {
+        DisX.Clear();
+        DisY.Clear();
+        Roted.Clear();
+        Scale.Clear();
+        s_id.Clear();
+        us_id.Clear();
         for (int i = 0; i < count; i++)
         {
             if (Clone[i] != null)
             {
-                DisX[i] = Clone[i].GetComponent<RectTransform>().anchoredPosition.x - Square.anchoredPosition.x;
-                DisY[i] = Clone[i].GetComponent<RectTransform>().anchoredPosition.y - Square.anchoredPosition.y;
-                s_id[i] = Clone[i].GetComponent<StickerValue>().s_id;
-                us_id[i] = Clone[i].GetComponent<StickerValue>().us_id;
+                DisX.Add(Clone[i].GetComponent<RectTransform>().anchoredPosition.x - Square.anchoredPosition.x);
+                DisY.Add(Clone[i].GetComponent<RectTransform>().anchoredPosition.y - Square.anchoredPosition.y);
+                Scale.Add(Clone[i].GetComponent<RectTransform>().localScale.x);
+                Roted.Add((int)Clone[i].GetComponent<RectTransform>().eulerAngles.z);
+
+                s_id.Add(Clone[i].GetComponent<StickerValue>().s_id);
+                us_id.Add(Clone[i].GetComponent<StickerValue>().us_id);
             }
 
             //Debug.Log(Square.GetComponent<RectTransform>().anchoredPosition);

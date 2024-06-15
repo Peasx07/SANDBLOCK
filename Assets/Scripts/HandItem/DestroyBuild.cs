@@ -127,17 +127,7 @@ public class DestroyBuild : MonoBehaviour
          form.AddField("color", ObCols[i]);
 
       }
-      for (int i = 0; i < 5; i++)
-      {
-         form.AddField("s_id", 0);
-         form.AddField("us_id", 0);
-         form.AddField("s_DisX", "0");
-         form.AddField("s_DisY", "0");
-
-      }
-
-
-
+      
       form.AddField("i_id", i_id);
       form.AddField("status", status);
       form.AddField("action", action);

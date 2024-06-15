@@ -112,7 +112,7 @@ public class Build : MonoBehaviour
 
         if (!isMove)
         {
-            if (tanGramValues.TanAction == 6 || tanGramValues.TanAction == 5)
+            if (tanGramValues.TanAction == 6 || tanGramValues.TanAction == 5 || tanGramValues.TanAction == 3)
             {
 
                 setTanGramColor.SetAI();
@@ -207,13 +207,13 @@ public class Build : MonoBehaviour
             destroyBuild = pendingObject.GetComponent<DestroyBuild>();
             
             
-            setTanGramColor.SetColor();//Bug
+            setTanGramColor.SetColor();
             
 
             destroyBuild.SetDestroy();
             
 
-            if (tanGramValues.TanAction == 6 || tanGramValues.TanAction == 5)
+            if (tanGramValues.TanAction == 6 || tanGramValues.TanAction == 5 || tanGramValues.TanAction == 3)
             {
 
                 setTanGramColor.SetAI();
