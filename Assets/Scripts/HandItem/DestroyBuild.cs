@@ -16,6 +16,7 @@ public class DestroyBuild : MonoBehaviour
    [SerializeField] private Button[] desbtn = new Button[2];
    [SerializeField] private Build build;
    [SerializeField] private player player;
+   public SetTanGramColor setTanGramColor;
    //For Craft Anim
    public Transform Squre, SqureBoom;
    [SerializeField] private Vector3[] SqurePosition = new Vector3[7], SqureBoomPosition = new Vector3[7], TargetPosition = new Vector3[7];
@@ -35,12 +36,16 @@ public class DestroyBuild : MonoBehaviour
       {
          if (TanChi[i] == null)
          {
+            Debug.Log("ffff");
             TanChi[i] = this.gameObject.transform.GetChild(i).gameObject;
 
          }
          TanChi[i].GetComponent<CheckDestroyTangram>().MasterItem = this.gameObject;
-
+      
       }
+      setTanGramColor.SetDestroyTanGram();
+      
+      setTanGramColor.SetAI();
    }
    public void Deeeeestroy()
    {

@@ -24,13 +24,14 @@ public class BoatControl : MonoBehaviour
     {
         if (Player.GetComponent<player>().DriveBoat)
         {
-            // HandleBoatMovement();
+            HandleBoatMovement();
+            
             UpdatePlayerPositionAndRotation();
         }
-        else
-        {
-            Drive = false;
-        }
+        // else
+        // {
+        //     Drive = false;
+        // }
     }
     void HandleBoatMovement()
     {
@@ -38,9 +39,11 @@ public class BoatControl : MonoBehaviour
 
         if (Drive)
         {
+                Debug.Log("Move");
+
             if (Input.GetKey(KeyCode.W))
             {
-
+                Debug.Log("Move");
                 isMoving = true;
                 trn.rotation = Quaternion.Euler(0, 0f, 0);
                 trn.Translate(-BoatSpeedX * Time.deltaTime, 0, 0);

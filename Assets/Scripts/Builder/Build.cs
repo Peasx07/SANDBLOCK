@@ -216,7 +216,7 @@ public class Build : MonoBehaviour
             if (tanGramValues.TanAction == 6 || tanGramValues.TanAction == 5 || tanGramValues.TanAction == 3)
             {
 
-                setTanGramColor.SetAI();
+                // setTanGramColor.SetAI();
             }
             pendingObject = null;
             

@@ -4,9 +4,10 @@ using UnityEngine;
 
 public class DriveBoat : MonoBehaviour
 {
-   public float speed = 10f;
+    public float speed = 10f;
     public float turnSpeed = 5f;
-    
+    public bool Drive;
+
     private Rigidbody rb;
 
     void Start()
@@ -16,13 +17,17 @@ public class DriveBoat : MonoBehaviour
 
     void Update()
     {
-        float moveForward = Input.GetAxis("Vertical") * speed * Time.deltaTime;
-        float turn = Input.GetAxis("Horizontal") * turnSpeed * Time.deltaTime;
+        if (Drive)
+        {
 
-        // Move the boat forward or backward
-          transform.Translate(Vector3.forward * moveForward);
+            float moveForward = Input.GetAxis("Vertical") * speed * Time.deltaTime;
+            float turn = Input.GetAxis("Horizontal") * turnSpeed * Time.deltaTime;
 
-        // Rotate the boat
-        transform.Rotate(Vector3.up * turn);
+            // Move the boat forward or backward
+            transform.Translate(Vector3.forward * moveForward);
+
+            // Rotate the boat
+            transform.Rotate(Vector3.up * turn);
+        }
     }
 }

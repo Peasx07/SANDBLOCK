@@ -7,7 +7,7 @@ public class CheckDestroyTangram : MonoBehaviour
     public GameObject PlayerAnim;
     public GameObject MasterItem;
     [SerializeField] private Light lights;
-    public BoatControl boatControl;
+    public DriveBoat boatControl;
     [SerializeField] private GameObject SleepUI;
     [SerializeField] private GameObject Player;
     [SerializeField] private GameObject[] Inventory = new GameObject[4];
