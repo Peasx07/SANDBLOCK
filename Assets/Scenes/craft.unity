@@ -841,7 +841,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh253500
+  m_Name: pb_Mesh32414
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -16141,7 +16141,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh252404
+  m_Name: pb_Mesh31318
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -22302,6 +22302,7 @@ MonoBehaviour:
   ItemManager: {fileID: 1653949906}
   playanim: {fileID: 919132148655039893}
   Sticker: {fileID: 1465223029}
+  BoatSeat: {fileID: 19799683}
   tt: {fileID: 1587525770}
   SX:
   - -4.69
@@ -23294,7 +23295,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh254024
+  m_Name: pb_Mesh32938
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -32566,7 +32567,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh253402
+  m_Name: pb_Mesh32316
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -37273,7 +37274,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh253488
+  m_Name: pb_Mesh32402
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -39384,7 +39385,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh252286
+  m_Name: pb_Mesh31200
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -46370,7 +46371,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh252756
+  m_Name: pb_Mesh31670
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -67301,6 +67302,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  Sticker: []
   Inventorysss: {fileID: 706852457}
   DestroyUI: {fileID: 684315024}
   desbtn:
@@ -67309,6 +67311,7 @@ MonoBehaviour:
   - {fileID: 1049205429}
   build: {fileID: 1136243302}
   player: {fileID: 919132148655039893}
+  setTanGramColor: {fileID: 0}
   Squre: {fileID: 1666666471}
   SqureBoom: {fileID: 767652074}
   SqurePosition:
@@ -67386,8 +67389,7 @@ MonoBehaviour:
   build: {fileID: 1136243302}
   CanPlace: 0
   Player: {fileID: 919132148655039890}
-  Cube: {fileID: 19799683}
-  CubeClone: {fileID: 0}
+  BoatRef: {fileID: 0}
   destroyBuild: {fileID: 2109273991}
   TangramObj:
   - {fileID: 0}

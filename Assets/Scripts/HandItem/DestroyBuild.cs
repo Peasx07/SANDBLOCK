@@ -10,6 +10,7 @@ public class DestroyBuild : MonoBehaviour
 {
 
    public GameObject[] TanChi = new GameObject[7];
+   public GameObject[] Sticker;
    public GameObject Inventorysss;
 
    [SerializeField] private GameObject DestroyUI;
@@ -36,16 +37,19 @@ public class DestroyBuild : MonoBehaviour
       {
          if (TanChi[i] == null)
          {
-            Debug.Log("ffff");
+
             TanChi[i] = this.gameObject.transform.GetChild(i).gameObject;
 
          }
          TanChi[i].GetComponent<CheckDestroyTangram>().MasterItem = this.gameObject;
-      
+
       }
-      setTanGramColor.SetDestroyTanGram();
-      
-      setTanGramColor.SetAI();
+      // setTanGramColor.SetDestroyTanGram();
+      if (this.GetComponent<TanGramValues>().TanAction == 3)
+      {
+         setTanGramColor.SetBoat();
+
+      }
    }
    public void Deeeeestroy()
    {
@@ -132,7 +136,7 @@ public class DestroyBuild : MonoBehaviour
          form.AddField("color", ObCols[i]);
 
       }
-      
+
       form.AddField("i_id", i_id);
       form.AddField("status", status);
       form.AddField("action", action);

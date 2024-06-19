@@ -26,7 +26,7 @@ public class CraftSystem : MonoBehaviour
     public GameObject[] TanMaster;
     [SerializeField] private UseItem ItemManager;
     [SerializeField] private player playanim;
-    public GameObject Sticker;
+    public GameObject Sticker, BoatSeat;
     private Transform TanMasTran;
     public TMP_Dropdown tt;
     // [SerializeField] private GameObject HammerBtn
@@ -243,6 +243,7 @@ public class CraftSystem : MonoBehaviour
 
 
         StickerValue = new GameObject[ItemValue.SId.Count];
+        TanMaster[0].GetComponent<DestroyBuild>().Sticker = new GameObject[0];
 
         for (int i = 0; i < ItemValue.SId.Count; i++)
         {//Create Sticker
@@ -258,13 +259,13 @@ public class CraftSystem : MonoBehaviour
                     Material loadmat = Resources.Load<Material>("StickerMaterial/" + Sim[i].Split(".png")[0]);
 
                     StickerValue[i] = Instantiate(Sticker, TanMasTran);
-                    StickerValue[i].transform.localPosition = new Vector3((ItemValue.SDisX[i] / dviXS) +ob1.transform.localPosition.x ,  (ItemValue.SDisY[i] / dviYS)  + ob1.transform.localPosition.y  - .5f, -0.26f);
+                    StickerValue[i].transform.localPosition = new Vector3((ItemValue.SDisX[i] / dviXS) + ob1.transform.localPosition.x, (ItemValue.SDisY[i] / dviYS) + ob1.transform.localPosition.y - .5f, -0.26f);
                     if (loadmat != null)
                     {
                         StickerValue[i].name = Sn[i];
                         StickerValue[i].GetComponent<Renderer>().material = loadmat;
                         StickerValue[i].transform.eulerAngles = new Vector3(StickerValue[i].transform.eulerAngles.x, StickerValue[i].transform.eulerAngles.y, SRoted[i]);
-                        StickerValue[i].transform.localScale = new Vector3(Scale[i] * 2,  Scale[i] * 2, StickerValue[i].transform.localScale.z);
+                        StickerValue[i].transform.localScale = new Vector3(Scale[i] * 2, Scale[i] * 2, StickerValue[i].transform.localScale.z);
                     }
                     else
                     {
@@ -274,6 +275,16 @@ public class CraftSystem : MonoBehaviour
                 }
             }
         }
+        TanMaster[0].GetComponent<DestroyBuild>().Sticker = StickerValue;
+
+        //For Boat System
+        TanMaster[0].GetComponent<SetTanGramColor>().BoatRef = null;
+
+        if (TanMaster[0].GetComponent<TanGramValues>().TanAction == 3)
+        {
+            TanMaster[0].GetComponent<SetTanGramColor>().BoatRef = Instantiate(BoatSeat);
+        }
+
 
 
         if (BuildAction == 1)//ManualBuild Or Hammer

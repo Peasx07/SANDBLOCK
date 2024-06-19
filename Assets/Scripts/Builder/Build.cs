@@ -67,14 +67,14 @@ public class Build : MonoBehaviour
             {
                 if (!a)
                 {
-                    TargetObject.transform.GetChild(i).position = Vector3.Lerp(SqurePosition[i], SqureBoomPosition[i], t);
-                    TargetObject.transform.GetChild(i).rotation = Quaternion.Lerp(SqureRoted[i], SqureBoomRoted[i], t);
+                    destroyBuild.TanChi[i].transform.position = Vector3.Lerp(SqurePosition[i], SqureBoomPosition[i], t);
+                    destroyBuild.TanChi[i].transform.rotation = Quaternion.Lerp(SqureRoted[i], SqureBoomRoted[i], t);
 
                 }
                 else
                 {
-                    TargetObject.transform.GetChild(i).position = Vector3.Lerp(SqureBoomPosition[i], TargetPosition[i], t);
-                    TargetObject.transform.GetChild(i).rotation = Quaternion.Lerp(SqureBoomRoted[i], TargetRoted[i], t);
+                    destroyBuild.TanChi[i].transform.position = Vector3.Lerp(SqureBoomPosition[i], TargetPosition[i], t);
+                    destroyBuild.TanChi[i].transform.rotation = Quaternion.Lerp(SqureBoomRoted[i], TargetRoted[i], t);
 
                 }
 
@@ -112,7 +112,7 @@ public class Build : MonoBehaviour
 
         if (!isMove)
         {
-            if (tanGramValues.TanAction == 6 || tanGramValues.TanAction == 5 || tanGramValues.TanAction == 3)
+            if (tanGramValues.TanAction == 6 || tanGramValues.TanAction == 5)
             {
 
                 setTanGramColor.SetAI();
@@ -213,10 +213,10 @@ public class Build : MonoBehaviour
             destroyBuild.SetDestroy();
             
 
-            if (tanGramValues.TanAction == 6 || tanGramValues.TanAction == 5 || tanGramValues.TanAction == 3)
+            if (tanGramValues.TanAction == 6 || tanGramValues.TanAction == 5)
             {
 
-                // setTanGramColor.SetAI();
+                setTanGramColor.SetAI();
             }
             pendingObject = null;
             
@@ -323,14 +323,15 @@ public class Build : MonoBehaviour
 
         for (int i = 0; i <= 6; i++)
         {
+            Debug.Log(destroyBuild.TanChi[i]);
             SqurePosition[i] = Squre.transform.GetChild(i).position;
             SqureRoted[i] = Squre.transform.GetChild(i).rotation;
 
             SqureBoomPosition[i] = SqureBoom.transform.GetChild(i).position;
             SqureBoomRoted[i] = SqureBoom.transform.GetChild(i).rotation;
 
-            TargetPosition[i] = TargetObject.transform.GetChild(i).position;
-            TargetRoted[i] = TargetObject.transform.GetChild(i).rotation;
+            TargetPosition[i] = destroyBuild.TanChi[i].transform.position;
+            TargetRoted[i] = destroyBuild.TanChi[i].transform.rotation;
 
 
         }
