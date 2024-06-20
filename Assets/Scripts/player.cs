@@ -15,7 +15,7 @@ public class player : MonoBehaviour
 
     [SerializeField] private Animator PlayersAnim;
     [SerializeField] private GameObject CtaftTanGram2D;
-    public GameObject Boat;
+    public DriveBoat DriveBoatSc;
     public string PlayerHitTag;
 
     public float speedX = 2;
@@ -106,6 +106,7 @@ public class player : MonoBehaviour
             if (DriveBoat)
             {
                 // CanDrive = false;
+                DriveBoatSc.Drive = false;
                 DriveBoat = false;
                 GetComponent<NavMeshAgent>().enabled = true;
                 GetComponent<Rigidbody>().useGravity = true;
@@ -154,6 +155,7 @@ public class player : MonoBehaviour
         }
 
         if (CanDrive)
+        {
             if (DriveBoat)
             {
                 GetComponent<NavMeshAgent>().enabled = false;
@@ -162,6 +164,7 @@ public class player : MonoBehaviour
                 // Boat.transform.localPosition = new Vector3(transform.localPosition.x, transform.localPosition.y - 2, transform.localPosition.z);
                 // Boat.transform.localRotation = transform.localRotation;
             }
+        }
     }
 
     void EndHitAnimation()

@@ -15,11 +15,11 @@ public class CheckDestroyTangram : MonoBehaviour
     [SerializeField] private Cubemap[] SkyBoxMaterial = new Cubemap[2];
     [SerializeField] private UseItem useItems;
 
-    player player;
+    player playersc;
     private bool CanSleep = true;
     private void Start()
     {
-        player = PlayerAnim.GetComponent<player>();
+        playersc = PlayerAnim.GetComponent<player>();
 
 
     }
@@ -45,26 +45,27 @@ public class CheckDestroyTangram : MonoBehaviour
         }
         if (other.CompareTag("Player") && name.Split("_")[1] == "boat" && !useItems.Clone)
         {
-            if (player.CanDrive)
+            if (playersc.CanDrive)
             {
 
+                playersc.DriveBoatSc = boatControl;
+                
+                playersc.DriveBoat = true;
 
-                player.DriveBoat = true;
-               
                 boatControl.Drive = true;
             }
 
         }
 
-        if (other.CompareTag("Player") && name.Split("_")[1] == "house" && player.CanSleep && !useItems.Clone)
+        if (other.CompareTag("Player") && name.Split("_")[1] == "house" && playersc.CanSleep && !useItems.Clone)
         {
-            player.CanSleep = false;
+            playersc.CanSleep = false;
 
 
             lights.intensity = .3f;
             SleepUI.SetActive(true);
-            Player.GetComponent<player>().CanHit = false;
-            Player.GetComponent<player>().CanMove = false;
+            playersc.CanHit = false;
+            playersc.CanMove = false;
             Player.SetActive(false);
             for (int i = 0; i < 4; i++)
             {
@@ -95,8 +96,8 @@ public class CheckDestroyTangram : MonoBehaviour
 
         lights.intensity = 1.5f;
         SleepUI.SetActive(false);
-        Player.GetComponent<player>().CanHit = true;
-        Player.GetComponent<player>().CanMove = transform;
+        playersc.CanHit = true;
+        playersc.CanMove = transform;
         Player.SetActive(true);
 
         for (int i = 0; i < 4; i++)
@@ -116,8 +117,8 @@ public class CheckDestroyTangram : MonoBehaviour
 
 
 
-        Player.GetComponent<player>().CanHit = true;
-        Player.GetComponent<player>().CanMove = transform;
+        playersc.CanHit = true;
+        playersc.CanMove = transform;
         Player.SetActive(true);
 
         for (int i = 0; i < 4; i++)
@@ -133,13 +134,13 @@ public class CheckDestroyTangram : MonoBehaviour
     IEnumerator Sleep()
     {
         yield return new WaitForSeconds(2);
-        player.CanSleep = true;
+        playersc.CanSleep = true;
 
     }
     IEnumerator DiveBoat()
     {
         yield return new WaitForSeconds(2);
-        player.CanDrive = true;
+        playersc.CanDrive = true;
 
     }
 }

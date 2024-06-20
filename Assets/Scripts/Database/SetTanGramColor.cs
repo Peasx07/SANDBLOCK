@@ -53,7 +53,7 @@ public class SetTanGramColor : MonoBehaviour
         {
 
             boatControl = this.gameObject.AddComponent<DriveBoat>();
-            // boatControl. = Player;
+            boatControl.player = Player;
             boatControl.Drive = false;
 
             for (int i = 0; i <= 6; i++)
@@ -74,6 +74,7 @@ public class SetTanGramColor : MonoBehaviour
 
     }
     DestroyBuild DestroyBuildss;
+    
     public void SetBoat()
     {
         DestroyBuildss = gameObject.GetComponent<DestroyBuild>();
@@ -117,7 +118,7 @@ public class SetTanGramColor : MonoBehaviour
             
             BoatRef.transform.parent = obj.transform;
             BoatRef.transform.position = DestroyBuildss.TanChi[tangramValue.BoatStandPoint].transform.position;
-
+            BoatRef.transform.position = new Vector3(BoatRef.transform.position.x, BoatRef.transform.position.y + 6, BoatRef.transform.position.z);
         }
 
     }
