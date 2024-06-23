@@ -1,9 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using Project.Utility.Attributes;
-using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.UIElements;
+
+
 namespace Project.Networking{
     [RequireComponent(typeof(NetworkIdentity))]
     public class NetworkTransfrom : MonoBehaviour
