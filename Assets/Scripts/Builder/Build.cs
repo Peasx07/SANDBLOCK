@@ -134,7 +134,7 @@ public class Build : MonoBehaviour
 
         }
         conbtn.SetActive(false);
-        Debug.Log(i_ids + " " + pendingObject.transform.localPosition.x + "_" + pendingObject.transform.localPosition.y + "_" + pendingObject.transform.localPosition.z + "_" + pendingObject.transform.localEulerAngles.y);
+        
         StartCoroutine(SaveBuild(i_ids, pendingObject.transform.localPosition.x, pendingObject.transform.localPosition.y, pendingObject.transform.localPosition.z, pendingObject.transform.localEulerAngles.y));
 
         pendingObject = null;

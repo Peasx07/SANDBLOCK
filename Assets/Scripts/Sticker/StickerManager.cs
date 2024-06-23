@@ -61,6 +61,7 @@ public class StickerManager : MonoBehaviour
                         StickerBtn[i].GetComponent<StickerValue>().s_image = SiVal.s_image[i];
                         StickerBtn[i].GetComponent<StickerValue>().us_id = SiVal.us_id[i];
                         StickerBtn[i].GetComponent<StickerValue>().count = SiVal.count[i];
+                        StickerBtn[i].GetComponent<StickerValue>().type = 1;
                         Texture2D texture = Resources.Load<Texture2D>("StickerUI/" + SiVal.s_image[i].Split(".png")[0]);
                         StickerBtn[i].GetComponent<Image>().sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), Vector2.zero);
                         StickerBtn[i].GetComponent<Image>().color = Color.white;
@@ -72,28 +73,6 @@ public class StickerManager : MonoBehaviour
             }
         }
     }
-
-
-
-    private Texture2D LoadTextureFromFile(string path)
-    {
-        Texture2D texture = null;
-        byte[] fileData;
-
-        if (File.Exists(path))
-        {
-            fileData = File.ReadAllBytes(path);
-            texture = new Texture2D(2, 2);
-            texture.LoadImage(fileData); // LoadImage auto-resizes the texture dimensions.
-        }
-        else
-        {
-            Debug.LogError("File not found at path: " + path);
-        }
-
-        return texture;
-    }
-
 
 
 

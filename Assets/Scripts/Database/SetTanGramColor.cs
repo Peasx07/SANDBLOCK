@@ -74,7 +74,7 @@ public class SetTanGramColor : MonoBehaviour
 
     }
     DestroyBuild DestroyBuildss;
-    
+
     public void SetBoat()
     {
         DestroyBuildss = gameObject.GetComponent<DestroyBuild>();
@@ -106,7 +106,7 @@ public class SetTanGramColor : MonoBehaviour
 
             if (tangramValue.BoatRotedStage == 1)
             {
-               obj.transform.localRotation = Quaternion.Euler(0, 90, 0);
+                obj.transform.localRotation = Quaternion.Euler(0, 90, 0);
 
             }
             else if (tangramValue.BoatRotedStage == 2)
@@ -115,7 +115,7 @@ public class SetTanGramColor : MonoBehaviour
 
             }
 
-            
+
             BoatRef.transform.parent = obj.transform;
             BoatRef.transform.position = DestroyBuildss.TanChi[tangramValue.BoatStandPoint].transform.position;
             BoatRef.transform.position = new Vector3(BoatRef.transform.position.x, BoatRef.transform.position.y + 6, BoatRef.transform.position.z);
@@ -124,6 +124,8 @@ public class SetTanGramColor : MonoBehaviour
     }
     public void SetAI()
     {
+        DestroyBuildss = gameObject.GetComponent<DestroyBuild>();
+
         if (tangramValue.TanAction == 5)
         {//Bird 87
             transform.localScale = new Vector3(0.3f, 0.3f, 0.3f);
@@ -137,6 +139,15 @@ public class SetTanGramColor : MonoBehaviour
             {
                 gameObject.transform.GetChild(i).transform.parent = obj.transform;
 
+
+            }
+            for (int i = 0; i < DestroyBuildss.Sticker.Length; i++)
+            {
+                if (DestroyBuildss.Sticker[i] != null)
+                {
+                    DestroyBuildss.Sticker[i].transform.parent = obj.transform;
+
+                }
 
             }
             if (tangramValue.BirdRotedStage == 1)
@@ -170,7 +181,15 @@ public class SetTanGramColor : MonoBehaviour
                 gameObject.transform.GetChild(i).transform.parent = obj.transform;
 
             }
+            for (int i = 0; i < DestroyBuildss.Sticker.Length; i++)
+            {
+                if (DestroyBuildss.Sticker[i] != null)
+                {
+                    DestroyBuildss.Sticker[i].transform.parent = obj.transform;
 
+                }
+
+            }
             if (tangramValue.RabbitRotedStage == 1)
             {
                 obj.transform.localRotation = Quaternion.Euler(0, 95, 0);
@@ -185,6 +204,9 @@ public class SetTanGramColor : MonoBehaviour
 
             gameObject.AddComponent<RandomMovement>();
             gameObject.GetComponent<RandomMovement>().range = 20;
+            gameObject.AddComponent<RandomMovement>().RefTransFrom = obj.transform;
+
+
 
 
 

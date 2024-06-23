@@ -431,18 +431,13 @@ public class ChekObject : MonoBehaviour
                 {
                     form.AddField("s_id", createObj.s_id[i]);
                     form.AddField("us_id", createObj.us_id[i]);
+                    form.AddField("s_type", createObj.s_type[i]);
                     form.AddField("s_DisX", createObj.DisX[i].ToString());
                     form.AddField("s_DisY", createObj.DisY[i].ToString());
                     form.AddField("s_Scale", createObj.Scale[i].ToString());
                     form.AddField("s_Roted", createObj.Roted[i].ToString());
                 }
-                else
-                {
-                    form.AddField("s_id", 0);
-                    form.AddField("us_id", 0);
-                    form.AddField("s_DisX", "0");
-                    form.AddField("s_DisY", "0");
-                }
+                
             }
         }
 

@@ -9,6 +9,7 @@ public class StickerValue : MonoBehaviour
     public string s_image;
     public int us_id;
     public int count;
+    public int type;
 
  
 }

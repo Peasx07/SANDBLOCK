@@ -17,6 +17,7 @@ public class RandomMovement : MonoBehaviour //don't forget to change the script 
     Transform AniTran;
     public float timer = 0f, animationDuration = .2f;
     public float actionDuration = .15f;
+    [HideInInspector] public Transform RefTransFrom;
     bool a;
 
 
@@ -27,12 +28,12 @@ public class RandomMovement : MonoBehaviour //don't forget to change the script 
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
-        AniTran = transform.GetChild(0);
+        AniTran = RefTransFrom;
     }
 
     void Update()
     {
-        currentEulerAngles = transform.GetChild(0).localRotation.eulerAngles;
+
 
         if (agent.remainingDistance <= agent.stoppingDistance) //done with path
         {
@@ -43,44 +44,49 @@ public class RandomMovement : MonoBehaviour //don't forget to change the script 
             }
         }
 
-        // Update action based on timer
-        timer += Time.deltaTime;
-        if (timer >= actionDuration)
-        {
-            // Reset timer
-            timer = 0f;
-            if(a){
-                action--;
-            }else{
-                action++;
-            }
-            
-            // Set newLocalRotation based on action
-            if (action == 1)
-            {
-                newLocalRotation = Quaternion.Euler(currentEulerAngles.x, currentEulerAngles.y, 10);
-                a = false;
-                
-            }
-            else if (action == 2)
-            {
-                newLocalRotation = Quaternion.Euler(currentEulerAngles.x, currentEulerAngles.y, 0);
-            }
-            else if (action == 3)
-            {
-                newLocalRotation = Quaternion.Euler(currentEulerAngles.x, currentEulerAngles.y, -10);
-                a = true;
-            }
-        }
 
-        if (!MoveAnim)
+        if (MoveAnim)
         {
-            MoveAnim = true;
-        }
-        else
-        {
+
+            currentEulerAngles = RefTransFrom.localRotation.eulerAngles;
+
+            timer += Time.deltaTime;
+            if (timer >= actionDuration)
+            {
+                // Reset timer
+                timer = 0f;
+                if (a)
+                {
+                    action--;
+                }
+                else
+                {
+                    action++;
+                }
+
+                // Set newLocalRotation based on action
+                if (action == 1)
+                {
+                    newLocalRotation = Quaternion.Euler(currentEulerAngles.x, currentEulerAngles.y, 10);
+                    a = false;
+
+                }
+                else if (action == 2)
+                {
+                    newLocalRotation = Quaternion.Euler(currentEulerAngles.x, currentEulerAngles.y, 0);
+                }
+                else if (action == 3)
+                {
+                    newLocalRotation = Quaternion.Euler(currentEulerAngles.x, currentEulerAngles.y, -10);
+                    a = true;
+                }
+            }
             float t = Mathf.Clamp01(timer / actionDuration);
             AniTran.localRotation = Quaternion.Slerp(AniTran.localRotation, newLocalRotation, t);
+        }
+        if (RefTransFrom != null)
+        {
+            MoveAnim = true;
         }
     }
 

@@ -20,7 +20,7 @@ public class UseSticker : MonoBehaviour, IPointerDownHandler
     }
     private void FixedUpdate()
     {
-        if (stickerValue.s_id != 0)
+        if (stickerValue.s_id != 0 && stickerValue.type == 1)
         {
             CountTxt.text = stickerValue.count.ToString();
         }
@@ -31,7 +31,7 @@ public class UseSticker : MonoBehaviour, IPointerDownHandler
     {
         if (stickerValue.s_id != 0)
         {
-            if (stickerValue.count >= 1)
+            if (stickerValue.count >= 1 || stickerValue.type == 2)
             {
                
                     image = GetComponent<Image>();

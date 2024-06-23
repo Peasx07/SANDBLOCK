@@ -21,6 +21,7 @@ public class CreateObj : MonoBehaviour
 
     public List<int> us_id;
     public List<int> s_id;
+    public List<int> s_type;
 
     public Transform Canvas;
     public GameObject Original;
@@ -49,6 +50,7 @@ public class CreateObj : MonoBehaviour
             Clone[count].GetComponent<StickerValue>().s_image = stickerValue.s_image;
             Clone[count].GetComponent<StickerValue>().us_id = stickerValue.us_id;
             Clone[count].GetComponent<StickerValue>().count = stickerValue.count;
+            Clone[count].GetComponent<StickerValue>().type = stickerValue.type;
             Clone[count].GetComponent<Image>().sprite = StickerTexture;
             count++;
         }
@@ -68,6 +70,7 @@ public class CreateObj : MonoBehaviour
         Scale.Clear();
         s_id.Clear();
         us_id.Clear();
+        s_type.Clear();
         for (int i = 0; i < count; i++)
         {
             if (Clone[i] != null)
@@ -78,6 +81,7 @@ public class CreateObj : MonoBehaviour
                 Roted.Add((int)Clone[i].GetComponent<RectTransform>().eulerAngles.z);
 
                 s_id.Add(Clone[i].GetComponent<StickerValue>().s_id);
+                s_type.Add(Clone[i].GetComponent<StickerValue>().type);
                 us_id.Add(Clone[i].GetComponent<StickerValue>().us_id);
             }
 
