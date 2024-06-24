@@ -2,35 +2,52 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using SocketIO;
+using TMPro;
 
 namespace Project.Networking
 {
 
-    [RequireComponent(typeof(NetworkIdentity))]
+
     public class CreateRooms : MonoBehaviour
     {
         private userinfo userinfos;
+        private roominfo roomidss;
 
-           [SerializeField] private NetworkIdentity networkIdentity;
+        [SerializeField] private SocketIOComponent socket;
+        [SerializeField] private TMP_InputField roominfos;
 
         // Start is called before the first frame update
         void Start()
         {
-            networkIdentity = GetComponent<NetworkIdentity>();
+
             userinfos = new userinfo();
+            roomidss = new roominfo();
         }
 
         public void CreateRoom(int u_id)
         {
             userinfos.u_id = u_id;
-            networkIdentity.GetSocket().Emit("createroom", new JSONObject(JsonUtility.ToJson(userinfos)));
+            socket.Emit("createroom", new JSONObject(JsonUtility.ToJson(userinfos)));
         }
+        public void JoinRoom()
+        {
+            roomidss.roomid = roominfos.text;
+            socket.Emit("joinroom", new JSONObject(JsonUtility.ToJson(roominfos)));
+        }
+       
     }
 
     [Serializable]
     public class userinfo
     {
         public int u_id;
+
+    }
+    [Serializable]
+    public class roominfo
+    {
+        public string roomid;
 
     }
 

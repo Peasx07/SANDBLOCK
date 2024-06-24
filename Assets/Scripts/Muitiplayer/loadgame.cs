@@ -17,7 +17,7 @@ namespace Project.Networking
         private GameObject playerPrefab;
 
         public static string clientID { get; private set; }
-        public string rr;
+
         private Dictionary<string, NetworkIdentity> serverObjects;
         public override void Start()
         {
@@ -50,7 +50,7 @@ namespace Project.Networking
                 Debug.Log(E.data["id"]);
                 clientID = E.data["id"].ToString().Split('"')[1];
                 Debug.LogFormat("Client's ID ({0})", clientID);
-                // rr = clientID;
+
 
             });
             On("spawn", (E) =>
@@ -85,8 +85,22 @@ namespace Project.Networking
                 // }
                 // Debug.Log(serverObjects[id]);
                 NetworkIdentity ni = serverObjects[id];
-                
+
                 ni.gameObject.transform.localPosition = new Vector3(x, y, z);
+
+            });
+
+
+            On("createroomstatus", (E) =>
+            {
+                Debug.Log(E.data["roomid"]);
+
+            });
+            On("joinroomstatus", (E) =>
+            {
+                Debug.Log("DDDD");
+
+                // Debug.Log(E.data);
 
             });
         }
