@@ -17,7 +17,7 @@ namespace Project.Networking
         private GameObject playerPrefab;
 
         public static string clientID { get; private set; }
-
+        joindata joindatas;
         private Dictionary<string, NetworkIdentity> serverObjects;
         public override void Start()
         {
@@ -98,9 +98,11 @@ namespace Project.Networking
             });
             On("joinroomstatus", (E) =>
             {
-                Debug.Log("DDDD");
-
+                joindatas = JsonUtility.FromJson<joindata>(E.data.ToString());
                 Debug.Log(E.data);
+                foreach (var user in joindatas.user){
+                    Debug.Log(user.ToString());
+                }
 
             });
         }
@@ -121,6 +123,13 @@ namespace Project.Networking
         public float x;
         public float y;
         public float z;
+
+    }
+    [Serializable]
+    public class joindata
+    {
+        public int u_id;
+        public string[] user;
 
     }
 }
