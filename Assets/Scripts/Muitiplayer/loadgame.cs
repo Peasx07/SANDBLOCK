@@ -100,7 +100,7 @@ namespace Project.Networking
             {
                 Debug.Log("DDDD");
 
-                // Debug.Log(E.data);
+                Debug.Log(E.data);
 
             });
         }

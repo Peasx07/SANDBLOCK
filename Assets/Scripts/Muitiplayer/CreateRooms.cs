@@ -29,13 +29,23 @@ namespace Project.Networking
         {
             userinfos.u_id = u_id;
             socket.Emit("createroom", new JSONObject(JsonUtility.ToJson(userinfos)));
+
+            // socket.Emit("createroom", new JSONObject(JsonUtility.ToJson(userinfos)));
         }
-        public void JoinRoom()
+        public void jjjee()
         {
             roomidss.roomid = roominfos.text;
-            socket.Emit("joinroom", new JSONObject(JsonUtility.ToJson(roominfos)));
+     
+            socket.Emit("joinroom", new JSONObject(JsonUtility.ToJson(roomidss)));
+
         }
        
+    }
+    [Serializable]
+    public class roominfo
+    {
+        public string roomid;
+
     }
 
     [Serializable]
@@ -44,11 +54,6 @@ namespace Project.Networking
         public int u_id;
 
     }
-    [Serializable]
-    public class roominfo
-    {
-        public string roomid;
-
-    }
+    
 
 }
