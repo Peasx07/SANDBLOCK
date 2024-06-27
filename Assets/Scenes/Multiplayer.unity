@@ -13150,6 +13150,7 @@ MonoBehaviour:
   pingTimeout: 60
   networkContainer: {fileID: 1254072569}
   playerPrefab: {fileID: 7511372760396283458, guid: 813f888acb2274240952badb2ecb12f4, type: 3}
+  RoomsID: 
 --- !u!4 &877215238
 Transform:
   m_ObjectHideFlags: 0
@@ -13179,6 +13180,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   socket: {fileID: 877215237}
   roominfos: {fileID: 433804819}
+  loadgames: {fileID: 877215237}
 --- !u!1 &891746558
 GameObject:
   m_ObjectHideFlags: 0

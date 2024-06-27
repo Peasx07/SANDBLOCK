@@ -16,6 +16,7 @@ namespace Project.Networking
 
         [SerializeField] private SocketIOComponent socket;
         [SerializeField] private TMP_InputField roominfos;
+        [SerializeField] private loadgame loadgames;
 
         // Start is called before the first frame update
         void Start()
@@ -34,8 +35,13 @@ namespace Project.Networking
         }
         public void jjjee()
         {
+            
             roomidss.roomid = roominfos.text;
-     
+            loadgames.RoomsID = roominfos.text;
+            foreach(var play in loadgames.Players){
+                Destroy(play);
+            }
+            loadgames.Players.Clear();
             socket.Emit("joinroom", new JSONObject(JsonUtility.ToJson(roomidss)));
 
         }
