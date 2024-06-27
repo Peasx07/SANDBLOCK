@@ -13,14 +13,18 @@ namespace Project.Networking
 
         [Header("NetWork Client")]
         [SerializeField]
-        private Transform networkContainer;
+        public Transform networkContainer;
         [SerializeField]
-        private GameObject playerPrefab;
-
+        public GameObject playerPrefab;
+        [SerializeField] private JoinRooms joinRooms;
         public static string clientID { get; private set; }
+        public static Transform Cammera { get; private set; }
+        public Transform CammeraIn;
+       
+
         public string RoomsID;
         joindata joindatas;
-        private Dictionary<string, NetworkIdentity> serverObjects;
+        public Dictionary<string, NetworkIdentity> serverObjects;
         public List<GameObject> Players;
         public override void Start()
         {
@@ -33,14 +37,21 @@ namespace Project.Networking
         public override void Update()
         {
             base.Update();
+            Loadss();
+            Cammera = CammeraIn;
+           
 
         }
+        public void disconnected()
+        {
+            serverObjects = new Dictionary<string, NetworkIdentity>();
 
+        }
         private void initializen()
         {
             serverObjects = new Dictionary<string, NetworkIdentity>();
         }
-
+        public string[] s;
         private void setUpEvents()
         {
             On("open", (E) =>
@@ -55,35 +66,6 @@ namespace Project.Networking
                 Debug.LogFormat("Client's ID ({0})", clientID);
 
 
-            });
-            On("spawn", (E) =>
-            {
-                Debug.Log(E.data["roomId"].ToString());
-                Debug.LogWarning(E.data);
-                if (E.data["roomId"].ToString().Split('"')[1] == RoomsID)
-                {
-                    foreach (var user in JObject.Parse(E.data.ToString())["user"])
-                    {
-                        Debug.Log(user.ToString() + " Load");
-                        
-                        string id = user.ToString();
-                        GameObject go = Instantiate(playerPrefab, networkContainer);
-                        Players.Add(go);
-                        go.name = string.Format("Player ({0})", id);
-                        NetworkIdentity ni = go.GetComponent<NetworkIdentity>();
-                        ni.SetControlID(id);
-                        ni.SetScoketReference(this);
-                        serverObjects.Add(id, ni);
-                        
-                    }
-                }
-                // string id = E.data["id"].ToString().Split('"')[1];
-                // GameObject go = Instantiate(playerPrefab, networkContainer);
-                // go.name = string.Format("Player ({0})", id);
-                // NetworkIdentity ni = go.GetComponent<NetworkIdentity>();
-                // ni.SetControlID(id);
-                // ni.SetScoketReference(this);
-                // serverObjects.Add(id, ni);
             });
 
             On("disconnected", (E) =>
@@ -122,16 +104,30 @@ namespace Project.Networking
             {
                 joindatas = JsonUtility.FromJson<joindata>(E.data.ToString());
                 Debug.Log(E.data);
-                foreach (var user in joindatas.user)
-                {
-                    Debug.Log(user.ToString());
-                }
+                // foreach (var user in joindatas.user)
+                // {
+                //     Debug.Log(user.ToString());
+                // }
 
             });
         }
 
-    }
+        private void Loadss()
+        {
+            On("spawn", (E) =>
+            {
+                var joinData = JsonUtility.FromJson<joindata>(E.data.ToString());
+                string roomId = E.data["roomId"].ToString();
+                if (roomId.Split('"')[1] == RoomsID)
+                {
+                    joinRooms.Createuser(joinData);
 
+                }
+            });
+        }
+
+
+    }
     [Serializable]
     public class playeerr
     {
@@ -155,4 +151,5 @@ namespace Project.Networking
         public string[] user;
 
     }
+
 }

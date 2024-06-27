@@ -1,39 +1,55 @@
-// using System.Collections;
-// using System.Collections.Generic;
-// using UnityEngine;
-// using SocketIO;
-// using System;
-// using TMPro;
-// namespace Project.Networking
-// {
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using SocketIO;
+using System;
+using TMPro;
+namespace Project.Networking
+{
 
-//     public class JoinRooms : MonoBehaviour
-//     {
-//         [SerializeField] private SocketIOComponent socket;
-//         [SerializeField] private TMP_InputField roomids;
-//         roominfo roominfos;
-//         private void Start()
-//         {
-//             roominfos = new roominfo();
-//             socket.On("joinroomstatus", OnJoinRoomStatus);
-//         }
-//         public void JoinRoom()
-//         {
-//             roominfos.roomid = roomids.text;
-//             socket.Emit("joinroom", new JSONObject(JsonUtility.ToJson(roominfos)));
-//         }
-//         void OnJoinRoomStatus(SocketIOEvent e)
-//         {
-//             Debug.Log("Received joinroomstatus: " + e.data);
-//             Debug.Log("DDDD");
-//         }
-//     }
+    public class JoinRooms : MonoBehaviour
+    {
+        [SerializeField] private loadgame LoadGames;
+        [SerializeField] private string[] s;
 
-//     [Serializable]
-//     public class roominfo
-//     {
-//         public string roomid;
 
-//     }
-    
-// }
+        public void Createuser(joindata joindatas)
+        {
+            s = new string[0];
+            s = joindatas.user;
+            for (int i = 0; i < s.Length; i++)
+            {
+                Debug.Log(i);
+            }
+            
+
+            for (int i = 0; i < s.Length; i++)
+            {
+                bool canadd = false;
+                for (int n = 0; n < LoadGames.Players.Count; n++)
+                {
+                    if (s[i] == LoadGames.Players[n].GetComponent<NetworkIdentity>().id)
+                    {
+                        canadd = true;
+
+                    }
+                }
+
+                Debug.Log("User ID: " + s[i] + " Load");
+                if (!canadd)
+                {
+                    string id = s[i];
+                    GameObject go = Instantiate(LoadGames.playerPrefab, LoadGames.networkContainer);
+                    LoadGames.Players.Add(go);
+                    go.name = string.Format("Player ({0})", id);
+                    NetworkIdentity ni = go.GetComponent<NetworkIdentity>();
+                    ni.SetControlID(id);
+                    
+                    ni.SetScoketReference(LoadGames);
+                    LoadGames.serverObjects.Add(id, ni);
+                }
+            }
+        }
+    }
+
+}

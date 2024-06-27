@@ -35,17 +35,19 @@ namespace Project.Networking
         }
         public void jjjee()
         {
-            
+
             roomidss.roomid = roominfos.text;
             loadgames.RoomsID = roominfos.text;
-            foreach(var play in loadgames.Players){
+            foreach (var play in loadgames.Players)
+            {
                 Destroy(play);
             }
             loadgames.Players.Clear();
+            loadgames.serverObjects = new Dictionary<string, NetworkIdentity>();
             socket.Emit("joinroom", new JSONObject(JsonUtility.ToJson(roomidss)));
 
         }
-       
+
     }
     [Serializable]
     public class roominfo
@@ -60,6 +62,6 @@ namespace Project.Networking
         public int u_id;
 
     }
-    
+
 
 }

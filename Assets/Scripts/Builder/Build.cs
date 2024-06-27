@@ -16,6 +16,7 @@ public class Build : MonoBehaviour
     [SerializeField] private TanGramValues tanGramValues;
     [SerializeField] private SetTanGramColor setTanGramColor;
     [SerializeField] private DestroyBuild destroyBuild;
+    public List<GameObject> AllItems;
 
     private Vector3 pos;
     private RaycastHit hit;
@@ -170,6 +171,8 @@ public class Build : MonoBehaviour
         {
             i_ids = i_id;
             pendingObject = Instantiate(objects[0], pos, transform.rotation);
+            AllItems.Add(pendingObject);
+
             for (int i = 7; i < objects[0].transform.childCount; i++)
             {
                 Destroy(objects[0].transform.GetChild(i).gameObject);
@@ -218,6 +221,7 @@ public class Build : MonoBehaviour
 
                 setTanGramColor.SetAI();
             }
+            AllItems.Add(pendingObject);
             pendingObject = null;
             
 
@@ -227,6 +231,8 @@ public class Build : MonoBehaviour
         {
             i_ids = i_id;
             pendingObject = Instantiate(objects[1], pos, transform.rotation);
+            AllItems.Add(pendingObject);
+
             TargetObject = pendingObject.GetComponent<Transform>();
 
             //Check TanGramValues

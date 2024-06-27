@@ -10,8 +10,9 @@ namespace Project.Networking
     {
         [Header("Helpful Values")]
 
-        [GreyOut][SerializeField] private string id;
+        [GreyOut]public string id;
         [GreyOut][SerializeField] private bool isControl;
+   
         private SocketIOComponent socket;
         void Awake()
         {
