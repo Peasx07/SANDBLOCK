@@ -118,7 +118,7 @@ public class CheckItemSlot : MonoBehaviour
             }
             else
             {
-                StartCoroutine(LoadItems(actionsss));
+                StartCoroutine(LoadItems(actionsss, 0));
                 www.Dispose();
 
 
@@ -154,15 +154,25 @@ public class CheckItemSlot : MonoBehaviour
 
 
     bool HaveGiveBox;
-
-    IEnumerator LoadItems(int actionsss)
+    public void LoadItemsss(int actionsss, int u_id){
+        StartCoroutine(LoadItems(actionsss, u_id));
+    }
+    IEnumerator LoadItems(int actionsss, int u_id)
     {
 
 
         WWWForm form = new WWWForm();
 
+        if (actionsss == 3)
+        {
+            form.AddField("u_id", u_id);
 
-        form.AddField("u_id", PlayerPrefs.GetInt("u_id"));
+        }
+        else
+        {
+            form.AddField("u_id", PlayerPrefs.GetInt("u_id"));
+
+        }
 
         // Send HTTP request
         using (UnityWebRequest www = UnityWebRequest.Post(ConnServer.host + "allitems", form))
@@ -187,7 +197,7 @@ public class CheckItemSlot : MonoBehaviour
 
                 if (www.downloadHandler.text != "0")
                 {
-
+                    
                     // ItD = JsonUtility.FromJson<ItemData>(www.downloadHandler.text);/////
                     ItD = JsonConvert.DeserializeObject<ItemData>(www.downloadHandler.text);/////
 
@@ -199,6 +209,7 @@ public class CheckItemSlot : MonoBehaviour
 
                     for (int i = 0; i < ItD.i_id.Length; i++)
                     {
+                        
                         tanGramValues.Color = ItD.Color[i].ToArray();
                         tanGramValues.SDisX = ItD.SDisX[i];
                         tanGramValues.SDisY = ItD.SDisY[i];
@@ -216,7 +227,7 @@ public class CheckItemSlot : MonoBehaviour
                         tanGramValues = GetComponent<TanGramValues>();
 
 
-                        if (ItD.i_status[i] == 3 && actionsss == 1)
+                        if (ItD.i_status[i] == 3 && (actionsss == 1 || actionsss == 3))
                         {
                             // runsc.GetComponent<UseItem>().BuildAuto(ItD.tan_id[i], 1, ItD.PosX[i], ItD.PosY[i], ItD.PosZ[i], ItD.Roted[i], ItD.i_id[i], tanGramValues);
                             TanGramMaster.Color = ItD.Color[i].ToArray();
@@ -284,7 +295,7 @@ public class CheckItemSlot : MonoBehaviour
                             newChild.GetComponent<TanGramValues>().RabbitRotedStage = ItD.RabbitRotedStage[i];
                             newChild.GetComponent<TanGramValues>().BoatRotedStage = ItD.BoatRotedStage[i];
                             newChild.GetComponent<TanGramValues>().BoatStandPoint = ItD.BoatStandPoint[i];
-                           
+
                             newChild.GetComponent<UnityEngine.UI.Image>().sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), Vector2.zero);
                             Itemes[Vall[1]] = newChild;
                             if (Vall[1] >= 3)

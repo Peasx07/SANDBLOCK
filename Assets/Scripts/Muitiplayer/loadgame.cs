@@ -17,10 +17,11 @@ namespace Project.Networking
         [SerializeField]
         public GameObject playerPrefab;
         [SerializeField] private JoinRooms joinRooms;
+        [SerializeField] private CreateRooms createRooms;
         public static string clientID { get; private set; }
         public static Transform Cammera { get; private set; }
         public Transform CammeraIn;
-       
+
 
         public string RoomsID;
         joindata joindatas;
@@ -39,7 +40,7 @@ namespace Project.Networking
             base.Update();
             Loadss();
             Cammera = CammeraIn;
-           
+
 
         }
         public void disconnected()
@@ -104,6 +105,7 @@ namespace Project.Networking
             {
                 joindatas = JsonUtility.FromJson<joindata>(E.data.ToString());
                 Debug.Log(E.data);
+                createRooms.LoadMap("2", E.data["u_id"].ToString());
                 // foreach (var user in joindatas.user)
                 // {
                 //     Debug.Log(user.ToString());

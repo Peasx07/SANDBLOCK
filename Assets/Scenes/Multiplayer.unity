@@ -13153,8 +13153,8 @@ MonoBehaviour:
   networkContainer: {fileID: 1254072569}
   playerPrefab: {fileID: 4072510133929475410, guid: e0900102f3dae784bad86128f3463f1b, type: 3}
   joinRooms: {fileID: 877215240}
+  createRooms: {fileID: 877215239}
   CammeraIn: {fileID: 1560215705}
-  Maip: {fileID: 919132148655039890}
   RoomsID: 
   Players: []
   s: []
@@ -13188,6 +13188,11 @@ MonoBehaviour:
   socket: {fileID: 877215237}
   roominfos: {fileID: 433804819}
   loadgames: {fileID: 877215237}
+  checkItemSlot: {fileID: 0}
+  CanBuild: {fileID: 1136243302}
+  Slot: []
+  Itemes: []
+  SlotValue: 
 --- !u!114 &877215240
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17078,6 +17083,7 @@ MonoBehaviour:
   tanGramValues: {fileID: 2109273997}
   setTanGramColor: {fileID: 2109273994}
   destroyBuild: {fileID: 2109273991}
+  AllItems: []
   rotedAmount: 45
   gridSize: 0.5
   gridToggle: {fileID: 717194984}

@@ -17,11 +17,7 @@ namespace Project.Networking
         {
             s = new string[0];
             s = joindatas.user;
-            for (int i = 0; i < s.Length; i++)
-            {
-                Debug.Log(i);
-            }
-            
+           
 
             for (int i = 0; i < s.Length; i++)
             {
@@ -35,7 +31,7 @@ namespace Project.Networking
                     }
                 }
 
-                Debug.Log("User ID: " + s[i] + " Load");
+                // Debug.Log("User ID: " + s[i] + " Load");
                 if (!canadd)
                 {
                     string id = s[i];
