@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UIElements;
 using Project.Networking;
+using TMPro;
 
 public class multiplayerplayer : MonoBehaviour
 {
@@ -13,14 +14,18 @@ public class multiplayerplayer : MonoBehaviour
     Transform trn;
     Rigidbody plrig;
     [SerializeField] private Transform camtrn;
+    public TMP_Text Username;
+    public SkinnedMeshRenderer NurbsPath;
 
-    [SerializeField] private Animator PlayersAnim;
-    [SerializeField] private GameObject CtaftTanGram2D;
+    public Animator PlayersAnim;
+    [Header("Script")]
+    public DriveBoat DriveBoatSc;
     [SerializeField] NetworkIdentity networkIdentity;
 
-    public DriveBoat DriveBoatSc;
-    public string PlayerHitTag;
 
+
+    public string PlayerHitTag;
+    [Header("Action Stage")]
     public float speedX = 2;
     public float speedY = 1;
     public bool isHitting = false;
@@ -49,6 +54,8 @@ public class multiplayerplayer : MonoBehaviour
 
     float mouseVerticalAxis;
     public float X = 18, Y = 15, Z = .9f;
+    public bool isMoving = false;
+
     void Update()
     {
         if (networkIdentity.IsControl())
@@ -57,7 +64,6 @@ public class multiplayerplayer : MonoBehaviour
             camtrn.position = new Vector3(trn.position.x + X, trn.position.y + Y, trn.position.z - Z);
 
         }
-        bool isMoving = false;
         mouseVerticalAxis = Input.GetAxis("Mouse ScrollWheel");
 
 
@@ -111,6 +117,10 @@ public class multiplayerplayer : MonoBehaviour
                 trn.rotation = Quaternion.Euler(0, 180, 0);
                 trn.Translate(-speedX * Time.deltaTime, 0, 0);
             }
+            else
+            {
+                isMoving = false;
+            }
         }
         if (Input.GetKey(KeyCode.LeftShift))
         {
@@ -154,11 +164,12 @@ public class multiplayerplayer : MonoBehaviour
 
         if (Input.GetMouseButtonDown(1) && !isHitting)
         {
-            if (CanHit && !CtaftTanGram2D.activeSelf)
+            if (CanHit)
             {
 
-
                 PlayersAnim.Play("hit");
+
+
                 isHitting = true;
 
                 Invoke("EndHitAnimation", 1);

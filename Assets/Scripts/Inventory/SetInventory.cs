@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class SetInventory : MonoBehaviour
 {
-    [HideInInspector] public bool see, DropOnSlot = false;
+    [HideInInspector] public bool see, DropOnSlot = false, CanOpen = true;
     [SerializeField] private CheckItemSlot ItemSlots;
     [SerializeField] private GameObject BG;
     RectTransform rec;
@@ -12,8 +12,11 @@ public class SetInventory : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.B))
         {
+            if (CanOpen)
+            {
 
-            OpenBag();
+                OpenBag();
+            }
         }
     }
 

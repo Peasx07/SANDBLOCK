@@ -7,6 +7,7 @@ using TMPro;
 using UnityEngine.Networking;
 using UnityEngine.SceneManagement;
 using CheckServer;
+using Newtonsoft.Json;
 
 namespace Project.Networking
 {
@@ -14,15 +15,21 @@ namespace Project.Networking
 
     public class CreateRooms : MonoBehaviour
     {
+
+
+        [SerializeField] private TMP_InputField roominfos;
+        [Header("Scripts")]
+        [SerializeField] private loadgame loadgames;
+        [SerializeField] private SocketIOComponent socket;
+        [SerializeField] private CheckItemSlot checkItemSlot;
         private userinfo userinfos;
         private roominfo roomidss;
-
-        [SerializeField] private SocketIOComponent socket;
-        [SerializeField] private TMP_InputField roominfos;
-        [SerializeField] private loadgame loadgames;
-        [SerializeField] private CheckItemSlot checkItemSlot;
+        private friendlist friendlist;
         public Build Builds;
+        [Header("Component")]
         public GameObject[] Slot, Itemes;
+        public GameObject FriendListPrefab, ListView;
+        public RectTransform Content;
         public int[] SlotValue;
 
         CheckServerManager checkServerManager = new CheckServerManager();
@@ -32,11 +39,13 @@ namespace Project.Networking
 
             userinfos = new userinfo();
             roomidss = new roominfo();
+
         }
 
-        public void CreateRoom(int u_id)
+        public void CreateRoom(int u_id, string roomname)
         {
             userinfos.u_id = u_id;
+            userinfos.roomname = roomname;
             socket.Emit("createroom", new JSONObject(JsonUtility.ToJson(userinfos)));
 
             // socket.Emit("createroom", new JSONObject(JsonUtility.ToJson(userinfos)));
@@ -46,6 +55,23 @@ namespace Project.Networking
 
             roomidss.roomid = roominfos.text;
             loadgames.RoomsID = roominfos.text;
+            foreach (var play in loadgames.Players)
+            {
+                Destroy(play);
+            }
+            loadgames.Players.Clear();
+            loadgames.serverObjects = new Dictionary<string, NetworkIdentity>();
+
+            socket.Emit("joinroom", new JSONObject(JsonUtility.ToJson(roomidss)));
+
+
+        }
+
+        public void AutoJoin(string roomid)
+        {
+
+            roomidss.roomid = roomid;
+            loadgames.RoomsID = roomid;
             foreach (var play in loadgames.Players)
             {
                 Destroy(play);
@@ -73,7 +99,7 @@ namespace Project.Networking
 
         }
 
-        public void LoadMap(string actions, string u_id)
+        public void LoadMap(string u_id)
         {
             foreach (var item in Builds.AllItems)
             {
@@ -83,9 +109,9 @@ namespace Project.Networking
                 }
             }
             Builds.AllItems.Clear();
-            StartCoroutine(LoadValues(actions, u_id));
+            StartCoroutine(LoadValues(u_id));
         }
-        IEnumerator LoadValues(string actionsss, string u_id)
+        IEnumerator LoadValues(string u_id)
         {
             ServerCheck();
             Builds.BuildSucess = true;
@@ -109,7 +135,7 @@ namespace Project.Networking
                 }
                 else
                 {
-                    
+
                     checkItemSlot.LoadItemsss(3, Int32.Parse(u_id));
                     www.Dispose();
 
@@ -117,6 +143,41 @@ namespace Project.Networking
                 }
             }
 
+        }
+
+        public void ListFrienddd()
+        {
+            StartCoroutine(LoadFriendList());
+
+        }
+        IEnumerator LoadFriendList()
+        {
+
+            using (UnityWebRequest www = UnityWebRequest.Get(ConnServer.host + "loadfriend"))
+            {
+                yield return www.SendWebRequest();
+
+                if (www.result != UnityWebRequest.Result.Success)
+                {
+                    Debug.LogError(www.error);
+                    www.Dispose();
+
+                }
+                else
+                {
+
+                    friendlist = JsonConvert.DeserializeObject<friendlist>(www.downloadHandler.text);/////
+                    for (int i = 0; i < friendlist.u_id.Length; i++)
+                    {
+                        GameObject li = Instantiate(FriendListPrefab);
+                        li.transform.SetParent(ListView.transform);
+                        FriendListControler fri = li.GetComponent<FriendListControler>();
+                        fri.RoomName.text = string.Format(friendlist.username[i]);
+                        fri.createRooms = this.GetComponent<CreateRooms>();
+                        fri.u_id = friendlist.u_id[i];
+                    }
+                }
+            }
         }
 
     }
@@ -128,9 +189,18 @@ namespace Project.Networking
     }
 
     [Serializable]
+    public class friendlist
+    {
+        public int[] u_id;
+        public string[] username;
+
+    }
+
+    [Serializable]
     public class userinfo
     {
         public int u_id;
+        public string roomname;
 
     }
 

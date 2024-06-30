@@ -8,7 +8,7 @@ using UnityEngine.Networking;
 
 public class Build : MonoBehaviour
 {
-    
+
     [SerializeField] private player player;
     public GameObject[] objects;
     public GameObject Players;
@@ -16,6 +16,7 @@ public class Build : MonoBehaviour
     [SerializeField] private TanGramValues tanGramValues;
     [SerializeField] private SetTanGramColor setTanGramColor;
     [SerializeField] private DestroyBuild destroyBuild;
+    [SerializeField] private CheckItemSlot checkItemSlot;
     public List<GameObject> AllItems;
 
     private Vector3 pos;
@@ -92,6 +93,7 @@ public class Build : MonoBehaviour
                     timer = 0f;
                     a = false;
                     transitioning = false;
+                    checkItemSlot.CloseInventoryShortCut();
                     conbtn.SetActive(true);
                     player.CanMove = true;
 
@@ -135,7 +137,8 @@ public class Build : MonoBehaviour
 
         }
         conbtn.SetActive(false);
-        
+        checkItemSlot.OpenInventoryShortCut();
+
         StartCoroutine(SaveBuild(i_ids, pendingObject.transform.localPosition.x, pendingObject.transform.localPosition.y, pendingObject.transform.localPosition.z, pendingObject.transform.localEulerAngles.y));
 
         pendingObject = null;
@@ -156,7 +159,7 @@ public class Build : MonoBehaviour
             pos = new Vector3(Players.transform.position.x + 3, Players.transform.position.y - 3.8f, Players.transform.position.z);
 
         }
-        else if(player.PlayerHitTag != "build")
+        else if (player.PlayerHitTag != "build")
         {
             pos = new Vector3(Players.transform.position.x - 2, Players.transform.position.y, Players.transform.position.z);
 
@@ -192,29 +195,29 @@ public class Build : MonoBehaviour
         }
         else if (action == 2)//Build Auto
         {
-            
+
 
             pendingObject = Instantiate(objects[0], new Vector3(PosX, PosY, PosZ), Quaternion.Euler(0, Roted, 0));
-            
+
 
             for (int i = 7; i < objects[0].transform.childCount; i++)
             {
                 Destroy(objects[0].transform.GetChild(i).gameObject);
             }
-            
+
 
             pendingObject.name = i_id.ToString();
             //Check TanGramValues
             tanGramValues = pendingObject.GetComponent<TanGramValues>();
             setTanGramColor = pendingObject.GetComponent<SetTanGramColor>();
             destroyBuild = pendingObject.GetComponent<DestroyBuild>();
-            
-            
+
+
             setTanGramColor.SetColor();
-            
+
 
             destroyBuild.SetDestroy();
-            
+
 
             if (tanGramValues.TanAction == 6 || tanGramValues.TanAction == 5)
             {
@@ -223,7 +226,7 @@ public class Build : MonoBehaviour
             }
             AllItems.Add(pendingObject);
             pendingObject = null;
-            
+
 
             // BuildSucess = true;
         }
@@ -247,7 +250,7 @@ public class Build : MonoBehaviour
                 //Canfly == false
             }
             isMove = true;
-
+            checkItemSlot.CloseInventoryShortCut();
             conbtn.SetActive(true);
 
             pendingObject.name = i_id.ToString();

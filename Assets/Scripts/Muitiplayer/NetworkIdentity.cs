@@ -10,33 +10,39 @@ namespace Project.Networking
     {
         [Header("Helpful Values")]
 
-        [GreyOut]public string id;
-        [GreyOut][SerializeField] private bool isControl;
-   
+        [GreyOut] public string id;
+        [GreyOut] public bool isControl;
+
         private SocketIOComponent socket;
         void Awake()
         {
             isControl = false;
         }
 
-        public void SetControlID(string ID){
+        public void SetControlID(string ID)
+        {
             id = ID;
-            isControl = (loadgame.clientID == ID) ? true : false;//Check incomming ID           
+            isControl = (loadgame.clientID == ID) ? true : false;//Check incomming ID      
+
         }
 
-        public void SetScoketReference(SocketIOComponent Socket){
+        public void SetScoketReference(SocketIOComponent Socket)
+        {
             socket = Socket;
         }
 
-        public string GetID(){
+        public string GetID()
+        {
             return id;
         }
 
-        public bool IsControl(){
+        public bool IsControl()
+        {
             return isControl;
         }
 
-        public SocketIOComponent GetSocket() {
+        public SocketIOComponent GetSocket()
+        {
             return socket;
         }
     }

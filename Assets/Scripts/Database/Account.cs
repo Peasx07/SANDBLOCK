@@ -15,16 +15,28 @@ public class UserValue
 
 public class Account : MonoBehaviour
 {
-    [SerializeField] private TMP_InputField username;
-    [SerializeField] private TMP_InputField password;
+    [SerializeField] private TMP_InputField usernamelog, usernamereg;
+    [SerializeField] private TMP_InputField passwordlog, passwordreg, passwordregcon;
     [SerializeField] private TMP_Text warntext;
-   
+    [SerializeField] private GameObject WarnLogin, WarnRegister, LoginCompo, PlayCompo;
+
     UserValue userValue;
     CheckServerManager checkServerManager = new CheckServerManager();
 
-    private void Awake()
+    private void Start()
     {
         ServerCheck();
+        if (PlayerPrefs.GetInt("u_id") != 0)
+        {
+            PlayCompo.SetActive(true);
+        }
+        else
+        {
+            PlayCompo.SetActive(false);
+            LoginCompo.SetActive(true);
+
+
+        }
     }
     public void ServerCheck()
     {
@@ -41,34 +53,34 @@ public class Account : MonoBehaviour
     }
     public void Login()
     {
-        StartCoroutine(AccountManager("login", 1));
+        StartCoroutine(Loginss());
 
     }
     public void Register()
     {
-        StartCoroutine(AccountManager("register", 1));
+        StartCoroutine(Resgis());
 
     }
 
 
 
-    IEnumerator AccountManager(string destination, int action)
+    IEnumerator Loginss()
     {
         warntext.color = Color.red;
         warntext.text = "";
 
-        if (!string.IsNullOrEmpty(username.text) && !string.IsNullOrEmpty(password.text))
+        if (!string.IsNullOrEmpty(usernamelog.text) && !string.IsNullOrEmpty(passwordlog.text))
         {
 
             WWWForm form = new WWWForm();
 
 
-            form.AddField("username", username.text);
-            form.AddField("password", password.text);
+            form.AddField("username", usernamelog.text);
+            form.AddField("password", passwordlog.text);
 
 
             // Send HTTP request
-            using (UnityWebRequest www = UnityWebRequest.Post(ConnServer.host + destination, form))
+            using (UnityWebRequest www = UnityWebRequest.Post(ConnServer.host + "login", form))
             {
                 yield return www.SendWebRequest();
 
@@ -84,48 +96,17 @@ public class Account : MonoBehaviour
                     {
                         warntext.text = "Server Error";
                     }
+                    else if (res == "2")
+                    {
+                        WarnLogin.SetActive(true);
+                    }
                     else
                     {
-                        if (destination == "login")
-                        {
-                            if (res == "2")
-                            {
-                                warntext.color = Color.red;
-
-                                warntext.text = "Wrong Username Or Password";
-                            }
-                            else
-                            {
-                                userValue = JsonUtility.FromJson<UserValue>(res);
-                                PlayerPrefs.SetInt("u_id", userValue.u_id);
-                                PlayerPrefs.SetString("role", userValue.role);
-                                if (action == 1)
-                                {
-
-                                    SceneManager.LoadScene("craft");
-                                     www.Dispose(); 
-                                }
-                                else
-                                {
-                                    StartCoroutine(NewPlayer());
-                                }
-
-                            }
-                        }
-                        else if (destination == "register")
-                        {
-                            if (res == "2")
-                            {
-                                warntext.text = "This Username Already Used";
-                            }
-                            else
-                            {
-                                StartCoroutine(AccountManager("login", 2));
-                                warntext.color = Color.green;
-                                warntext.text = "Create Account Success";
-
-                            }
-                        }
+                        userValue = JsonUtility.FromJson<UserValue>(res);
+                        PlayerPrefs.SetInt("u_id", userValue.u_id);
+                        PlayerPrefs.SetString("role", userValue.role);
+                        SceneManager.LoadScene("craft");
+                        www.Dispose();
                     }
 
 
@@ -143,7 +124,77 @@ public class Account : MonoBehaviour
         }
 
     }
+    IEnumerator Resgis()
+    {
+        warntext.color = Color.red;
+        warntext.text = "";
 
+        if (!string.IsNullOrEmpty(usernamereg.text) && !string.IsNullOrEmpty(passwordreg.text))
+        {
+            if (passwordreg.text == passwordregcon.text)
+            {
+
+
+
+                WWWForm form = new WWWForm();
+
+
+                form.AddField("username", usernamereg.text);
+                form.AddField("password", passwordreg.text);
+
+
+                // Send HTTP request
+                using (UnityWebRequest www = UnityWebRequest.Post(ConnServer.host + "register", form))
+                {
+                    yield return www.SendWebRequest();
+
+                    if (www.result != UnityWebRequest.Result.Success)
+                    {
+                        Debug.LogError(www.error);
+                    }
+                    else
+                    {
+                        string res = www.downloadHandler.text;
+
+                        if (res == "0")
+                        {
+                            warntext.text = "Server Error";
+                        }
+                        else if (res == "2")
+                        {
+                            warntext.text = "This Username Already Used";
+                        }
+                        else
+                        {
+                            StartCoroutine(NewPlayer());
+
+
+                        }
+
+
+
+
+
+                    }
+                }
+            }
+            else
+            {
+                warntext.text = "Password Don't Match";
+                yield return new WaitForSeconds(2);
+                warntext.text = "";
+
+            }
+
+        }
+        else
+        {
+            warntext.text = "Can't Null";
+            yield return new WaitForSeconds(2);
+            warntext.text = "";
+
+        }
+    }
 
 
     IEnumerator NewPlayer()
@@ -171,9 +222,11 @@ public class Account : MonoBehaviour
 
                 if (www.downloadHandler.text == "1")
                 {
+                    WarnRegister.SetActive(true);
+
                     yield return new WaitForSeconds(2);
                     SceneManager.LoadScene("craft");
-                     www.Dispose(); 
+                    www.Dispose();
                 }
 
 

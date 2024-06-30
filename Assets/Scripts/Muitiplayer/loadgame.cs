@@ -4,7 +4,7 @@ using UnityEngine;
 using SocketIO;
 using System;
 using Newtonsoft.Json.Linq;
-
+using TMPro;
 namespace Project.Networking
 {
 
@@ -18,6 +18,7 @@ namespace Project.Networking
         public GameObject playerPrefab;
         [SerializeField] private JoinRooms joinRooms;
         [SerializeField] private CreateRooms createRooms;
+        [SerializeField] private OpenMultiplayer openMultiplayer;
         public static string clientID { get; private set; }
         public static Transform Cammera { get; private set; }
         public Transform CammeraIn;
@@ -27,11 +28,19 @@ namespace Project.Networking
         joindata joindatas;
         public Dictionary<string, NetworkIdentity> serverObjects;
         public List<GameObject> Players;
+        public GameObject ThisPlayer, JoinMenu, MeetingUI;
+        public List<CheckDestroyTangram> checkDestroyTangram;
+        public bool MultiPlayerStage;
+        private roominfo roomidss;
+        [SerializeField] private TMP_Text RoomidTXT, StatusTxt, RoomName;
+
         public override void Start()
         {
+
             base.Start();
             initializen();
             setUpEvents();
+
         }
 
         // Update is called once per frame
@@ -53,6 +62,7 @@ namespace Project.Networking
             serverObjects = new Dictionary<string, NetworkIdentity>();
         }
         public string[] s;
+        int oldstage;
         private void setUpEvents()
         {
             On("open", (E) =>
@@ -84,36 +94,86 @@ namespace Project.Networking
                 float x = E.data["position"]["x"].f;
                 float y = E.data["position"]["y"].f;
                 float z = E.data["position"]["z"].f;
-                // foreach (var key in serverObjects.Keys)
-                // {
-                //     Debug.Log(key);
-                // }
-                // Debug.Log(serverObjects[id]);
+                int r = Int32.Parse(E.data["position"]["r"].ToString());
+                int animstage = Int32.Parse(E.data["position"]["s"].ToString());
+
                 NetworkIdentity ni = serverObjects[id];
 
-                ni.gameObject.transform.localPosition = new Vector3(x, y, z);
+                Debug.Log(animstage);
 
+                // Update the animator parameters instead of directly playing animations
+                Animator animator = ni.gameObject.GetComponent<Animator>();
+                if (animstage == 1)
+                {
+                    ni.gameObject.GetComponent<multiplayerplayer>().isMoving = true;
+
+                }
+                else if (animstage == 0)
+                {
+                    ni.gameObject.GetComponent<multiplayerplayer>().isMoving = false;
+
+                }
+
+                ni.gameObject.transform.localPosition = new Vector3(x, y, z);
+                ni.gameObject.transform.localRotation = Quaternion.Euler(0, r, 0);
             });
 
 
             On("createroomstatus", (E) =>
             {
-                Debug.Log(E.data["roomid"]);
+                Debug.Log(E.data["status"]);
+                if (E.data["status"].ToString().Split('"')[1] == "OK")
+                {
+                    openMultiplayer.MultiplayerUI.SetActive(true);
+                    openMultiplayer.MultiInGameUI.SetActive(true);
+                    createRooms.AutoJoin(E.data["roomid"].ToString());
+
+                }
 
             });
             On("joinroomstatus", (E) =>
             {
                 joindatas = JsonUtility.FromJson<joindata>(E.data.ToString());
                 Debug.Log(E.data);
-                createRooms.LoadMap("2", E.data["u_id"].ToString());
-                // foreach (var user in joindatas.user)
-                // {
-                //     Debug.Log(user.ToString());
-                // }
+                if (E.data["status"].ToString().Split('"')[1] == "OK")
+                {
+                    MeetingUI.SetActive(true);
+                    JoinMenu.SetActive(false);
+                    MultiPlayerStage = true;
+                    RoomName.text = E.data["roomname"].ToString().Split('"')[1];
+                    createRooms.LoadMap(E.data["u_id"].ToString());
+                    
+                }
+                else if (E.data["status"].ToString().Split('"')[1] == "RoomFull")
+                {
+                    StatusTxt.text = "Room Has Full";
+                    StartCoroutine(SweetWarn());
+                }
+                else if (E.data["status"].ToString().Split('"')[1] == "Room Not Found")
+                {
+                    StatusTxt.text = "Room Not Found";
+                    StartCoroutine(SweetWarn());
+
+
+                }
+
 
             });
         }
+        IEnumerator SweetWarn()
+        {
+            yield return new WaitForSeconds(3);
+            StatusTxt.text = "";
 
+        }
+
+
+        // Coroutine to handle smooth transitions
+        private IEnumerator WaitAnim(NetworkIdentity ni)
+        {
+            yield return new WaitForSeconds(0.1f); // Adjust the wait time as needed
+            ni.gameObject.GetComponent<multiplayerplayer>().PlayersAnim.Play("idle");
+        }
         private void Loadss()
         {
             On("spawn", (E) =>
@@ -125,6 +185,18 @@ namespace Project.Networking
                     joinRooms.Createuser(joinData);
 
                 }
+                RoomidTXT.text = "ROOMID: " + RoomsID;
+                foreach (var chd in checkDestroyTangram)
+                {
+                    chd.MultiplayerMode = true;
+                    chd.muityplayersc = ThisPlayer.GetComponent<multiplayerplayer>();
+                    chd.Player = ThisPlayer;
+                    chd.PlayerAnim = ThisPlayer;
+                }
+
+
+
+
             });
         }
 
@@ -135,6 +207,7 @@ namespace Project.Networking
     {
         public string id;
         public positions position;
+        public animations Anims;
 
     }
 
@@ -144,6 +217,13 @@ namespace Project.Networking
         public float x;
         public float y;
         public float z;
+        public float r;
+        public int s;
+
+    }
+    public class animations
+    {
+        public int animstage;
 
     }
     [Serializable]

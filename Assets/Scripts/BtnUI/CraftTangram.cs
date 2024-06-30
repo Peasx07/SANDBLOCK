@@ -47,7 +47,7 @@ public class CraftTangram : MonoBehaviour
 
             }
         }
-        TanValText.text = TanVal + " จำนวน";
+        TanValText.text = TanVal.ToString();
 
     }
 
@@ -94,7 +94,7 @@ public class CraftTangram : MonoBehaviour
 
                     chekObject.i_id = i_id[i];
                     i_id[i] = 0;
-                    TanValTextCraft.text = TanVal + " จำนวน";
+                    TanValTextCraft.text = TanVal.ToString();
                     Inventory.SetActive(false);
                     mainui.SetActive(false);
                     CraftUI.SetActive(true);
@@ -108,7 +108,7 @@ public class CraftTangram : MonoBehaviour
         }
         if (chekObject.i_id != 0)
         {
-            TanValTextCraft.text = TanVal + " จำนวน";
+            TanValTextCraft.text = TanVal.ToString();
             Inventory.SetActive(false);
             mainui.SetActive(false);
             CraftUI.SetActive(true);

@@ -18,13 +18,16 @@ public class CheckItemSlot : MonoBehaviour
     [SerializeField] private CraftSystem craftSystem;
     [SerializeField] private TanGramValues TanGramMaster;
     [SerializeField] private GameObject ItemPrefab, Inventory, GiftBox;
+    [SerializeField] private Button Meeting, Setting, CraftTanGram, OpenBag;
 
     public Build CanBuild;
     RectTransform rec;
     ItemData ItD;
     TanGramValues tanGramValues;
+    public GameObject ShortCutBg;
 
     public GameObject[] Slot, Itemes;
+    public List<GameObject> ItemInShortCut;
     public int[] SlotValue;
 
     private int[] Vall = new int[2];
@@ -154,7 +157,8 @@ public class CheckItemSlot : MonoBehaviour
 
 
     bool HaveGiveBox;
-    public void LoadItemsss(int actionsss, int u_id){
+    public void LoadItemsss(int actionsss, int u_id)
+    {
         StartCoroutine(LoadItems(actionsss, u_id));
     }
     IEnumerator LoadItems(int actionsss, int u_id)
@@ -186,7 +190,7 @@ public class CheckItemSlot : MonoBehaviour
             }
             else
             {
-                // CanBuild.BuildSucess = true;
+
                 if (www.downloadHandler.text == "0")
                 {
                     www.Dispose();
@@ -197,7 +201,7 @@ public class CheckItemSlot : MonoBehaviour
 
                 if (www.downloadHandler.text != "0")
                 {
-                    
+
                     // ItD = JsonUtility.FromJson<ItemData>(www.downloadHandler.text);/////
                     ItD = JsonConvert.DeserializeObject<ItemData>(www.downloadHandler.text);/////
 
@@ -209,7 +213,7 @@ public class CheckItemSlot : MonoBehaviour
 
                     for (int i = 0; i < ItD.i_id.Length; i++)
                     {
-                        
+
                         tanGramValues.Color = ItD.Color[i].ToArray();
                         tanGramValues.SDisX = ItD.SDisX[i];
                         tanGramValues.SDisY = ItD.SDisY[i];
@@ -227,7 +231,7 @@ public class CheckItemSlot : MonoBehaviour
                         tanGramValues = GetComponent<TanGramValues>();
 
 
-                        if (ItD.i_status[i] == 3 && (actionsss == 1 || actionsss == 3))
+                        if (ItD.i_status[i] == 3 && (actionsss == 1 || actionsss == 3))//Build Auto
                         {
                             // runsc.GetComponent<UseItem>().BuildAuto(ItD.tan_id[i], 1, ItD.PosX[i], ItD.PosY[i], ItD.PosZ[i], ItD.Roted[i], ItD.i_id[i], tanGramValues);
                             TanGramMaster.Color = ItD.Color[i].ToArray();
@@ -258,7 +262,7 @@ public class CheckItemSlot : MonoBehaviour
 
                             // tanGramValues = new TanGramValues();
                         }
-                        else if (ItD.i_status[i] == 1)
+                        else if (ItD.i_status[i] == 1 && actionsss != 3)//Create ItemOnSlot
                         {
                             if (ItD.action[i] == 1)
                             {
@@ -273,7 +277,7 @@ public class CheckItemSlot : MonoBehaviour
                                 continue;
                             }
 
-                            cccc();
+                            CheckItemSlotValue();
                             // Texture2D texture = LoadTextureFromFile("Assets/TanGramUI/ItemUI/" + ItD.image[i]);
                             Texture2D texture = Resources.Load<Texture2D>("ItemUI/" + ItD.image[i].Split(".png")[0]);
 
@@ -281,20 +285,31 @@ public class CheckItemSlot : MonoBehaviour
                             newChild.GetComponent<RectTransform>().anchoredPosition = Slot[Vall[0]].GetComponent<RectTransform>().anchoredPosition;
                             newChild.name = ItD.i_id[i] + "_" + ItD.tan_id[i] + "_" + ItD.i_status[i] + "_" + ItD.action[i];
 
+                            TanGramValues tanvs = newChild.GetComponent<TanGramValues>();
+                            ItemValue itv = newChild.GetComponent<ItemValue>();
+                            //TanGramValues
+                            tanvs.Color = GetComponent<TanGramValues>().Color;
+                            tanvs.SDisX = ItD.SDisX[i];
+                            tanvs.SDisY = ItD.SDisY[i];
+                            tanvs.SId = ItD.SId[i];
+                            tanvs.Sim = ItD.Sim[i];
+                            tanvs.Sn = ItD.Sn[i];
+                            tanvs.SRo = ItD.SRo[i];
+                            tanvs.SSc = ItD.SSc[i];
+                            tanvs.TanAction = ItD.action[i];
+                            tanvs.BirdRotedStage = ItD.BirdRotedStage[i];
+                            tanvs.RabbitRotedStage = ItD.RabbitRotedStage[i];
+                            tanvs.BoatRotedStage = ItD.BoatRotedStage[i];
+                            tanvs.BoatStandPoint = ItD.BoatStandPoint[i];
+                            //ItemData
+                            itv.DistanceX = ItD.DistanceX[i].ToArray();
+                            itv.DistanceY = ItD.DistanceY[i].ToArray();
+                            itv.Roted = ItD.RotedBp[i].ToArray();
+                            itv.point = ItD.point[i];
+                            itv.action = ItD.actionbp[i];
+                            itv.scale = ItD.scale[i];
+                            itv.ob_name = ItD.ob_name[i];
 
-                            newChild.GetComponent<TanGramValues>().Color = GetComponent<TanGramValues>().Color;
-                            newChild.GetComponent<TanGramValues>().SDisX = ItD.SDisX[i];
-                            newChild.GetComponent<TanGramValues>().SDisY = ItD.SDisY[i];
-                            newChild.GetComponent<TanGramValues>().SId = ItD.SId[i];
-                            newChild.GetComponent<TanGramValues>().Sim = ItD.Sim[i];
-                            newChild.GetComponent<TanGramValues>().Sn = ItD.Sn[i];
-                            newChild.GetComponent<TanGramValues>().SRo = ItD.SRo[i];
-                            newChild.GetComponent<TanGramValues>().SSc = ItD.SSc[i];
-                            newChild.GetComponent<TanGramValues>().TanAction = ItD.action[i];
-                            newChild.GetComponent<TanGramValues>().BirdRotedStage = ItD.BirdRotedStage[i];
-                            newChild.GetComponent<TanGramValues>().RabbitRotedStage = ItD.RabbitRotedStage[i];
-                            newChild.GetComponent<TanGramValues>().BoatRotedStage = ItD.BoatRotedStage[i];
-                            newChild.GetComponent<TanGramValues>().BoatStandPoint = ItD.BoatStandPoint[i];
 
                             newChild.GetComponent<UnityEngine.UI.Image>().sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), Vector2.zero);
                             Itemes[Vall[1]] = newChild;
@@ -304,7 +319,7 @@ public class CheckItemSlot : MonoBehaviour
 
                             }
 
-                            // CanBuild.BuildSucess = true;
+
 
                         }
                         else if (ItD.i_status[i] == 2)
@@ -317,15 +332,12 @@ public class CheckItemSlot : MonoBehaviour
 
                             }
 
-                            // CanBuild.BuildSucess = true;
+
 
 
                         }
-                        else
-                        {
-                            // CanBuild.BuildSucess = true;
-                        }
 
+                        //Wait For Build
                         CanBuild.BuildSucess = true;
 
                         yield return new WaitUntil(() => CanBuild.BuildSucess);
@@ -337,6 +349,11 @@ public class CheckItemSlot : MonoBehaviour
 
 
                     }
+                    //If Load And Build Success
+                    Meeting.interactable = true;
+                    Setting.interactable = true;
+                    CraftTanGram.interactable = true;
+                    OpenBag.interactable = true;
 
                     CraftTangram.SetValsss();
                     if (Usehammers.use)
@@ -371,11 +388,31 @@ public class CheckItemSlot : MonoBehaviour
 
 
 
+    private void FixedUpdate()
+    {
+        Vector2 recs;
+        Vector2 reci;
+        ItemInShortCut.Clear();
+        for (int i = 0; i < 3; i++)
+        {
+            recs = Slot[i].GetComponent<RectTransform>().anchoredPosition;
+            foreach (var teme in Itemes)
+            {
+                if (teme != null)
+                {
+                    reci = teme.GetComponent<RectTransform>().anchoredPosition;
+                    if (reci == recs)
+                    {
+                        ItemInShortCut.Add(teme);
+                    }
+                }
+            }
+        }
+    }
 
 
 
-
-    public void cccc()
+    public void CheckItemSlotValue()
     {
         for (int i = 0; i < SlotValue.Length; i++)
         {
@@ -387,7 +424,6 @@ public class CheckItemSlot : MonoBehaviour
             if (Itemes[i] != null)
             {
                 rec = Itemes[i].GetComponent<RectTransform>();
-                // Debug.Log(Itemes[i].GetComponent<RectTransform>());
 
                 for (int n = 0; n < Slot.Length; n++)
                 {
@@ -421,5 +457,29 @@ public class CheckItemSlot : MonoBehaviour
         }
     }
 
+    public void CloseInventoryShortCut()
+    {
+        ShortCutBg.SetActive(false);
+        foreach (var inve in ItemInShortCut)
+        {
+            if (inve != null)
+            {
+                inve.SetActive(false);
+            }
+        }
+    }
+
+    public void OpenInventoryShortCut()
+    {
+        ShortCutBg.SetActive(true);
+
+        foreach (var inve in ItemInShortCut)
+        {
+            if (inve != null)
+            {
+                inve.SetActive(true);
+            }
+        }
+    }
 
 }

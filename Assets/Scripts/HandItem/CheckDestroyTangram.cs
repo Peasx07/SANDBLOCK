@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Project.Networking;
 using UnityEngine;
 
 public class CheckDestroyTangram : MonoBehaviour
@@ -9,25 +10,60 @@ public class CheckDestroyTangram : MonoBehaviour
     [SerializeField] private Light lights;
     public DriveBoat boatControl;
     [SerializeField] private GameObject SleepUI;
-    [SerializeField] private GameObject Player;
+    public GameObject Player;
     [SerializeField] private GameObject[] Inventory = new GameObject[4];
     [SerializeField] private GameObject[] MainUIComponent = new GameObject[3];
+    [SerializeField] private CheckItemSlot checkItemSlot;
     [SerializeField] private Cubemap[] SkyBoxMaterial = new Cubemap[2];
     [SerializeField] private UseItem useItems;
+    [SerializeField] private loadgame Multiplayer;
 
-    player playersc;
+
+    public player playersc;
+    public multiplayerplayer muityplayersc;
     private bool CanSleep = true;
+    public bool MultiplayerMode;
     private void Start()
     {
-        playersc = PlayerAnim.GetComponent<player>();
+        if (this.CompareTag("build"))
+        {
+            if (Multiplayer.MultiPlayerStage)
+            {
+                muityplayersc = Multiplayer.ThisPlayer.GetComponent<multiplayerplayer>();
+                PlayerAnim = Multiplayer.ThisPlayer;
+                Player = Multiplayer.ThisPlayer;
+                MultiplayerMode = true;
+            }
+            else
+            {
+                playersc = PlayerAnim.GetComponent<player>();
+
+            }
+        }
+        else
+        {
+            playersc = PlayerAnim.GetComponent<player>();
+
+        }
+
+
 
 
     }
+    bool IsPlayer = false;
 
     private void OnTriggerEnter(Collider other)
     {
+        if (MultiplayerMode)
+        {
 
+            if (other.CompareTag("Player"))
+            {
+                IsPlayer = other.gameObject.GetComponent<NetworkIdentity>().isControl;
 
+            }
+
+        }
         if (other.name.Split("_").Length > 1)
         {
 
@@ -45,37 +81,96 @@ public class CheckDestroyTangram : MonoBehaviour
         }
         if (other.CompareTag("Player") && name.Split("_")[1] == "boat" && !useItems.Clone)
         {
-            if (playersc.CanDrive)
+            if (MultiplayerMode)
             {
+                if (IsPlayer)
+                {
 
-                playersc.DriveBoatSc = boatControl;
-                
-                playersc.DriveBoat = true;
+                    muityplayersc.DriveBoat = true;
+                    if (muityplayersc.DriveBoat)
+                    {
+                        if (muityplayersc.CanDrive)
+                        {
 
-                boatControl.Drive = true;
+                            muityplayersc.DriveBoatSc = boatControl;
+
+
+                            boatControl.player = Multiplayer.ThisPlayer;
+
+                            boatControl.Drive = true;
+                        }
+                    }
+                }
             }
+
+            else
+            {
+                if (playersc.CanDrive)
+                {
+
+                    playersc.DriveBoatSc = boatControl;
+
+                    playersc.DriveBoat = true;
+
+                    boatControl.Drive = true;
+                }
+            }
+
 
         }
 
-        if (other.CompareTag("Player") && name.Split("_")[1] == "house" && playersc.CanSleep && !useItems.Clone)
+        if (other.CompareTag("Player") && name.Split("_")[1] == "house" && !useItems.Clone)
         {
-            playersc.CanSleep = false;
-
-
-            lights.intensity = .3f;
-            SleepUI.SetActive(true);
-            playersc.CanHit = false;
-            playersc.CanMove = false;
-            Player.SetActive(false);
-            for (int i = 0; i < 4; i++)
+            if (MultiplayerMode)
             {
-                Inventory[i].SetActive(false);
-
-                if (i < 3)
+                if (muityplayersc.CanSleep)
                 {
-                    MainUIComponent[i].SetActive(false);
+
+                    if (IsPlayer)
+                    {
+                        muityplayersc.CanSleep = false;
+                        lights.intensity = .3f;
+                        SleepUI.SetActive(true);
+                        muityplayersc.CanHit = false;
+                        muityplayersc.CanMove = false;
+                        Multiplayer.ThisPlayer.SetActive(false);
+                    }
+
+
                 }
             }
+            else
+            {
+                if (playersc.CanSleep)
+                {
+                    playersc.CanSleep = false;
+
+
+                    lights.intensity = .3f;
+                    SleepUI.SetActive(true);
+                    playersc.CanHit = false;
+                    playersc.CanMove = false;
+                    Player.SetActive(false);
+                    for (int i = 0; i < 4; i++)
+                    {
+                        Inventory[i].SetActive(false);
+
+                        if (i < 3)
+                        {
+                            MainUIComponent[i].SetActive(false);
+                        }
+                    }
+                    foreach (var inve in checkItemSlot.ItemInShortCut)
+                    {
+                        if (inve != null)
+                        {
+                            inve.SetActive(false);
+                        }
+                    }
+
+                }
+            }
+
         }
 
         // Debug.Log(other.tag);
@@ -87,7 +182,7 @@ public class CheckDestroyTangram : MonoBehaviour
         }
 
     }
-   
+
     public void WakeUp()
     {
 
@@ -96,19 +191,39 @@ public class CheckDestroyTangram : MonoBehaviour
 
         lights.intensity = 1.5f;
         SleepUI.SetActive(false);
-        playersc.CanHit = true;
-        playersc.CanMove = transform;
-        Player.SetActive(true);
-
-        for (int i = 0; i < 4; i++)
+        if (MultiplayerMode)
         {
-            Inventory[i].SetActive(true);
+            muityplayersc.CanHit = true;
+            muityplayersc.CanMove = transform;
+            Multiplayer.ThisPlayer.SetActive(true);
+        }
+        else
+        {
+            playersc.CanHit = true;
+            playersc.CanMove = transform;
+            Player.SetActive(true);
 
-            if (i < 3)
+            for (int i = 0; i < 4; i++)
             {
-                MainUIComponent[i].SetActive(true);
+                Inventory[i].SetActive(true);
+
+                if (i < 3)
+                {
+                    MainUIComponent[i].SetActive(true);
+                }
+
+            }
+            foreach (var inve in checkItemSlot.ItemInShortCut)
+            {
+                if (inve != null)
+                {
+                    inve.SetActive(true);
+                }
             }
         }
+
+
+
     }
     public void UnDriveBoat()
     {
@@ -116,31 +231,58 @@ public class CheckDestroyTangram : MonoBehaviour
         StartCoroutine(DiveBoat());
 
 
-
-        playersc.CanHit = true;
-        playersc.CanMove = transform;
-        Player.SetActive(true);
-
-        for (int i = 0; i < 4; i++)
+        if (MultiplayerMode)
         {
-            Inventory[i].SetActive(true);
-
-            if (i < 3)
+            muityplayersc.CanHit = true;
+            muityplayersc.CanMove = transform;
+        }
+        else
+        {
+            playersc.CanHit = true;
+            playersc.CanMove = transform;
+            for (int i = 0; i < 4; i++)
             {
-                MainUIComponent[i].SetActive(true);
+                Inventory[i].SetActive(true);
+
+                if (i < 3)
+                {
+                    MainUIComponent[i].SetActive(true);
+                }
             }
         }
+
+        Player.SetActive(true);
+
+
     }
     IEnumerator Sleep()
     {
         yield return new WaitForSeconds(2);
-        playersc.CanSleep = true;
+        if (MultiplayerMode)
+        {
+            muityplayersc.CanSleep = true;
+
+        }
+        else
+        {
+            playersc.CanSleep = true;
+
+        }
 
     }
     IEnumerator DiveBoat()
     {
         yield return new WaitForSeconds(2);
-        playersc.CanDrive = true;
+        if (MultiplayerMode)
+        {
+            muityplayersc.CanDrive = true;
+
+        }
+        else
+        {
+            playersc.CanDrive = true;
+
+        }
 
     }
 }

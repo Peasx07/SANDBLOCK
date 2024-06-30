@@ -4,9 +4,10 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using System;
 using System.IO.Compression;
-public class DragAndDropItem : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, IEndDragHandler, IDragHandler, IDropHandler
+public class DragAndDropItem : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, IEndDragHandler, IDragHandler, IDropHandler, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] private Canvas canvas;
+    [SerializeField] private CraftTangramPreview craftTangramPreview;
     private RectTransform rectTransform;
     private CanvasGroup canvasGroup;
     public SetInventory Inventory;
@@ -19,7 +20,8 @@ public class DragAndDropItem : MonoBehaviour, IPointerDownHandler, IBeginDragHan
         canvasGroup = GetComponent<CanvasGroup>();
     }
 
-    private void Start() {
+    private void Start()
+    {
         StartPos = GetComponent<RectTransform>().anchoredPosition;
     }
 
@@ -48,9 +50,12 @@ public class DragAndDropItem : MonoBehaviour, IPointerDownHandler, IBeginDragHan
         if (Inventory.see)
         {
             Debug.Log("OnEndDrag");
-            if(!Inventory.DropOnSlot){
+            if (!Inventory.DropOnSlot)
+            {
                 eventData.pointerDrag.GetComponent<RectTransform>().anchoredPosition = StartPos;
-            }else{
+            }
+            else
+            {
                 StartPos = GetComponent<RectTransform>().anchoredPosition;
                 Inventory.DropOnSlot = false;
             }
@@ -68,7 +73,7 @@ public class DragAndDropItem : MonoBehaviour, IPointerDownHandler, IBeginDragHan
         if (!Inventory.see)
         {
             itname = eventData.pointerCurrentRaycast.gameObject.name.Split("_");
-                Debug.Log(itname[2]);
+            Debug.Log(itname[2]);
             if (itname[2] == "1")
             {
                 MainUI.SetActive(false);
@@ -87,6 +92,10 @@ public class DragAndDropItem : MonoBehaviour, IPointerDownHandler, IBeginDragHan
 
             // Debug.Log(eventData.pointerCurrentRaycast.gameObject.name);
         }
+        else
+        {
+
+        }
     }
 
     public void OnDrop(PointerEventData eventData)
@@ -95,5 +104,28 @@ public class DragAndDropItem : MonoBehaviour, IPointerDownHandler, IBeginDragHan
         {
             Debug.Log("Drop");
         }
+    }
+    bool PointerDown;
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        if (Inventory.see)
+        {
+            craftTangramPreview.CraftPreview(this.GetComponent<ItemValue>());
+        }
+
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        if (Inventory.see)
+        {
+            craftTangramPreview.TanGramMaster.SetActive(false);
+
+
+        }
+
+
+        // craftTangramPreview.CraftPreview(this.GetComponent<ItemData>());
+
     }
 }

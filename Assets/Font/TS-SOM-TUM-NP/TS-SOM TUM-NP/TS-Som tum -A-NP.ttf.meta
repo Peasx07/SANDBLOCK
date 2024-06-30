@@ -1,0 +1,23 @@
+fileFormatVersion: 2
+guid: 38efd57f5255aa44b932b08b3f4f1f1f
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontNames:
+  - TS-Som tum -A-NP
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: c79db05a8839c1749af6265e61fbe03c, type: 3}
+  - {fileID: 12800000, guid: 5333f4604a3757043953002e25f24ce6, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

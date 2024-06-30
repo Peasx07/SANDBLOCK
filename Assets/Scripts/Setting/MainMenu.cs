@@ -11,7 +11,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private TMP_Text WarnText;
     CheckServerManager checkServerManager = new CheckServerManager();
     bool Conn;
-    private void Awake()
+    private void Start()
     {
         StartCoroutine(checkServerManager.ServerCheck(ServerCallBack));
     }
@@ -48,7 +48,7 @@ public class MainMenu : MonoBehaviour
             }
             else
             {
-                SceneManager.LoadScene("account");
+                SceneManager.LoadScene("start");
             }
         }
     }

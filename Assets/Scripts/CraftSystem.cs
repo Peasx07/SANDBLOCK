@@ -7,6 +7,7 @@ using System;
 using CheckServer;
 using UnityEngine.SceneManagement;
 
+
 public class CraftSystem : MonoBehaviour
 {
 
@@ -49,6 +50,7 @@ public class CraftSystem : MonoBehaviour
     //     StartCoroutine(TanGramBluePrints(tan_id, 3, 0, -2.5f, 0, 0, 0, new TanGramValues()));
 
     // }
+    
     public void CraftHammer(int i_id, TanGramValues tanGramValues)
     {
         StartCoroutine(TanGramBluePrints(4, 1, 0, 0, 0, 0, i_id, tanGramValues));
