@@ -407,6 +407,7 @@ public class ChekObject : MonoBehaviour
     {
         // createObj.SaveSticker();
         StartCoroutine(BuildTanGrams());
+        StartCoroutine(AddUserblueprint());
     }
     //SaveTanGramValue
     IEnumerator BuildTanGrams()
@@ -437,12 +438,12 @@ public class ChekObject : MonoBehaviour
                     form.AddField("s_Scale", createObj.Scale[i].ToString());
                     form.AddField("s_Roted", createObj.Roted[i].ToString());
                 }
-                
+
             }
         }
 
         form.AddField("i_id", i_id);
-        form.AddField("tan_id", Tan_id);
+        form.AddField("tan_id", Tan_id);//// Send Data To Save Blue Print
         form.AddField("status", 1);
         form.AddField("PosX", 0);
         form.AddField("PosY", 0);
@@ -470,6 +471,38 @@ public class ChekObject : MonoBehaviour
                     Inventory.SetActive(true);
                     MainUi.SetActive(true);
                     Inventory.GetComponent<CheckItemSlot>().LoadVallssss();
+                }
+                www.Dispose();
+
+            }
+        }
+
+    }
+    IEnumerator AddUserblueprint()
+    {
+
+
+        WWWForm form = new WWWForm();
+
+
+        form.AddField("u_id", PlayerPrefs.GetInt("u_id"));//// Send Data To Save Blue Print
+        form.AddField("tan_id", Tan_id);//// Send Data To Save Blue Print
+
+
+        // Send HTTP request
+        using (UnityWebRequest www = UnityWebRequest.Post(ConnServer.host + "adduserblueprint", form))
+        {
+            yield return www.SendWebRequest();
+
+            if (www.result != UnityWebRequest.Result.Success)
+            {
+                Debug.LogError(www.error);
+            }
+            else
+            {
+                if (www.downloadHandler.text == "1")
+                {
+                    
                 }
                 www.Dispose();
 
