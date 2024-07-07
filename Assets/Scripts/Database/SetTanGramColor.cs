@@ -46,7 +46,7 @@ public class SetTanGramColor : MonoBehaviour
 
         if (tangramValue.TanAction == 5 || tangramValue.TanAction == 6)
         {
-            transform.localScale = new Vector3(0.3f, 0.3f, 0.3f);
+            // transform.localScale = new Vector3(0.3f, 0.3f, 0.3f);
 
         }
         else if (tangramValue.TanAction == 3)
@@ -128,7 +128,7 @@ public class SetTanGramColor : MonoBehaviour
 
         if (tangramValue.TanAction == 5)
         {//Bird 87
-            transform.localScale = new Vector3(0.3f, 0.3f, 0.3f);
+            // transform.localScale = new Vector3(0.3f, 0.3f, 0.3f);
             GameObject obj;
             obj = Instantiate(new GameObject("Roted"), transform);
             obj.transform.localPosition = Vector3.zero;
@@ -166,7 +166,7 @@ public class SetTanGramColor : MonoBehaviour
         }
         else if (tangramValue.TanAction == 6)
         {//Rabbit  95
-            transform.localScale = new Vector3(0.3f, 0.3f, 0.3f);
+            // transform.localScale = new Vector3(0.3f, 0.3f, 0.3f);
 
             GameObject obj;
             obj = Instantiate(new GameObject("Roted"), transform);

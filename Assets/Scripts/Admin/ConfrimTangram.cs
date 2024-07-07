@@ -6,6 +6,7 @@ using UnityEngine.Networking;
 using System;
 
 
+
 public class TanList
 {
     public int[] tanid;
@@ -16,15 +17,17 @@ public class TanList
 
 public class ConfrimTangram : MonoBehaviour
 {
+    [Header("TanGramObj")]
     [SerializeField] private Transform[] TamGram = new Transform[7];
-    [SerializeField] private Transform ob1;
+    [SerializeField] private Transform[] CaptureTamGram = new Transform[7];
+    [SerializeField] private List<string> Data;
+
     [SerializeField] private TMP_Dropdown Action, TanNameList;
     [SerializeField] private TMP_Text TanGramName;
     [SerializeField] private TMP_InputField TanGramImage, Scale;
-    [SerializeField] private List<string> Data;
     [SerializeField] private GameObject ActionGame, ScaleGame;
 
-   
+
 
     public int TanIndex;
     public int TanId;
@@ -145,21 +148,28 @@ public class ConfrimTangram : MonoBehaviour
 
 
                     TanV = JsonUtility.FromJson<TangramValue>(www.downloadHandler.text);
-                    for (int a = 0; a <= 6; a++)
+                    for (int a = 0; a < 7; a++)
                     {
                         if (a == 6)
                         {
-                           
+
+                            //TangramAdmin
                             TamGram[a].transform.eulerAngles = new Vector3(TamGram[a].transform.eulerAngles.x, TamGram[a].transform.eulerAngles.y, TanV.Roted[a]);
-                            // ob2[a].transform.eulerAngles = new Vector3(ob2[a].transform.eulerAngles.x, ob2[a].transform.eulerAngles.y, TanV.Roted[a]);
+                            //CaptureTanGram
+                            // CaptureTamGram[a].transform.eulerAngles = new Vector3(CaptureTamGram[a].transform.eulerAngles.x, CaptureTamGram[a].transform.eulerAngles.y, TanV.Roted[a]);
+
 
 
                         }
                         else
                         {
-
-                            TamGram[a].GetComponent<RectTransform>().anchoredPosition = new Vector2(ob1.GetComponent<RectTransform>().anchoredPosition.x + TanV.DistanceX[a], ob1.GetComponent<RectTransform>().anchoredPosition.y + TanV.DistanceY[a]);
+                            //TangramAdmin
+                            TamGram[a].GetComponent<RectTransform>().anchoredPosition = new Vector2(TamGram[6].GetComponent<RectTransform>().anchoredPosition.x + TanV.DistanceX[a], TamGram[6].GetComponent<RectTransform>().anchoredPosition.y + TanV.DistanceY[a]);
                             TamGram[a].transform.eulerAngles = new Vector3(TamGram[a].transform.eulerAngles.x, TamGram[a].transform.eulerAngles.y, TanV.Roted[a]);
+
+                            //CaptureTanGram
+                            // CaptureTamGram[a].GetComponent<RectTransform>().anchoredPosition = new Vector2(CaptureTamGram[6].GetComponent<RectTransform>().anchoredPosition.x + TanV.DistanceX[a], CaptureTamGram[6].GetComponent<RectTransform>().anchoredPosition.y + TanV.DistanceY[a]);
+                            // CaptureTamGram[a].transform.eulerAngles = new Vector3(CaptureTamGram[a].transform.eulerAngles.x, CaptureTamGram[a].transform.eulerAngles.y, TanV.Roted[a]);
 
                         }
                     }
@@ -235,4 +245,6 @@ public class ConfrimTangram : MonoBehaviour
         }
 
     }
+
+    
 }

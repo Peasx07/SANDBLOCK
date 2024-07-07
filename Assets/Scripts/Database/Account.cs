@@ -6,6 +6,8 @@ using UnityEngine.Networking;
 using UnityEngine.SceneManagement;
 using CheckServer;
 using UnityEngine.SceneManagement;
+using Unity.Mathematics;
+using System;
 
 public class UserValue
 {
@@ -155,18 +157,25 @@ public class Account : MonoBehaviour
                     else
                     {
                         string res = www.downloadHandler.text;
-
+                        Debug.Log(res.Split('"').Length);
                         if (res == "0")
                         {
                             warntext.text = "Server Error";
                         }
-                        else if (res == "2")
+                        else if (res.Split('"').Length > 1)
                         {
-                            warntext.text = "This Username Already Used";
+                            if (res.Split('"')[1] == "usal")
+                            {
+                                warntext.text = "This Username Already Used";
+
+                            }
                         }
                         else
                         {
+                            PlayerPrefs.SetInt("u_id", Int32.Parse(res.ToString()));
+
                             StartCoroutine(NewPlayer());
+
 
 
                         }
@@ -225,7 +234,7 @@ public class Account : MonoBehaviour
                     WarnRegister.SetActive(true);
 
                     yield return new WaitForSeconds(2);
-                    SceneManager.LoadScene("craft");
+                    // SceneManager.LoadScene("craft");
                     www.Dispose();
                 }
 
