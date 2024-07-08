@@ -6,7 +6,7 @@ public class ConnServer : MonoBehaviour
 {
 
    [ReadOnly]
-    private string hostInstance = "http://localhost:3000/";
+    private string hostInstance = "http://app.sa.ac.th:3000/";
 
     public static string host;
 

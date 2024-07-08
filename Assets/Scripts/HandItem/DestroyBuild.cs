@@ -67,8 +67,8 @@ public class DestroyBuild : MonoBehaviour
             desbtn[0].onClick.RemoveAllListeners();
             desbtn[1].onClick.RemoveAllListeners();
             desbtn[2].onClick.RemoveAllListeners();
-            desbtn[0].onClick.AddListener(() => Destroyyy(2, this.gameObject.name));//Destroy
-            desbtn[1].onClick.AddListener(() => Destroyyy(1, this.gameObject.name));//Recall
+            desbtn[0].onClick.AddListener(() => Destroyyy("destroy", this.gameObject.name));//Destroy
+            desbtn[1].onClick.AddListener(() => Destroyyy("recall", this.gameObject.name));//Recall
             //Move
             desbtn[2].onClick.AddListener(() => build.SelectObject(3, 0, 0, 0, 0, Int32.Parse(this.gameObject.name)));
             desbtn[2].onClick.AddListener(() => Destroy(this.gameObject));
@@ -80,17 +80,17 @@ public class DestroyBuild : MonoBehaviour
    }
 
    int id;
-   public void Destroyyy(int action, string master)
+   public void Destroyyy(string action, string master)
    {
       Debug.Log(master.Split("_")[0]);
       id = Int32.Parse(master.Split("_")[0]);
 
-      if (action == 1)
+      if (action == "recall")
       {
-         StartCoroutine(SaveBuild(id, 0, 0, 0, 0, 1, 0, 1));
+         StartCoroutine(SaveBuild(id, 0, 0, 0, 0, 1, 0, 1, "recall"));
 
       }
-      else if (action == 2)
+      else if (action == "destroy")
       {
          StartCoroutine(UpdataStickerValues(id));
 
@@ -120,7 +120,7 @@ public class DestroyBuild : MonoBehaviour
          {
             if (www.downloadHandler.text == "1")
             {
-               StartCoroutine(SaveBuild(id, 0, 0, 0, 0, 4, 8, 2));
+               StartCoroutine(SaveBuild(id, 0, 0, 0, 0, 4, 8, 2, "destroy"));
 
             }
             www.Dispose();
@@ -128,7 +128,7 @@ public class DestroyBuild : MonoBehaviour
       }
    }
 
-   IEnumerator SaveBuild(int i_id, float PosX, float PosY, float PosZ, float Roted, int action, int tan_id, int status)
+   IEnumerator SaveBuild(int i_id, float PosX, float PosY, float PosZ, float Roted, int action, int tan_id, int status, string buildaction)
    {
       WWWForm form = new WWWForm();
       for (int i = 0; i <= 6; i++)
@@ -156,11 +156,20 @@ public class DestroyBuild : MonoBehaviour
          }
          else
          {
-            Destroy(TanChi[0].GetComponent<CheckDestroyTangram>().MasterItem);
-            Inventorysss.GetComponent<CheckItemSlot>().CanBuild.GetComponent<Build>().BuildSucess = true;
-            Inventorysss.GetComponent<CheckItemSlot>().LoadVallssss();
-            // StartCoroutine(DestroyAnim()); Fix Bug
-            Debug.Log("Save Build");
+            if (buildaction == "destroy")
+            {
+               StartCoroutine(DestroyAnim());
+
+            }
+            else
+            {
+               Destroy(TanChi[0].GetComponent<CheckDestroyTangram>().MasterItem);
+               Inventorysss.GetComponent<CheckItemSlot>().CanBuild.GetComponent<Build>().BuildSucess = true;
+               Inventorysss.GetComponent<CheckItemSlot>().LoadVallssss();
+               // StartCoroutine(DestroyAnim()); Fix Bug
+               Debug.Log("Save Build");
+            }
+
             // StartCoroutine(DestroyAnim());
          }
          www.Dispose();
@@ -205,18 +214,18 @@ public class DestroyBuild : MonoBehaviour
 
 
 
-            for (int i = 0; i <= 6; i++)
+            for (int i = 0; i < 7; i++)
             {
                if (!a)
                {
-                  TanChi[0].transform.GetChild(i).position = Vector3.Lerp(TanChi[0].transform.position, SqureBoomPosition[i], t);
-                  TanChi[0].transform.GetChild(i).rotation = Quaternion.Lerp(TanChi[0].transform.rotation, SqureBoomRoted[i], t);
+                  TanChi[i].transform.position = Vector3.Lerp(TanChi[i].transform.position, SqureBoomPosition[i], t);
+                  TanChi[i].transform.rotation = Quaternion.Lerp(TanChi[i].transform.rotation, SqureBoomRoted[i], t);
 
                }
                else
                {
-                  TanChi[0].transform.GetChild(i).position = Vector3.Lerp(SqureBoomPosition[i], SqurePosition[i], t);
-                  TanChi[0].transform.GetChild(i).rotation = Quaternion.Lerp(SqureBoomRoted[i], SqureRoted[i], t);
+                  TanChi[i].transform.position = Vector3.Lerp(SqureBoomPosition[i], SqurePosition[i], t);
+                  TanChi[i].transform.rotation = Quaternion.Lerp(SqureBoomRoted[i], SqureRoted[i], t);
 
                }
 
@@ -238,9 +247,8 @@ public class DestroyBuild : MonoBehaviour
                Destroy(TanChi[0].GetComponent<CheckDestroyTangram>().MasterItem);
                Inventorysss.GetComponent<CheckItemSlot>().CanBuild.GetComponent<Build>().BuildSucess = true;
                Inventorysss.GetComponent<CheckItemSlot>().LoadVallssss();
-
+               // StartCoroutine(DestroyAnim()); Fix Bug
                Debug.Log("Save Build");
-               // Debug.Log(www.downloadHandler.text);
                StopCoroutine(DestroyAnim());
 
             }

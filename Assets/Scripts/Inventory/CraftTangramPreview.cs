@@ -6,7 +6,7 @@ using System.Linq;
 public class CraftTangramPreview : MonoBehaviour
 {
     public ItemData itemData;
-    public GameObject TanGramMaster, Centerp;
+    public GameObject TanGramMaster;
     [SerializeField] private GameObject[] TanGramMasterComponent = new GameObject[7];
     public float dviX = 15;
     public float dviY = 15;
@@ -52,16 +52,15 @@ public class CraftTangramPreview : MonoBehaviour
 
             // Debug.Log(AllS_id[])
         }
-        for (int i = 0; i < 7; i++)
-        {
+        TanGramMaster.GetComponent<Animator>().enabled = true;
 
-            TanGramPos[i] = TanGramMasterComponent[i].transform.localPosition;
+        // for (int i = 0; i < 7; i++)
+        // {
+
+        //     TanGramPos[i] = TanGramMasterComponent[i].transform.localPosition;
 
 
-        }
-        Vector3 center = FindTangramCenter(TanGramPos.ToList());
-        Debug.Log("Center of Tangram: " + center);
-        Centerp.transform.localPosition = center;
+        // }
 
 
 
@@ -77,21 +76,21 @@ public class CraftTangramPreview : MonoBehaviour
 
         // Centerp.transform.localPosition = new Vector3(SX, SY, 0);
 
-        for (int i = 0; i < 7; i++)
-        {
+        // for (int i = 0; i < 7; i++)
+        // {
 
-            DisX[i] = TanGramMasterComponent[i].transform.localPosition.x - Centerp.transform.localPosition.x;
-            DisY[i] = TanGramMasterComponent[i].transform.localPosition.y - Centerp.transform.localPosition.y;
+        //     DisX[i] = TanGramMasterComponent[i].transform.localPosition.x - Centerp.transform.localPosition.x;
+        //     DisY[i] = TanGramMasterComponent[i].transform.localPosition.y - Centerp.transform.localPosition.y;
 
 
-        }
+        // }
 
-        for (int i = 0; i <= 6; i++)
-        {
+        // for (int i = 0; i <= 6; i++)
+        // {
 
-            TanGramMasterComponent[i].transform.localPosition = new Vector3(DisX[i] + TanGramMasterComponent[i].transform.localPosition.x,  DisY[i] + TanGramMasterComponent[i].transform.localPosition.y , 0);
+        //     TanGramMasterComponent[i].transform.localPosition = new Vector3(DisX[i] + TanGramMasterComponent[i].transform.localPosition.x,  DisY[i] + TanGramMasterComponent[i].transform.localPosition.y , 0);
 
-        }
+        // }
     }
     Vector3 FindTangramCenter(List<Vector3> vertices)
     {

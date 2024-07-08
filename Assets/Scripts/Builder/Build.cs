@@ -142,6 +142,8 @@ public class Build : MonoBehaviour
         StartCoroutine(SaveBuild(i_ids, pendingObject.transform.localPosition.x, pendingObject.transform.localPosition.y, pendingObject.transform.localPosition.z, pendingObject.transform.localEulerAngles.y));
 
         pendingObject = null;
+        player.CanHit = true;
+
         // ItemSystem.GetComponent<CheckItemSlot>().LoadItems();
     }
 
@@ -172,6 +174,7 @@ public class Build : MonoBehaviour
         objects[0].tag = "build";
         if (action == 1)//Manual Build
         {
+            player.CanHit = false;
             i_ids = i_id;
             pendingObject = Instantiate(objects[0], pos, transform.rotation);
             AllItems.Add(pendingObject);
@@ -232,6 +235,8 @@ public class Build : MonoBehaviour
         }
         else if (action == 3)//Move
         {
+            player.CanHit = false;
+
             i_ids = i_id;
             pendingObject = Instantiate(objects[1], pos, transform.rotation);
             AllItems.Add(pendingObject);

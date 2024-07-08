@@ -15,6 +15,7 @@ public class player : MonoBehaviour
 
     [SerializeField] private Animator PlayersAnim;
     [SerializeField] private GameObject CtaftTanGram2D;
+    public AudioSource PlayerAudio;
     public DriveBoat DriveBoatSc;
     public string PlayerHitTag;
 
@@ -126,6 +127,7 @@ public class player : MonoBehaviour
 
 
                 PlayersAnim.Play("walk");
+                PlayerAudio.Play(0);
                 // speedX = 10;
             }
             else
@@ -176,6 +178,8 @@ public class player : MonoBehaviour
     void EndHitAnimation()
     {
         isHitting = false;
+        PlayerAudio.Stop();
+
         PlayersAnim.Play("idle");
     }
     private void OnCollisionStay(Collision other)
