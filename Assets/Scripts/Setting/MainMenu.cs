@@ -4,16 +4,19 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using CheckServer;
 using TMPro;
+using PlaySound;
 
 public class MainMenu : MonoBehaviour
 {
     [SerializeField] private GameObject WarnUI;
     [SerializeField] private TMP_Text WarnText;
     CheckServerManager checkServerManager = new CheckServerManager();
+    public AudioSource audioSource;
     bool Conn;
     private void Start()
     {
         StartCoroutine(checkServerManager.ServerCheck(ServerCallBack));
+        AudioControl.InitAudio(audioSource);
     }
 
     public void ServerCheck()
@@ -38,6 +41,8 @@ public class MainMenu : MonoBehaviour
     }
     public void PlayGame()
     {
+        AudioControl.BtnHover();
+
         if (Conn)
         {
 

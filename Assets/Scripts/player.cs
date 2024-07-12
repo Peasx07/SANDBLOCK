@@ -46,134 +46,131 @@ public class player : MonoBehaviour
     float mouseVerticalAxis;
     public float X = 18, Y = 15, Z = .9f;
     void Update()
+{
+    if (!MoveMultiplayer)
     {
-        if (!MoveMultiplayer)
+        bool isMoving = false;
+        mouseVerticalAxis = Input.GetAxis("Mouse ScrollWheel");
+
+        if (mouseVerticalAxis > 0)
         {
-
-
-            bool isMoving = false;
-            mouseVerticalAxis = Input.GetAxis("Mouse ScrollWheel");
-
-
-            if (mouseVerticalAxis > 0)
+            if (X > 18 && Y > 15)
             {
-
-                if (X > 18 && Y > 15)
-                {
-                    X -= 5.7f;
-                    Y -= 3.6f;
-
-                }
+                X -= 5.7f;
+                Y -= 3.6f;
             }
-            // Check if mouse moved down
-            else if (mouseVerticalAxis < 0)
+        }
+        else if (mouseVerticalAxis < 0)
+        {
+            if (X < 42 && Y < 32)
             {
-
-                if (X < 42 && Y < 32)
-                {
-                    X += 5.7f;
-                    Y += 3.6f;
-
-                }
+                X += 5.7f;
+                Y += 3.6f;
             }
-            camtrn.position = new Vector3(trn.position.x + X, trn.position.y + Y, trn.position.z - Z);
+        }
+        camtrn.position = new Vector3(trn.position.x + X, trn.position.y + Y, trn.position.z - Z);
 
-            if (!isHitting && CanMove && !DriveBoat)
+        if (!isHitting && CanMove && !DriveBoat)
+        {
+            if (Input.GetKey(KeyCode.W))
             {
-
-
-                if (Input.GetKey(KeyCode.W))
-                {
-                    isMoving = true;
-                    trn.rotation = Quaternion.Euler(0, 0f, 0);
-                    trn.Translate(-speedX * Time.deltaTime, 0, 0);
-                }
-                else if (Input.GetKey(KeyCode.A))
-                {
-                    isMoving = true;
-                    trn.rotation = Quaternion.Euler(0, 270, 0);
-                    trn.Translate(-speedX * Time.deltaTime, 0, 0);
-                }
-                else if (Input.GetKey(KeyCode.D))
-                {
-                    isMoving = true;
-                    trn.rotation = Quaternion.Euler(0, 90, 0);
-                    trn.Translate(-speedX * Time.deltaTime, 0, 0);
-                }
-                else if (Input.GetKey(KeyCode.S))
-                {
-                    isMoving = true;
-                    trn.rotation = Quaternion.Euler(0, 180, 0);
-                    trn.Translate(-speedX * Time.deltaTime, 0, 0);
-                }
+                isMoving = true;
+                trn.rotation = Quaternion.Euler(0, 0f, 0);
+                trn.Translate(-speedX * Time.deltaTime, 0, 0);
             }
-            if (Input.GetKey(KeyCode.LeftShift))
+            else if (Input.GetKey(KeyCode.A))
             {
-                if (DriveBoat)
-                {
-                    // CanDrive = false;
-                    DriveBoatSc.Drive = false;
-                    DriveBoat = false;
-                    GetComponent<NavMeshAgent>().enabled = true;
-                    GetComponent<Rigidbody>().useGravity = true;
-                    GetComponent<Rigidbody>().isKinematic = false;
-                    trn.localPosition = new Vector3(228.8f, -5.9f, -103.2f);
-
-                    Debug.Log("Goo");
-                }
+                isMoving = true;
+                trn.rotation = Quaternion.Euler(0, 270, 0);
+                trn.Translate(-speedX * Time.deltaTime, 0, 0);
             }
-            if (isMoving && !DriveBoat)
+            else if (Input.GetKey(KeyCode.D))
             {
-
-
-                PlayersAnim.Play("walk");
-                PlayerAudio.Play(0);
-                // speedX = 10;
+                isMoving = true;
+                trn.rotation = Quaternion.Euler(0, 90, 0);
+                trn.Translate(-speedX * Time.deltaTime, 0, 0);
             }
-            else
+            else if (Input.GetKey(KeyCode.S))
             {
-                if (!isHitting)
-                {
-                    if (!isCraft)
-                    {
-                        PlayersAnim.Play("idle");
+                isMoving = true;
+                trn.rotation = Quaternion.Euler(0, 180, 0);
+                trn.Translate(-speedX * Time.deltaTime, 0, 0);
+            }
+        }
 
-                    }
-                }
-                if (isCraft)
-                {
-                    // Debug.Log("Craftss");
-                    // PlayersAnim.Play("craft");
+        if (Input.GetKey(KeyCode.LeftShift))
+        {
+            if (DriveBoat)
+            {
+                // CanDrive = false;
+                DriveBoatSc.Drive = false;
+                DriveBoat = false;
+                GetComponent<NavMeshAgent>().enabled = true;
+                GetComponent<Rigidbody>().useGravity = true;
+                GetComponent<Rigidbody>().isKinematic = false;
+                trn.localPosition = new Vector3(228.8f, -5.9f, -103.2f);
 
+                Debug.Log("Goo");
+            }
+        }
+
+        if (isMoving && !DriveBoat)
+        {
+            if (!PlayerAudio.isPlaying) // Ensure the audio doesn't restart if already playing
+            {
+                PlayerAudio.Play();
+            }
+            PlayersAnim.Play("walk");
+        }
+        else
+        {
+            if (PlayerAudio.isPlaying)
+            {
+                PlayerAudio.Stop();
+            }
+
+            if (!isHitting)
+            {
+                if (!isCraft)
+                {
+                    PlayersAnim.Play("idle");
                 }
             }
 
-            if (Input.GetMouseButtonDown(1) && !isHitting)
+            if (isCraft)
             {
-                if (CanHit && !CtaftTanGram2D.activeSelf)
-                {
-
-
-                    PlayersAnim.Play("hit");
-                    isHitting = true;
-
-                    Invoke("EndHitAnimation", 1);
-                }
+                // Debug.Log("Craftss");
+                // PlayersAnim.Play("craft");
             }
+        }
 
-            if (CanDrive)
+        if (Input.GetMouseButtonDown(1) && !isHitting)
+        {
+            PlayerAudio.Stop();
+
+            if (CanHit && !CtaftTanGram2D.activeSelf)
             {
-                if (DriveBoat)
-                {
-                    GetComponent<NavMeshAgent>().enabled = false;
-                    GetComponent<Rigidbody>().useGravity = false;
-                    GetComponent<Rigidbody>().isKinematic = true;
-                    // Boat.transform.localPosition = new Vector3(transform.localPosition.x, transform.localPosition.y - 2, transform.localPosition.z);
-                    // Boat.transform.localRotation = transform.localRotation;
-                }
+                PlayersAnim.Play("hit");
+                isHitting = true;
+
+                Invoke("EndHitAnimation", 1);
+            }
+        }
+
+        if (CanDrive)
+        {
+            if (DriveBoat)
+            {
+                GetComponent<NavMeshAgent>().enabled = false;
+                GetComponent<Rigidbody>().useGravity = false;
+                GetComponent<Rigidbody>().isKinematic = true;
+                // Boat.transform.localPosition = new Vector3(transform.localPosition.x, transform.localPosition.y - 2, transform.localPosition.z);
+                // Boat.transform.localRotation = transform.localRotation;
             }
         }
     }
+}
+
 
     void EndHitAnimation()
     {

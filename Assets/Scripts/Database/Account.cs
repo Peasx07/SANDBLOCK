@@ -8,6 +8,7 @@ using CheckServer;
 using UnityEngine.SceneManagement;
 using Unity.Mathematics;
 using System;
+using PlaySound;
 
 public class UserValue
 {
@@ -30,6 +31,7 @@ public class Account : MonoBehaviour
         ServerCheck();
         if (PlayerPrefs.GetInt("u_id") != 0)
         {
+            
             PlayCompo.SetActive(true);
         }
         else
