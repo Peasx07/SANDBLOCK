@@ -21,8 +21,8 @@ namespace DrawPixels_Done {
                 DrawPixels.Instance.SaveImage((Texture2D texture2D) => {
                     transform.Find("RawImage").GetComponent<RawImage>().texture = texture2D;
 
-                    byte[] byteArray = texture2D.EncodeToPNG();
-                    System.IO.File.WriteAllBytes(Application.dataPath + "/DrawPixels/PixelImage.png", byteArray);
+                    // byte[] byteArray = texture2D.EncodeToPNG();
+                    // System.IO.File.WriteAllBytes(Application.dataPath + "/DrawPixels/PixelImage.png", byteArray);
                 });
                 //SaveImageCamera(100, 100);
             });

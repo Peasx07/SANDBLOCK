@@ -28,7 +28,7 @@ namespace DrawPixels_Done {
         private void Awake() {
             Instance = this;
 
-            grid = new Grid<PixelGridObject>(50, 50, cellSize, Vector3.zero, (Grid<PixelGridObject> g, int x, int y) => new PixelGridObject(g, x, y));
+            grid = new Grid<PixelGridObject>(100, 100, cellSize, Vector3.zero, (Grid<PixelGridObject> g, int x, int y) => new PixelGridObject(g, x, y));
             colorUV = new Vector2(0, 0);
             cursorSize = CursorSize.Small;
         }
