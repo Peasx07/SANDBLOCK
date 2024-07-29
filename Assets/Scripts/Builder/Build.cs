@@ -174,6 +174,7 @@ public class Build : MonoBehaviour
         objects[0].tag = "build";
         if (action == 1)//Manual Build
         {
+
             player.CanHit = false;
             i_ids = i_id;
             pendingObject = Instantiate(objects[0], pos, transform.rotation);
@@ -191,6 +192,7 @@ public class Build : MonoBehaviour
 
             setTanGramColor.SetColor();
             destroyBuild.SetDestroy();
+            checkItemSlot.CloseInventoryShortCut();
             CraftAnim();
 
             pendingObject.name = i_id.ToString();
@@ -255,6 +257,7 @@ public class Build : MonoBehaviour
                 //Canfly == false
             }
             isMove = true;
+            
             checkItemSlot.CloseInventoryShortCut();
             conbtn.SetActive(true);
 

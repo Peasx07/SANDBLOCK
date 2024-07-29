@@ -80,6 +80,7 @@ public class CheckItemSlot : MonoBehaviour
     }
     public void LoadVallssss()
     {
+        
         for (int i = 0; i < Slot.Length; i++)
         {
             if (Itemes[i] != null)
@@ -93,8 +94,12 @@ public class CheckItemSlot : MonoBehaviour
 
         StartCoroutine(LoadValues(2));
         StartCoroutine(LoadSticker());
+        // StartCoroutine(AutoLoadItem());
 
-
+    }
+    IEnumerator AutoLoadItem(){
+        yield return new WaitForSeconds(60);
+        LoadVallssss();
     }
 
     IEnumerator LoadValues(int actionsss)
@@ -460,6 +465,14 @@ public class CheckItemSlot : MonoBehaviour
     public void CloseInventoryShortCut()
     {
         ShortCutBg.SetActive(false);
+
+        for (int i = 0; i < 3; i++)
+        {
+            if (Slot[i] != null)
+            {
+                Slot[i].SetActive(false);
+            }
+        }
         foreach (var inve in ItemInShortCut)
         {
             if (inve != null)
@@ -472,6 +485,15 @@ public class CheckItemSlot : MonoBehaviour
     public void OpenInventoryShortCut()
     {
         ShortCutBg.SetActive(true);
+        
+        for (int i = 0; i < 3; i++)
+        {
+            if (Slot[i] != null)
+            {
+                Slot[i].SetActive(true);
+            }
+        }
+
 
         foreach (var inve in ItemInShortCut)
         {

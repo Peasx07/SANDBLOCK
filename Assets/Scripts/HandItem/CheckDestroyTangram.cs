@@ -128,6 +128,8 @@ public class CheckDestroyTangram : MonoBehaviour
 
                     if (IsPlayer)
                     {
+                        
+
                         muityplayersc.CanSleep = false;
                         lights.intensity = .3f;
                         SleepUI.SetActive(true);
@@ -143,6 +145,7 @@ public class CheckDestroyTangram : MonoBehaviour
             {
                 if (playersc.CanSleep)
                 {
+                    playersc.PlayerAudio.Stop();
                     playersc.CanSleep = false;
 
 

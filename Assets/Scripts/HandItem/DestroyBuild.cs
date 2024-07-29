@@ -11,13 +11,15 @@ public class DestroyBuild : MonoBehaviour
 
    public GameObject[] TanChi = new GameObject[7];
    public GameObject[] Sticker;
-   public GameObject Inventorysss;
 
    [SerializeField] private GameObject DestroyUI;
    [SerializeField] private Button[] desbtn = new Button[2];
    [SerializeField] private Build build;
    [SerializeField] private player player;
+   [Header("Scripts")]
    public SetTanGramColor setTanGramColor;
+   public CheckItemSlot Inventorysss;
+
    //For Craft Anim
    public Transform Squre, SqureBoom;
    [SerializeField] private Vector3[] SqurePosition = new Vector3[7], SqureBoomPosition = new Vector3[7], TargetPosition = new Vector3[7];
@@ -51,12 +53,13 @@ public class DestroyBuild : MonoBehaviour
 
       }
    }
+   
    public void Deeeeestroy()
    {
 
       build.objects[1] = this.gameObject;
-
       DestroyUI.SetActive(true);
+
       evn += desbtn[0].onClick.GetPersistentEventCount();
 
 
@@ -82,21 +85,24 @@ public class DestroyBuild : MonoBehaviour
    int id;
    public void Destroyyy(string action, string master)
    {
-      Debug.Log(master.Split("_")[0]);
-      id = Int32.Parse(master.Split("_")[0]);
+      
+         Debug.Log(master.Split("_")[0]);
+         id = Int32.Parse(master.Split("_")[0]);
 
-      if (action == "recall")
-      {
-         StartCoroutine(SaveBuild(id, 0, 0, 0, 0, 1, 0, 1, "recall"));
+         if (action == "recall")
+         {
+            StartCoroutine(SaveBuild(id, 0, 0, 0, 0, 1, 0, 1, "recall"));
 
-      }
-      else if (action == "destroy")
-      {
-         StartCoroutine(UpdataStickerValues(id));
+         }
+         else if (action == "destroy")
+         {
+            StartCoroutine(UpdataStickerValues(id));
 
-      }
+         }
 
-      DestroyUI.SetActive(false);
+         DestroyUI.SetActive(false);
+         Debug.Log(DestroyUI.activeSelf);
+      
 
    }
    [SerializeField] private string[] ObCols = { "D99BFF", "FF8E00", "FF7575", "8894FF", "2AD997", "FFC600", "FF0000" };
@@ -156,6 +162,7 @@ public class DestroyBuild : MonoBehaviour
          }
          else
          {
+            Debug.Log(www.downloadHandler.text);
             if (buildaction == "destroy")
             {
                StartCoroutine(DestroyAnim());
@@ -164,8 +171,8 @@ public class DestroyBuild : MonoBehaviour
             else
             {
                Destroy(TanChi[0].GetComponent<CheckDestroyTangram>().MasterItem);
-               Inventorysss.GetComponent<CheckItemSlot>().CanBuild.GetComponent<Build>().BuildSucess = true;
-               Inventorysss.GetComponent<CheckItemSlot>().LoadVallssss();
+               Inventorysss.CanBuild.GetComponent<Build>().BuildSucess = true;
+               Inventorysss.LoadVallssss();
                // StartCoroutine(DestroyAnim()); Fix Bug
                Debug.Log("Save Build");
             }
@@ -245,8 +252,8 @@ public class DestroyBuild : MonoBehaviour
                player.CanMove = true;
 
                Destroy(TanChi[0].GetComponent<CheckDestroyTangram>().MasterItem);
-               Inventorysss.GetComponent<CheckItemSlot>().CanBuild.GetComponent<Build>().BuildSucess = true;
-               Inventorysss.GetComponent<CheckItemSlot>().LoadVallssss();
+               Inventorysss.CanBuild.GetComponent<Build>().BuildSucess = true;
+               Inventorysss.LoadVallssss();
                // StartCoroutine(DestroyAnim()); Fix Bug
                Debug.Log("Save Build");
                StopCoroutine(DestroyAnim());

@@ -8,16 +8,17 @@ public class ColorPicker : MonoBehaviour
 {
 
    public string color;
-   [SerializeField] private RawImage ColorInfo;
-   [SerializeField] private TMP_InputField HEXin;
+   public RawImage ColorInfo;
+   public TMP_InputField HEXin;
+   public bool HexVal = true;
    public void PickColor(string HexCode)
    {
       color = HexCode;
    }
    private void FixedUpdate()
    {
-      
-      if (color != null)
+
+      if (color != null && HexVal)
       {
          ColorInfo.color = HexToColor(color);
       }
@@ -27,20 +28,25 @@ public class ColorPicker : MonoBehaviour
       // Convert hexadecimal string to Color
       Color color = Color.black;
       ColorUtility.TryParseHtmlString("#" + hex, out color); // Prefix "#" is required
+
       return color;
    }
 
    public void HexColor()
    {
-      Debug.Log(HEXin.text.Split("#").Length);
+      Color col;
+      
       if (HEXin.text.Split("#").Length > 1)
       {
-         ColorInfo.color = HexToColor(HEXin.text.Split("#")[1]);
+
+         col = ColorInfo.color = HexToColor(HEXin.text.Split("#")[1]);
       }
       else
       {
-         ColorInfo.color = HexToColor(HEXin.text);
+         col = ColorInfo.color = HexToColor(HEXin.text);
 
       }
+      HexVal = col == Color.white;
+      
    }
 }

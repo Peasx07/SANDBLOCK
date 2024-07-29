@@ -17,7 +17,7 @@ public class SetColor : MonoBehaviour, IPointerDownHandler
             hexColor = ColorPickers.color;
             if (hexColor != null)
             {
-                this.gameObject.GetComponent<RawImage>().color = HexToColor(hexColor);
+                this.gameObject.GetComponent<RawImage>().color = ColorPickers.ColorInfo.color;
             }
         }
     }
