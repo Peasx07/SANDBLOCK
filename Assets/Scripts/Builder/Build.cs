@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Networking;
+using Project.Networking;
 
 
 public class Build : MonoBehaviour
@@ -17,6 +18,8 @@ public class Build : MonoBehaviour
     [SerializeField] private SetTanGramColor setTanGramColor;
     [SerializeField] private DestroyBuild destroyBuild;
     [SerializeField] private CheckItemSlot checkItemSlot;
+    [Header("Multiplayer")]
+    [SerializeField] private loadgame loadgame;
     public List<GameObject> AllItems;
 
     private Vector3 pos;
@@ -138,8 +141,16 @@ public class Build : MonoBehaviour
         }
         conbtn.SetActive(false);
         checkItemSlot.OpenInventoryShortCut();
+        if (loadgame.MultiPlayerStage)
+        {
+            StartCoroutine(SaveBuild(i_ids, pendingObject.transform.localPosition.x, pendingObject.transform.localPosition.y, pendingObject.transform.localPosition.z, pendingObject.transform.localEulerAngles.y, status: "multiplayer"));
 
-        StartCoroutine(SaveBuild(i_ids, pendingObject.transform.localPosition.x, pendingObject.transform.localPosition.y, pendingObject.transform.localPosition.z, pendingObject.transform.localEulerAngles.y));
+        }
+        else
+        {
+            StartCoroutine(SaveBuild(i_ids, pendingObject.transform.localPosition.x, pendingObject.transform.localPosition.y, pendingObject.transform.localPosition.z, pendingObject.transform.localEulerAngles.y, status: "local"));
+
+        }
 
         pendingObject = null;
         player.CanHit = true;
@@ -152,23 +163,41 @@ public class Build : MonoBehaviour
         pendingObject.transform.Rotate(Vector3.up, rotedAmount);
     }
 
+    multiplayerplayer multiplayerplayer;
     private void FixedUpdate()
     {
         // Debug.Log(player.PlayerHitTag == "");
-
-        if (player.PlayerHitTag == "bridge")
+        if (loadgame.MultiPlayerStage)
         {
-            pos = new Vector3(Players.transform.position.x + 3, Players.transform.position.y - 3.8f, Players.transform.position.z);
+            multiplayerplayer = loadgame.ThisPlayer.GetComponent<multiplayerplayer>();
+            if (multiplayerplayer.PlayerHitTag == "bridge")
+            {
+                pos = new Vector3(loadgame.ThisPlayer.transform.position.x + 3, loadgame.ThisPlayer.transform.position.y - 3.8f, loadgame.ThisPlayer.transform.position.z);
 
+            }
+            else if (multiplayerplayer.PlayerHitTag != "build")
+            {
+                pos = new Vector3(loadgame.ThisPlayer.transform.position.x - 2, loadgame.ThisPlayer.transform.position.y, loadgame.ThisPlayer.transform.position.z);
+
+            }
         }
-        else if (player.PlayerHitTag != "build")
+        else
         {
-            pos = new Vector3(Players.transform.position.x - 2, Players.transform.position.y, Players.transform.position.z);
+            if (player.PlayerHitTag == "bridge")
+            {
+                pos = new Vector3(Players.transform.position.x + 3, Players.transform.position.y - 3.8f, Players.transform.position.z);
 
+            }
+            else if (player.PlayerHitTag != "build")
+            {
+                pos = new Vector3(Players.transform.position.x - 2, Players.transform.position.y, Players.transform.position.z);
+
+            }
         }
+
 
     }
-
+    public int ItemIndex;
     public void SelectObject(int action, float PosX, float PosY, float PosZ, int Roted, int i_id)
     {
         objects[0].tag = "build";
@@ -195,7 +224,7 @@ public class Build : MonoBehaviour
             checkItemSlot.CloseInventoryShortCut();
             CraftAnim();
 
-            pendingObject.name = i_id.ToString();
+            pendingObject.name = i_id + "_" + (AllItems.Count - 1);
 
         }
         else if (action == 2)//Build Auto
@@ -211,7 +240,6 @@ public class Build : MonoBehaviour
             }
 
 
-            pendingObject.name = i_id.ToString();
             //Check TanGramValues
             tanGramValues = pendingObject.GetComponent<TanGramValues>();
             setTanGramColor = pendingObject.GetComponent<SetTanGramColor>();
@@ -230,6 +258,7 @@ public class Build : MonoBehaviour
                 setTanGramColor.SetAI();
             }
             AllItems.Add(pendingObject);
+            pendingObject.name = i_id + "_" + (AllItems.Count - 1);
             pendingObject = null;
 
 
@@ -257,11 +286,75 @@ public class Build : MonoBehaviour
                 //Canfly == false
             }
             isMove = true;
-            
+
             checkItemSlot.CloseInventoryShortCut();
             conbtn.SetActive(true);
 
-            pendingObject.name = i_id.ToString();
+            pendingObject.name = i_id + "_" + (AllItems.Count - 1);
+
+        }
+        else if (action == 4)
+        {
+            GameObject pdo;
+            pdo = Instantiate(objects[0], new Vector3(PosX, PosY, PosZ), Quaternion.Euler(0, Roted, 0));
+
+
+            for (int i = 7; i < objects[0].transform.childCount; i++)
+            {
+                Destroy(objects[0].transform.GetChild(i).gameObject);
+            }
+
+
+            //Check TanGramValues
+            tanGramValues = pdo.GetComponent<TanGramValues>();
+            setTanGramColor = pdo.GetComponent<SetTanGramColor>();
+            destroyBuild = pdo.GetComponent<DestroyBuild>();
+
+
+            setTanGramColor.SetColor();
+
+
+            destroyBuild.SetDestroy();
+
+
+            if (tanGramValues.TanAction == 6 || tanGramValues.TanAction == 5)
+            {
+
+                setTanGramColor.SetAI();
+            }
+            AllItems.Add(pdo);
+            pdo.name = i_id + "_" + (AllItems.Count - 1);
+            pdo = null;
+        }
+        else if (action == 5)
+        {
+
+            player.CanHit = false;
+            GameObject pdo;
+            i_ids = i_id;
+            pdo = Instantiate(AllItems[ItemIndex], pos, transform.rotation);
+            AllItems.Add(pdo);
+
+            TargetObject = pdo.GetComponent<Transform>();
+
+            //Check TanGramValues
+            tanGramValues = pdo.GetComponent<TanGramValues>();
+            setTanGramColor = pdo.GetComponent<SetTanGramColor>();
+            destroyBuild = pdo.GetComponent<DestroyBuild>();
+            if (tanGramValues.TanAction == 5)
+            {
+                pdo.GetComponent<BirdRandom>().CanFly = false;
+                pdo.GetComponent<BirdRandom>().MoveAnim = false;
+
+                //Canfly == false
+            }
+            isMove = true;
+
+            checkItemSlot.CloseInventoryShortCut();
+            conbtn.SetActive(true);
+
+            pdo.name = i_id + "_" + (AllItems.Count - 1);
+            Destroy(AllItems[ItemIndex]);
         }
 
 
@@ -287,16 +380,25 @@ public class Build : MonoBehaviour
         return pos;
     }
 
-    IEnumerator SaveBuild(int i_id, float PosX, float PosY, float PosZ, float Roted)
+    IEnumerator SaveBuild(int i_id, float PosX, float PosY, float PosZ, float Roted, string status)
     {
 
 
         WWWForm form = new WWWForm();
 
 
+        if (status == "local")
+        {
+            form.AddField("action", 1);
+        }
+        else if (status == "multiplayer")
+        {
+            form.AddField("action", 5);
+            form.AddField("u_id", loadgame.HostUID);
+        }
+
         form.AddField("i_id", i_id);
         form.AddField("status", 3);
-        form.AddField("action", 1);
         form.AddField("PosX", PosX.ToString());
         form.AddField("PosY", PosY.ToString());
         form.AddField("PosZ", PosZ.ToString());

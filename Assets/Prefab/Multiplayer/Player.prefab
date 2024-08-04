@@ -5055,9 +5055,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   camtrn: {fileID: 0}
+  Username: {fileID: 0}
+  NurbsPath: {fileID: 0}
+  HandBuildRef: {fileID: 3766451512811475421}
   PlayersAnim: {fileID: 4072510133929475414}
-  networkIdentity: {fileID: -7405366574234241373}
   DriveBoatSc: {fileID: 0}
+  useItem: {fileID: 0}
+  networkIdentity: {fileID: -7405366574234241373}
   PlayerHitTag: 
   speedX: 20
   speedY: 1
@@ -5065,6 +5069,7 @@ MonoBehaviour:
   isCraft: 0
   CanMove: 0
   CanMoveMultiplayer: 0
+  isControl: 0
   CanHit: 1
   CanSleep: 1
   DriveBoat: 0
@@ -5072,6 +5077,7 @@ MonoBehaviour:
   X: 18
   Y: 15
   Z: 0.9
+  isMoving: 0
 --- !u!65 &4072510133929475412
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5128,6 +5134,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   oldPosition: {x: 0, y: 0, z: 0}
+  oldRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!195 &-324305913774068414
 NavMeshAgent:
   m_ObjectHideFlags: 0

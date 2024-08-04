@@ -2811,8 +2811,11 @@ MonoBehaviour:
   camtrn: {fileID: 0}
   Username: {fileID: 4175962601635484444}
   NurbsPath: {fileID: 725019936612168381}
+  HandBuidParent: {fileID: 4121872112957650482}
+  HandBuildRef: {fileID: 1628696615654373647}
   PlayersAnim: {fileID: 1899150290748347780}
   DriveBoatSc: {fileID: 0}
+  useItem: {fileID: 0}
   networkIdentity: {fileID: -6935255909937187572}
   PlayerHitTag: 
   speedX: 20
@@ -2821,6 +2824,7 @@ MonoBehaviour:
   isCraft: 0
   CanMove: 0
   CanMoveMultiplayer: 0
+  isControl: 0
   CanHit: 1
   CanSleep: 1
   DriveBoat: 0

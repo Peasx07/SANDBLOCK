@@ -405,6 +405,9 @@ public class ChekObject : MonoBehaviour
 
     public void BuidlTannn()
     {
+        int slt = PlayerPrefs.HasKey("CraftTangramTime") ? PlayerPrefs.GetInt("CraftTangramTime") : 0;
+        PlayerPrefs.SetInt("CraftTangramTime", slt += 1);
+      
         // createObj.SaveSticker();
         StartCoroutine(BuildTanGrams());
         StartCoroutine(AddUserblueprint());

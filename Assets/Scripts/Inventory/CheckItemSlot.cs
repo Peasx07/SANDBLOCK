@@ -18,7 +18,7 @@ public class CheckItemSlot : MonoBehaviour
     [SerializeField] private CraftSystem craftSystem;
     [SerializeField] private TanGramValues TanGramMaster;
     [SerializeField] private GameObject ItemPrefab, Inventory, GiftBox;
-    [SerializeField] private Button Meeting, Setting, CraftTanGram, OpenBag;
+    [SerializeField] private Button Meeting, Setting, CraftTanGram, OpenBag, Achivement;
 
     public Build CanBuild;
     RectTransform rec;
@@ -80,7 +80,7 @@ public class CheckItemSlot : MonoBehaviour
     }
     public void LoadVallssss()
     {
-        
+
         for (int i = 0; i < Slot.Length; i++)
         {
             if (Itemes[i] != null)
@@ -97,7 +97,8 @@ public class CheckItemSlot : MonoBehaviour
         // StartCoroutine(AutoLoadItem());
 
     }
-    IEnumerator AutoLoadItem(){
+    IEnumerator AutoLoadItem()
+    {
         yield return new WaitForSeconds(60);
         LoadVallssss();
     }
@@ -213,8 +214,12 @@ public class CheckItemSlot : MonoBehaviour
                     www.Dispose();
                     tanGramValues = GetComponent<TanGramValues>();
 
-                    CraftTangram.Length = ItD.i_id.Length;
-                    CraftTangram.init();
+                    if (actionsss != 3)
+                    {
+                        CraftTangram.Length = ItD.i_id.Length;
+                        CraftTangram.init();
+                    }
+
 
                     for (int i = 0; i < ItD.i_id.Length; i++)
                     {
@@ -327,7 +332,7 @@ public class CheckItemSlot : MonoBehaviour
 
 
                         }
-                        else if (ItD.i_status[i] == 2)
+                        else if (ItD.i_status[i] == 2 && actionsss != 3)
                         {
                             CraftTangram.AddItem(ItD.i_id[i]);
                             if (GiftBox != null)
@@ -359,6 +364,7 @@ public class CheckItemSlot : MonoBehaviour
                     Setting.interactable = true;
                     CraftTanGram.interactable = true;
                     OpenBag.interactable = true;
+                    Achivement.interactable = true;
 
                     CraftTangram.SetValsss();
                     if (Usehammers.use)
@@ -485,7 +491,7 @@ public class CheckItemSlot : MonoBehaviour
     public void OpenInventoryShortCut()
     {
         ShortCutBg.SetActive(true);
-        
+
         for (int i = 0; i < 3; i++)
         {
             if (Slot[i] != null)

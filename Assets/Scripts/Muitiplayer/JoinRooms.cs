@@ -4,16 +4,21 @@ using UnityEngine;
 using SocketIO;
 using System;
 using TMPro;
+using UnityEngine.UI;
 namespace Project.Networking
 {
 
     public class JoinRooms : MonoBehaviour
     {
         [SerializeField] private loadgame LoadGames;
-        [SerializeField] private string[] s;
+        [SerializeField] private string[] s, usname;
         [SerializeField] private int playerindex;
         [SerializeField] private Material PlayerShirtColor;
+        [SerializeField] private UseItem useitemscript;
         [SerializeField] private string[] PlayerShirtColorHEX = new string[4];
+        [SerializeField] private Toggle CanEdit;
+
+        [ReadOnly] public bool isHost;
 
 
 
@@ -21,7 +26,9 @@ namespace Project.Networking
         {
             s = new string[0];
             s = joindatas.user;
-
+            usname = joindatas.playername;
+           
+       
 
             for (int i = 0; i < s.Length; i++)
             {
@@ -42,18 +49,27 @@ namespace Project.Networking
                     //Player Shirt Color
                     Color color;
                     ColorUtility.TryParseHtmlString(PlayerShirtColorHEX[playerindex], out color);
-                    
+
 
                     GameObject go = Instantiate(LoadGames.playerPrefab);
                     multiplayerplayer mlp = go.GetComponent<multiplayerplayer>();
+                    mlp.useItem = useitemscript;
                     mlp.NurbsPath.materials[14].color = color;
                     mlp.NurbsPath.materials[15].color = color;
                     mlp.NurbsPath.materials[16].color = color;
-                    mlp.Username.text = string.Format("Player ({0})", playerindex+1);
+                    mlp.Username.text = usname[i];
+
                     go.transform.SetParent(LoadGames.networkContainer);
                     LoadGames.Players.Add(go);
                     go.name = string.Format("Player ({0})", id);
-                
+                    Debug.Log(usname[i] + "CCCC");
+
+                    if (i == 0)
+                    {
+                        isHost = loadgame.clientID == id;
+                        CanEdit.interactable = isHost;
+                    }
+
                     NetworkIdentity ni = go.GetComponent<NetworkIdentity>();
                     ni.SetControlID(id);
 
@@ -64,6 +80,7 @@ namespace Project.Networking
                         LoadGames.ThisPlayer = go;
                     }
                     playerindex++;
+
                 }
             }
         }

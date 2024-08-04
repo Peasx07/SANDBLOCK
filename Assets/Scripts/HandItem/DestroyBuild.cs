@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Project.Networking;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -19,6 +20,9 @@ public class DestroyBuild : MonoBehaviour
    [Header("Scripts")]
    public SetTanGramColor setTanGramColor;
    public CheckItemSlot Inventorysss;
+   [SerializeField] private HostControler hostControler;
+
+
 
    //For Craft Anim
    public Transform Squre, SqureBoom;
@@ -53,7 +57,7 @@ public class DestroyBuild : MonoBehaviour
 
       }
    }
-   
+
    public void Deeeeestroy()
    {
 
@@ -73,7 +77,7 @@ public class DestroyBuild : MonoBehaviour
             desbtn[0].onClick.AddListener(() => Destroyyy("destroy", this.gameObject.name));//Destroy
             desbtn[1].onClick.AddListener(() => Destroyyy("recall", this.gameObject.name));//Recall
             //Move
-            desbtn[2].onClick.AddListener(() => build.SelectObject(3, 0, 0, 0, 0, Int32.Parse(this.gameObject.name)));
+            desbtn[2].onClick.AddListener(() => build.SelectObject(3, 0, 0, 0, 0, Int32.Parse(this.gameObject.name.Split("_")[0])));
             desbtn[2].onClick.AddListener(() => Destroy(this.gameObject));
 
 
@@ -82,36 +86,99 @@ public class DestroyBuild : MonoBehaviour
 
    }
 
-   int id;
-   public void Destroyyy(string action, string master)
+   public void DestroyItemMultiplayer()
    {
-      
-         Debug.Log(master.Split("_")[0]);
-         id = Int32.Parse(master.Split("_")[0]);
 
-         if (action == "recall")
+      build.objects[1] = this.gameObject;
+      DestroyUI.SetActive(true);
+
+      evn += desbtn[0].onClick.GetPersistentEventCount();
+
+
+      if (DestroyUI.activeSelf)
+      {
+         if (evn == 1)
          {
-            StartCoroutine(SaveBuild(id, 0, 0, 0, 0, 1, 0, 1, "recall"));
+            desbtn[0].onClick.RemoveAllListeners();
+            desbtn[1].onClick.RemoveAllListeners();
+            desbtn[2].onClick.RemoveAllListeners();
+
+            desbtn[0].onClick.AddListener(() => hostControler.DestroyItem(ItemIndex: Int32.Parse(this.gameObject.name.Split("_")[1])));
+            desbtn[0].onClick.AddListener(() => MuitiplayerDestroyyy("destroy", this.gameObject.name));//Destroy
+
+            desbtn[1].onClick.AddListener(() => hostControler.RecallItem(ItemIndex: Int32.Parse(this.gameObject.name.Split("_")[1])));
+            desbtn[1].onClick.AddListener(() => MuitiplayerDestroyyy("recall", this.gameObject.name));//Recall
+
+            //Move
+            desbtn[2].onClick.AddListener(() => build.SelectObject(action: 3, 0, 0, 0, 0, i_id: Int32.Parse(this.gameObject.name.Split("_")[0])));
+            desbtn[2].onClick.AddListener(() => hostControler.MoveItem(ItemIndex: Int32.Parse(this.gameObject.name.Split("_")[1])));
+            desbtn[2].onClick.AddListener(() => Destroy(this.gameObject));
+
 
          }
-         else if (action == "destroy")
-         {
-            StartCoroutine(UpdataStickerValues(id));
-
-         }
-
-         DestroyUI.SetActive(false);
-         Debug.Log(DestroyUI.activeSelf);
-      
+      }
 
    }
+
+
+   int id, mId;
+   public void Destroyyy(string action, string master)
+   {
+
+      Debug.Log(master.Split("_")[0]);
+      id = Int32.Parse(master.Split("_")[0]);
+
+      if (action == "recall")
+      {
+         StartCoroutine(SaveBuild(i_id: id, 0, 0, 0, 0, action: 1, 0, status: 1, "recall"));
+
+      }
+      else if (action == "destroy")
+      {
+         StartCoroutine(UpdataStickerValues(i_id: id, stage: "local"));
+
+      }
+
+      DestroyUI.SetActive(false);
+      Debug.Log(DestroyUI.activeSelf);
+
+
+   }
+
+
+   public void MuitiplayerDestroyyy(string action, string master)
+   {
+
+      Debug.Log(master.Split("_")[0]);
+      mId = Int32.Parse(master.Split("_")[0]);
+
+      if (action == "recall")
+      {
+         StartCoroutine(SaveBuild(i_id: mId, 0, 0, 0, 0, action: 5, 0, status: 1, "recall"));
+
+      }
+      else if (action == "destroy")
+      {
+         StartCoroutine(UpdataStickerValues(i_id: mId, stage: "multiplayer"));
+
+      }
+
+      DestroyUI.SetActive(false);
+      Debug.Log(DestroyUI.activeSelf);
+
+
+   }
+
+
+
    [SerializeField] private string[] ObCols = { "D99BFF", "FF8E00", "FF7575", "8894FF", "2AD997", "FFC600", "FF0000" };
 
-   IEnumerator UpdataStickerValues(int i_id)
+   IEnumerator UpdataStickerValues(int i_id, string stage)
    {
       WWWForm form = new WWWForm();
 
       form.AddField("i_id", i_id);
+      form.AddField("u_id", PlayerPrefs.GetInt("u_id"));
 
 
       using (UnityWebRequest www = UnityWebRequest.Post(ConnServer.host + "AddStickerCount", form))
@@ -126,7 +193,16 @@ public class DestroyBuild : MonoBehaviour
          {
             if (www.downloadHandler.text == "1")
             {
-               StartCoroutine(SaveBuild(id, 0, 0, 0, 0, 4, 8, 2, "destroy"));
+               if (stage == "local")
+               {
+                  StartCoroutine(SaveBuild(i_id, 0, 0, 0, 0, action: 4, tan_id: 8, status: 2, "destroy"));
+
+               }
+               else if (stage == "multiplayer")
+               {
+                  StartCoroutine(SaveBuild(i_id, 0, 0, 0, 0, action: 6,tan_id: 8, status: 2, "destroy"));
+
+               }
 
             }
             www.Dispose();
@@ -151,6 +227,7 @@ public class DestroyBuild : MonoBehaviour
       form.AddField("PosY", PosY.ToString());
       form.AddField("PosZ", PosZ.ToString());
       form.AddField("Roted", Roted.ToString());
+      form.AddField("u_id", PlayerPrefs.GetInt("u_id"));
 
       using (UnityWebRequest www = UnityWebRequest.Post(ConnServer.host + "savebuild", form))
       {

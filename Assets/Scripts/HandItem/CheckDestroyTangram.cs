@@ -17,7 +17,7 @@ public class CheckDestroyTangram : MonoBehaviour
     [SerializeField] private Cubemap[] SkyBoxMaterial = new Cubemap[2];
     [SerializeField] private UseItem useItems;
     [SerializeField] private loadgame Multiplayer;
-
+    [SerializeField] private AchivementColtroler achivementColtroler;
 
     public player playersc;
     public multiplayerplayer muityplayersc;
@@ -54,6 +54,13 @@ public class CheckDestroyTangram : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (!MultiplayerMode)
+        {
+            if (Multiplayer.MultiPlayerStage)
+            {
+                MultiplayerMode = true;
+            }
+        }
         if (MultiplayerMode)
         {
 
@@ -70,11 +77,23 @@ public class CheckDestroyTangram : MonoBehaviour
             // Debug.Log(other.tag + "_" + name);
             if (other.name.Split("_")[1] == "hammer")
             {
-                if (PlayerAnim.GetComponent<player>().isHitting)
+                if (MultiplayerMode)
                 {
-                    MasterItem.GetComponent<DestroyBuild>().Deeeeestroy();
+                    if (muityplayersc.isHitting)
+                    {
+                        MasterItem.GetComponent<DestroyBuild>().DestroyItemMultiplayer();
 
+                    }
                 }
+                else
+                {
+                    if (playersc.isHitting)
+                    {
+                        MasterItem.GetComponent<DestroyBuild>().Deeeeestroy();
+
+                    }
+                }
+
 
             }
 
@@ -107,12 +126,21 @@ public class CheckDestroyTangram : MonoBehaviour
             {
                 if (playersc.CanDrive)
                 {
+                    achivementColtroler.SetUserAchivement(2);
 
                     playersc.DriveBoatSc = boatControl;
 
+                    if (!playersc.DriveBoat)
+                    {
+                        int slt = PlayerPrefs.HasKey("DriveBoatTime") ? PlayerPrefs.GetInt("DriveBoatTime") : 0;
+                        PlayerPrefs.SetInt("DriveBoatTime", slt += 1);
+                        
+                    }
                     playersc.DriveBoat = true;
 
                     boatControl.Drive = true;
+
+
                 }
             }
 
@@ -121,6 +149,7 @@ public class CheckDestroyTangram : MonoBehaviour
 
         if (other.CompareTag("Player") && name.Split("_")[1] == "house" && !useItems.Clone)
         {
+
             if (MultiplayerMode)
             {
                 if (muityplayersc.CanSleep)
@@ -128,7 +157,7 @@ public class CheckDestroyTangram : MonoBehaviour
 
                     if (IsPlayer)
                     {
-                        
+
 
                         muityplayersc.CanSleep = false;
                         lights.intensity = .3f;
@@ -145,6 +174,8 @@ public class CheckDestroyTangram : MonoBehaviour
             {
                 if (playersc.CanSleep)
                 {
+
+                    achivementColtroler.SetUserAchivement(1);
                     playersc.PlayerAudio.Stop();
                     playersc.CanSleep = false;
 
@@ -188,6 +219,10 @@ public class CheckDestroyTangram : MonoBehaviour
 
     public void WakeUp()
     {
+
+        int slt = PlayerPrefs.HasKey("SleepTime") ? PlayerPrefs.GetInt("SleepTime") : 0;
+        PlayerPrefs.SetInt("SleepTime", slt += 1);
+
 
         StartCoroutine(Sleep());
 

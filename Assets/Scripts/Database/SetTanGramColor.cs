@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Project.Networking;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.AI;
@@ -14,6 +15,8 @@ public class SetTanGramColor : MonoBehaviour
     DriveBoat boatControl;
     [SerializeField] private DestroyBuild destroyBuild;
     [SerializeField] private GameObject[] TangramObj = new GameObject[7];
+    [SerializeField] private loadgame loadgame;
+    [SerializeField] private JoinRooms joinRooms;
     Color Coll;
     void Start()
     {
@@ -162,7 +165,11 @@ public class SetTanGramColor : MonoBehaviour
             }
 
             gameObject.AddComponent<BirdRandom>();
+            gameObject.GetComponent<BirdRandom>().MoveAnim = true;
+            gameObject.GetComponent<BirdRandom>().joinRooms = joinRooms;
+            gameObject.GetComponent<BirdRandom>().loadgame = loadgame;
             gameObject.GetComponent<BirdRandom>().RefTranFrom = obj.transform;
+
         }
         else if (tangramValue.TanAction == 6)
         {//Rabbit  95
@@ -204,8 +211,10 @@ public class SetTanGramColor : MonoBehaviour
 
             gameObject.AddComponent<RandomMovement>();
             gameObject.GetComponent<RandomMovement>().range = 20;
-            gameObject.AddComponent<RandomMovement>().RefTransFrom = obj.transform;
-
+            gameObject.GetComponent<RandomMovement>().CanMove = true;
+            gameObject.GetComponent<RandomMovement>().RefTransFrom = obj.transform;
+            gameObject.GetComponent<RandomMovement>().loadgame = loadgame;
+            gameObject.GetComponent<RandomMovement>().joinRooms = joinRooms;
 
 
 

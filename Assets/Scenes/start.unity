@@ -6144,7 +6144,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &961049275
 RectTransform:
   m_ObjectHideFlags: 0
@@ -17150,6 +17150,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd59e7d967ff8e94db013bb20912477f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  BtnSound: {fileID: 0}
 --- !u!43 &2056819629
 Mesh:
   m_ObjectHideFlags: 0

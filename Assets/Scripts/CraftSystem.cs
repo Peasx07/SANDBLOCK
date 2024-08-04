@@ -6,6 +6,7 @@ using TMPro;
 using System;
 using CheckServer;
 using UnityEngine.SceneManagement;
+using System.Net.NetworkInformation;
 
 
 public class CraftSystem : MonoBehaviour
@@ -43,6 +44,7 @@ public class CraftSystem : MonoBehaviour
     //Public Class
     public TangramValue Tanv = new TangramValue();
     TanGramValues ItemValue;
+    [SerializeField] private AchivementColtroler achivementColtroler;
 
     // public void CC()//Fake Value For Test
     // {
@@ -50,7 +52,7 @@ public class CraftSystem : MonoBehaviour
     //     StartCoroutine(TanGramBluePrints(tan_id, 3, 0, -2.5f, 0, 0, 0, new TanGramValues()));
 
     // }
-    
+
     public void CraftHammer(int i_id, TanGramValues tanGramValues)
     {
         StartCoroutine(TanGramBluePrints(4, 1, 0, 0, 0, 0, i_id, tanGramValues));
@@ -291,6 +293,7 @@ public class CraftSystem : MonoBehaviour
 
         if (BuildAction == 1)//ManualBuild Or Hammer
         {
+            CheckCraftAchivement(Tanv.ob_name);
             ItemManager.Ueeee(0, Tanv.action == 1 ? 3 : 2, i_id, tanGramValues);
 
         }
@@ -304,8 +307,56 @@ public class CraftSystem : MonoBehaviour
             Build.SelectObject(2, PosX, PosY, PosZ, Roted, i_id);
 
         }
+        else if (BuildAction == 3)//Other Build
+        {
 
 
+            // ItemManager.GetComponent<UseItem>().bull(PosX, PosY, PosZ, Roted, i_id);
+            // Debug.Log(PosX + "_" + PosY + "_" +PosZ + "_" + Roted + "_" + i_id + "_");
+
+            Build.SelectObject(4, PosX, PosY, PosZ, Roted, i_id);
+
+        }
+
+
+    }
+
+    public void CheckCraftAchivement(string ob_name)
+    {
+
+        if (ob_name == "cat" || ob_name == "แมว")
+        {
+
+            int slt = PlayerPrefs.HasKey("UsecatTime") ? PlayerPrefs.GetInt("UsecatTime") : 0;
+            PlayerPrefs.SetInt("UsecatTime", slt += 1);
+
+            achivementColtroler.SetUserAchivement(5);
+
+
+        }
+        else if (ob_name == "dog" || ob_name == "หมา")
+        {
+            int slt = PlayerPrefs.HasKey("UsedogTime") ? PlayerPrefs.GetInt("UsedogTime") : 0;
+            PlayerPrefs.SetInt("UsedogTime", slt += 1);
+
+            achivementColtroler.SetUserAchivement(3);
+
+        }
+        else if (ob_name == "bird" || ob_name == "นก")
+        {
+            int slt = PlayerPrefs.HasKey("UsebirdTime") ? PlayerPrefs.GetInt("UsebirdTime") : 0;
+            PlayerPrefs.SetInt("UsebirdTime", slt += 1);
+            
+            achivementColtroler.SetUserAchivement(4);
+
+        }
+        else if (ob_name == "rabbit" || ob_name == "กระต่าย")
+        {
+            int slt = PlayerPrefs.HasKey("UserabbitTime") ? PlayerPrefs.GetInt("UserabbitTime") : 0;
+            PlayerPrefs.SetInt("UserabbitTime", slt += 1);
+
+
+        }
     }
 
 

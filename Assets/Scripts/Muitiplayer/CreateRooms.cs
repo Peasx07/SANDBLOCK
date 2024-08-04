@@ -46,6 +46,7 @@ namespace Project.Networking
         {
             userinfos.u_id = u_id;
             userinfos.roomname = roomname;
+            userinfos.username = PlayerPrefs.GetString("username");
             socket.Emit("createroom", new JSONObject(JsonUtility.ToJson(userinfos)));
 
             // socket.Emit("createroom", new JSONObject(JsonUtility.ToJson(userinfos)));
@@ -54,6 +55,8 @@ namespace Project.Networking
         {
 
             roomidss.roomid = roominfos.text;
+            roomidss.username = PlayerPrefs.GetString("username");
+
             loadgames.RoomsID = roominfos.text;
             foreach (var play in loadgames.Players)
             {
@@ -69,8 +72,9 @@ namespace Project.Networking
 
         public void AutoJoin(string roomid)
         {
-
+            
             roomidss.roomid = roomid;
+            roomidss.username = PlayerPrefs.GetString("username");
             loadgames.RoomsID = roomid;
             foreach (var play in loadgames.Players)
             {
@@ -185,6 +189,7 @@ namespace Project.Networking
     public class roominfo
     {
         public string roomid;
+        public string username;
 
     }
 
@@ -201,6 +206,8 @@ namespace Project.Networking
     {
         public int u_id;
         public string roomname;
+        public string username;
+
 
     }
 

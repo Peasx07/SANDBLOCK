@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Project.Networking;
 using UnityEngine;
 
 public class BirdRandom : MonoBehaviour
@@ -20,6 +21,8 @@ public class BirdRandom : MonoBehaviour
     public float timer = 0f, animationDuration = .2f;
     public float actionDuration = .15f;
     bool a;
+    public loadgame loadgame;
+    public JoinRooms joinRooms;
 
     private void Start()
     {
@@ -27,7 +30,11 @@ public class BirdRandom : MonoBehaviour
         newPosition.y = -2.5f;
         transform.position = newPosition;
         AniTran = RefTranFrom;
-
+        if(loadgame.MultiPlayerStage){
+            if(!joinRooms.isHost){
+                CanFly = false;
+            }
+        }
         StartCoroutine(MoveObject());
     }
 
@@ -41,9 +48,7 @@ public class BirdRandom : MonoBehaviour
 
     private void Update()
     {
-        if (CanFly)
-        {
-
+       
 
             if (MoveAnim)
             {
@@ -87,7 +92,7 @@ public class BirdRandom : MonoBehaviour
                     float t = Mathf.Clamp01(timer / actionDuration);
                     AniTran.localRotation = Quaternion.Slerp(AniTran.localRotation, newLocalRotation, t);
                 }
-            }
+            
         }
     }
     Vector3 BirdRan;

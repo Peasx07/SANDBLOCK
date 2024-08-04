@@ -16,10 +16,14 @@ public class multiplayerplayer : MonoBehaviour
     [SerializeField] private Transform camtrn;
     public TMP_Text Username;
     public SkinnedMeshRenderer NurbsPath;
+    public Transform HandBuidParent;
+
+    public GameObject HandBuildRef;
 
     public Animator PlayersAnim;
     [Header("Script")]
     public DriveBoat DriveBoatSc;
+    public UseItem useItem;
     [SerializeField] NetworkIdentity networkIdentity;
 
 
@@ -32,6 +36,7 @@ public class multiplayerplayer : MonoBehaviour
     public bool isCraft = false;
     public bool CanMove = true;
     public bool CanMoveMultiplayer = true;
+    public bool isControl = false;
     public bool CanHit = true;
     public bool CanSleep = true;
     public bool DriveBoat = false;
@@ -47,6 +52,14 @@ public class multiplayerplayer : MonoBehaviour
         plrig = GetComponent<Rigidbody>();
         transform.position = new Vector3(153.9f, -2.07f, -118.19f);
         camtrn = loadgame.Cammera;
+        isControl = networkIdentity.IsControl();
+        if (isControl)
+        {
+            CanMoveMultiplayer = true;
+            useItem.Refff = HandBuildRef;
+            useItem.parent = HandBuidParent;
+
+        }
     }
 
 
@@ -58,9 +71,9 @@ public class multiplayerplayer : MonoBehaviour
 
     void Update()
     {
-        if (networkIdentity.IsControl())
+        if (isControl)
         {
-            CanMoveMultiplayer = true;
+
             camtrn.position = new Vector3(trn.position.x + X, trn.position.y + Y, trn.position.z - Z);
 
         }
@@ -164,15 +177,19 @@ public class multiplayerplayer : MonoBehaviour
 
         if (Input.GetMouseButtonDown(1) && !isHitting)
         {
-            if (CanHit)
+            if (networkIdentity.isControl)
             {
 
-                PlayersAnim.Play("hit");
+                if (CanHit)
+                {
+
+                    PlayersAnim.Play("hit");
 
 
-                isHitting = true;
+                    isHitting = true;
 
-                Invoke("EndHitAnimation", 1);
+                    Invoke("EndHitAnimation", 1);
+                }
             }
         }
 

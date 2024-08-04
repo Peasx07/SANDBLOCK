@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI; //important
 using AnimalAnimation;
+using Project.Networking;
 
 //if you use this code you are contractually obligated to like the YT video
 public class RandomMovement : MonoBehaviour //don't forget to change the script name if you haven't
@@ -19,6 +20,10 @@ public class RandomMovement : MonoBehaviour //don't forget to change the script 
     public float actionDuration = .15f;
     [HideInInspector] public Transform RefTransFrom;
     bool a;
+    public bool CanMove;
+    public loadgame loadgame;
+    public JoinRooms joinRooms;
+
 
 
 
@@ -29,21 +34,31 @@ public class RandomMovement : MonoBehaviour //don't forget to change the script 
     {
         agent = GetComponent<NavMeshAgent>();
         AniTran = RefTransFrom;
+        if (loadgame.MultiPlayerStage)
+        {
+            if (!joinRooms.isHost)
+            {
+                CanMove = false;
+            }
+        }
     }
 
     void Update()
     {
-
-
-        if (agent.remainingDistance <= agent.stoppingDistance) //done with path
+        if (CanMove)
         {
-            Vector3 point;
-            if (RandomPoint(transform.position, range, out point)) //pass in our centre point and radius of area
-            {
-                agent.SetDestination(point);
-            }
-        }
 
+
+            if (agent.remainingDistance <= agent.stoppingDistance) //done with path
+            {
+                Vector3 point;
+                if (RandomPoint(transform.position, range, out point)) //pass in our centre point and radius of area
+                {
+                    agent.SetDestination(point);
+                }
+            }
+
+        }
 
         if (MoveAnim)
         {

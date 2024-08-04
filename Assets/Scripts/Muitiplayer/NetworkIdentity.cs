@@ -12,6 +12,7 @@ namespace Project.Networking
 
         [GreyOut] public string id;
         [GreyOut] public bool isControl;
+    
 
         private SocketIOComponent socket;
         void Awake()

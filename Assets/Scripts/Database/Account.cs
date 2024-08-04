@@ -109,6 +109,7 @@ public class Account : MonoBehaviour
                         userValue = JsonUtility.FromJson<UserValue>(res);
                         PlayerPrefs.SetInt("u_id", userValue.u_id);
                         PlayerPrefs.SetString("role", userValue.role);
+                        PlayerPrefs.SetString("username", usernamelog.text);
                         SceneManager.LoadScene("craft");
                         www.Dispose();
                     }
