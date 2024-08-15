@@ -35,6 +35,9 @@ public class ConfrimTangram : MonoBehaviour
     TangramValue TanV;
     TanList tanList;
 
+    private void Awake() {
+        StartCoroutine(LoadTanGramCheck());
+    }
 
     public void LoadTan()
     {

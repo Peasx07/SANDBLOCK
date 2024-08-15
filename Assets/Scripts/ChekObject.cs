@@ -268,7 +268,6 @@ public class ChekObject : MonoBehaviour
         StartCoroutine(TancheckDb2());
     }
     Vector2 anchoredPosition;
-
     IEnumerator TancheckDb2()
     {
 
@@ -323,27 +322,29 @@ public class ChekObject : MonoBehaviour
             {
                 if (www.downloadHandler.text != "0")
                 {
-                    if (www.downloadHandler.text != "4")
-                    {
-                        Tan_id = Int32.Parse(www.downloadHandler.text);
-                        for (int i = 0; i <= 6; i++)
-                        {
-                            ObObj[i].GetComponent<Triangle>().enabled = false;
-                            ObObj[i].GetComponent<SetColor>().CanSetColor = true;
-                        }
-                        CraftCompo.SetActive(false);
-                        ColorCompo.SetActive(true);
-                    }
-                    else if (www.downloadHandler.text == "4")
-                    {
-                        i_id = 0;
-                        Crafts.SetActive(false);
-                        Guild.SetActive(false);
-                        Inventory.SetActive(true);
-                        MainUi.SetActive(true);
-                        Inventory.GetComponent<CheckItemSlot>().LoadVallssss();
-                    }
+                   
 
+                        if (www.downloadHandler.text != "4")
+                        {
+                            Tan_id = Int32.Parse(www.downloadHandler.text);
+                            for (int i = 0; i <= 6; i++)
+                            {
+                                ObObj[i].GetComponent<Triangle>().enabled = false;
+                                ObObj[i].GetComponent<SetColor>().CanSetColor = true;
+                            }
+                            CraftCompo.SetActive(false);
+                            ColorCompo.SetActive(true);
+                        }
+                        else if (www.downloadHandler.text == "4")
+                        {
+                            i_id = 0;
+                            Crafts.SetActive(false);
+                            Guild.SetActive(false);
+                            Inventory.SetActive(true);
+                            MainUi.SetActive(true);
+                            Inventory.GetComponent<CheckItemSlot>().LoadVallssss();
+                        }
+                   
                 }
                 Debug.Log(www.downloadHandler.text);
                 if (www.downloadHandler.text == "0")
@@ -407,7 +408,7 @@ public class ChekObject : MonoBehaviour
     {
         int slt = PlayerPrefs.HasKey("CraftTangramTime") ? PlayerPrefs.GetInt("CraftTangramTime") : 0;
         PlayerPrefs.SetInt("CraftTangramTime", slt += 1);
-      
+
         // createObj.SaveSticker();
         StartCoroutine(BuildTanGrams());
         StartCoroutine(AddUserblueprint());
@@ -505,7 +506,7 @@ public class ChekObject : MonoBehaviour
             {
                 if (www.downloadHandler.text == "1")
                 {
-                    
+
                 }
                 www.Dispose();
 
